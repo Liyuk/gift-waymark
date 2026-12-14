@@ -1,191 +1,165 @@
-type EpistemicTier =
-  | "ConfirmedLiked"
-  | "ObservedInUse"
-  | "MentionedWish"
-  | "HardConstraint"
-  | "UnverifiedGuess";
+type Lang = "zh" | "en";
+type TabId = "catalog" | "matcher" | "custom" | "memo";
 
-type CluePolarity = "likes" | "lacks" | "avoids" | "hard_constraint";
-type DisplayConsent = "yes" | "private_only" | "unknown";
-type RiskSensitivityTier = "Low" | "Moderate" | "High-Gate";
-type RiskDecision =
-  | "Safe to Buy"
-  | "Confirm First — Do Not Gamble"
-  | "Blocked by Hard Constraint";
-type TrackType = "generic" | "custom" | "experience";
-type TrackStatus =
-  | "RECOMMENDED"
-  | "NEEDS_CONFIRMATION"
-  | "DISABLED_INSUFFICIENT_SHARED_MEMORY"
-  | "DISABLED_DEADLINE_INFEASIBLE"
-  | "DISABLED_CONSTRAINT_CONFLICT"
-  | "DISABLED_BUDGET_EXCEEDED";
+type RelationshipType = "partner" | "friend" | "parents" | "mentor" | "colleague";
+type BudgetTier = "under_200" | "200_500" | "500_2000" | "2000_plus";
+type GiftTypeFilter = "all" | "everyday" | "custom" | "experience";
+type SafetyFilter = "all" | "safe_blind" | "confirm_first";
+type FitNeed = "practical" | "keepsake" | "experience";
+type EffortTier = "all" | "low" | "medium" | "high";
 
-type TabId = "planner" | "clues" | "risk" | "retro";
+interface GiftIdea {
+  id: string;
+  gift_type: "everyday" | "custom" | "experience";
+  subcategory: string;
+  who: RelationshipType[];
+  budget_tier: BudgetTier;
+  budget_rmb: string;
+  budget_usd: string;
+  safety: "safe_blind" | "confirm_first";
+  lead_days: number;
+  title_zh: string;
+  title_en: string;
+  advice_zh: string;
+  advice_en: string;
+  ask_script_zh: string;
+  ask_script_en: string;
+  card_snippet_zh: string;
+  card_snippet_en: string;
+  tags: string[];
+}
 
-interface RecipientProfile {
+interface CustomFormatSpec {
+  id: string;
+  name_zh: string;
+  name_en: string;
+  summary_zh: string;
+  summary_en: string;
+  budget_tier: string;
+  min_rmb: number;
+  max_rmb: number;
+  min_usd: number;
+  max_usd: number;
+  budget_rmb: string;
+  budget_usd: string;
+  lead_tier: "same_day" | "3_5_days" | "1_2_weeks" | "3_weeks_plus";
+  lead_days_min: number;
+  lead_label_zh: string;
+  lead_label_en: string;
+  effort_tier: "low" | "medium" | "high";
+  effort_label_zh: string;
+  effort_label_en: string;
+  materials_zh: string[];
+  materials_en: string[];
+  pitfall_zh: string;
+  pitfall_en: string;
+  fallback_zh: string;
+  fallback_en: string;
+  requires_shared_memory: boolean;
+  display_sensitive: boolean;
+}
+
+interface MemoNote {
+  id: string;
+  kind: "liked" | "using" | "mentioned" | "avoid" | "guess";
+  category: string;
+  text: string;
+  exactConfirmed: boolean;
+  date: string;
+}
+
+interface MemoPastGift {
+  id: string;
+  date: string;
+  occasion: string;
+  title: string;
+  category: string;
+  costLabel: string;
+  outcome: "loved" | "neutral" | "missed";
+  reaction: string;
+}
+
+interface MemoPerson {
   id: string;
   name: string;
-  relationship: string;
-  lacks_nothing: boolean;
-  delivery_region: string;
-  workplace_policy_limit_cents: number | null;
-  workplace_policy_note: string | null;
-  notes: string;
+  relationship: RelationshipType;
+  occasionTitle: string;
+  daysLeft: number;
+  budgetTier: BudgetTier;
+  lacksNothing: boolean;
+  metalPref: "gold" | "silver" | "pearls" | "none" | "unknown";
+  shoeOrSizeNote: string;
+  dislikesAndLimits: string;
+  sharedMemories: string[];
+  preferences: string[];
+  hardLimits: string[];
+  notes: MemoNote[];
+  pastGifts: MemoPastGift[];
 }
 
-interface ClueEntry {
-  id: string;
-  recipient_id: string;
-  category: string;
-  statement: string;
-  polarity: CluePolarity;
-  epistemic_tier: EpistemicTier;
-  source_context: string;
-  observed_at: string;
-  expires_at: string | null;
-  exact_spec_verified: boolean;
-  explicit_personal_motif: boolean;
-  lint_flagged: boolean;
-  lint_reasons: string[];
+interface QuickMatchCard {
+  track: "everyday" | "custom" | "experience";
+  trackLabel: string;
+  isPriority: boolean;
+  idea: GiftIdea;
+  feasibleOnTime: boolean;
+  whyFits: string;
+  askScript: string;
+  cardDraft: string;
 }
 
-interface SharedMemoryAnchor {
-  id: string;
-  recipient_id: string;
-  event_date: string;
-  place_or_artifact: string;
-  summary: string;
-  artifact_type: string;
-  display_consent: DisplayConsent;
+interface QuickMatchResult {
+  priorityTrack: "everyday" | "custom" | "experience";
+  reminders: string[];
+  cards: QuickMatchCard[];
 }
 
-interface OccasionContext {
-  id: string;
-  recipient_id: string;
+interface SanityWarning {
+  tone: "warn" | "danger";
   title: string;
-  occasion_type: string;
-  occasion_date: string;
-  days_until_occasion: number;
-  budget_cap_cents: number;
-  currency: string;
-  reference_date: string;
-  budget_cap_formatted: string;
+  message: string;
 }
 
-interface PastGiftRecord {
-  id: string;
-  recipient_id: string;
-  given_date: string;
+interface MatcherInputState {
+  personId: string; // "custom" or MemoPerson.id
+  customName: string;
+  relationship: RelationshipType;
   occasion: string;
-  track: TrackType;
-  category: string;
-  title: string;
-  cost_cents: number;
-  cost_formatted: string;
-  outcome: "loved" | "neutral" | "missed" | "returned_or_unused";
-  retro_what_landed: string;
-  retro_adjust_next_time: string;
-  how_to_celebrate_next: string;
+  budgetTier: BudgetTier;
+  daysLeft: number;
+  fitNeed: FitNeed;
+  hasSharedMemory: boolean;
+  preferences: string[];
+  hardLimits: string[];
 }
 
-interface RiskCatalogSpec {
-  category: string;
-  label: string;
-  sensitivity_tier: RiskSensitivityTier;
-  requires_exact_spec: boolean;
-  estimated_lead_days: number;
-  returnability: string;
-  burden_note: string;
-  risk_rationale: string;
-  confirmation_question: string;
-  surprise_fallbacks: string[];
-  constraint_keywords: string[];
-}
-
-interface RiskAssessment {
-  category: string;
-  category_label: string;
-  sensitivity_tier: RiskSensitivityTier;
-  decision: RiskDecision;
-  triggered_gates: string[];
-  supporting_clue_ids: string[];
-  missing_confirmations: string[];
-  confirmation_questions: string[];
-  surprise_preserving_fallbacks: string[];
-  logistics_notes: string[];
-  estimated_lead_days: number;
-  lint_blocked?: boolean;
-}
-
-interface TrackRecommendation {
-  track: TrackType;
-  title: string;
-  status: TrackStatus;
-  category: string;
-  direction_summary: string;
-  why_this_fits: string;
-  selection_criteria: string[];
-  cited_clue_ids: string[];
-  cited_memory_ids: string[];
-  estimated_cost_cents: number;
-  estimated_cost_formatted: string;
-  within_budget_cap: boolean;
-  lead_days_required: number;
-  deadline_feasible: boolean;
-  blocking_reasons: string[];
-  confirmation_questions: string[];
-  surprise_preserving_pivots: string[];
-  opt_out_clause: string | null;
-  unverified_commerce_omitted: boolean;
-}
-
-interface StereotypeLintResult {
-  passed: boolean;
-  blocked: boolean;
-  violation_codes: string[];
-  reasons: string[];
-  remediation: string;
-}
-
-interface GiftPlan {
-  recipient: RecipientProfile;
-  occasion: OccasionContext;
-  budget_governance: {
-    requested_cap_cents: number;
-    effective_cap_cents: number;
-    requested_cap_formatted: string;
-    effective_cap_formatted: string;
-    workplace_policy_warning: string | null;
-    zero_reciprocity_pressure: boolean;
-  };
-  tracks: TrackRecommendation[];
-  risk_assessments: RiskAssessment[];
-  clarifying_questions: string[];
-  card_note_draft: {
-    draft_text: string;
-    cited_clue_ids: string[];
-    cited_memory_ids: string[];
-    zero_reciprocity_pressure: boolean;
-    grounded_only: boolean;
-  };
-  past_gifts: PastGiftRecord[];
-  anti_fabrication_gate: {
-    offline_no_browse: boolean;
-    fabricated_urls_or_skus: number;
-    checklist: string[];
-  };
-  stereotype_flags: ClueEntry[];
-}
-
-interface RecipientDossier {
-  recipient: RecipientProfile;
-  clues: ClueEntry[];
-  shared_memories: SharedMemoryAnchor[];
-  occasions: OccasionContext[];
-  past_gifts: PastGiftRecord[];
-  epistemic_summary: Record<string, number>;
-  lint_flagged_count: number;
+interface WorkbenchState {
+  lang: Lang;
+  activeTab: TabId;
+  giftCatalog: GiftIdea[];
+  customFormats: CustomFormatSpec[];
+  // Tab 1: Catalog filters
+  catalogWho: "all" | RelationshipType;
+  catalogBudget: "all" | BudgetTier;
+  catalogType: GiftTypeFilter;
+  catalogSafety: SafetyFilter;
+  catalogSearch: string;
+  // Tab 2: Quick Matcher
+  matcher: MatcherInputState;
+  // Tab 3: Custom Cost & Effort Matrix filters
+  customDaysLeft: number;
+  customMaxBudgetRmb: number;
+  customEffort: EffortTier;
+  customMaterial: "all" | "photos" | "city_stubs" | "zero_prep";
+  // Tab 4: Local-first People & Gift Memo
+  memoPeople: MemoPerson[];
+  selectedMemoId: string;
+  memoNoteKind: MemoNote["kind"];
+  memoNoteCategory: string;
+  memoNoteText: string;
+  memoNoteExact: boolean;
+  memoStatusMsg: string | null;
+  memoShowAddPerson: boolean;
 }
 
 interface DemoBundle {
@@ -194,35 +168,11 @@ interface DemoBundle {
     version: string;
     seed: number;
     reference_date: string;
-    recipient_count: number;
-    clue_count: number;
-    shared_memory_count: number;
-    occasion_count: number;
-    past_gift_count: number;
-    stereotype_flags_caught: number;
-    offline_anti_fabrication: boolean;
+    catalog_count: number;
+    custom_format_count: number;
   };
-  recipients: RecipientProfile[];
-  dossiers: Record<string, RecipientDossier>;
-  plans: Record<string, GiftPlan>;
-  risk_catalog: RiskCatalogSpec[];
-  risk_matrix_by_recipient: Record<string, RiskAssessment[]>;
-  occasions_queue: OccasionContext[];
-  past_gifts: PastGiftRecord[];
-}
-
-interface WorkbenchState {
-  bundle: DemoBundle;
-  activeTab: TabId;
-  selectedRecipientId: string;
-  budgetOverridesCents: Record<string, number>;
-  daysOverrides: Record<string, number>;
-  riskFilter: "ALL" | RiskSensitivityTier;
-  selectedRiskCategory: string;
-  cluesByRecipient: Record<string, ClueEntry[]>;
-  memoriesByRecipient: Record<string, SharedMemoryAnchor[]>;
-  pastGiftsByRecipient: Record<string, PastGiftRecord[]>;
-  liveStatusMessage: string | null;
+  gift_catalog: GiftIdea[];
+  custom_formats: CustomFormatSpec[];
 }
 
 interface Window {

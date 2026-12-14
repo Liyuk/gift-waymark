@@ -7,6 +7,7 @@ import random
 from pathlib import Path
 from typing import Any
 
+from .catalog import CUSTOM_FORMAT_MATRIX, GIFT_IDEA_CATALOG
 from .clues import EPISTEMIC_AUTHORITY, ClueNotebookStore
 from .models import (
     ClueEntry,
@@ -650,7 +651,7 @@ def build_demo_bundle(seed: int = DEMO_SEED) -> dict[str, Any]:
         return {
             "meta": {
                 "project": "gift-waymark",
-                "version": "1.0.0",
+                "version": "2.0.0",
                 "seed": seed,
                 "reference_date": REFERENCE_DATE,
                 "recipient_count": len(recipients),
@@ -658,12 +659,16 @@ def build_demo_bundle(seed: int = DEMO_SEED) -> dict[str, Any]:
                 "shared_memory_count": len(all_memories),
                 "occasion_count": len(all_occasions),
                 "past_gift_count": len(all_past_gifts),
+                "catalog_count": len(GIFT_IDEA_CATALOG),
+                "custom_format_count": len(CUSTOM_FORMAT_MATRIX),
                 "stereotype_flags_caught": sum(1 for c in all_clues if c.lint_flagged),
                 "offline_anti_fabrication": True,
             },
             "epistemic_tiers": {
                 tier.value: meta for tier, meta in EPISTEMIC_AUTHORITY.items()
             },
+            "gift_catalog": [item.to_dict() for item in GIFT_IDEA_CATALOG],
+            "custom_formats": [item.to_dict() for item in CUSTOM_FORMAT_MATRIX],
             "recipients": [r.to_dict() for r in recipients],
             "dossiers": dossiers,
             "plans": plans,

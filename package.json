@@ -1,8 +1,8 @@
 {
   "name": "gift-waymark",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Local-first relationship clue notebook & 3-track gifting decision workbench with standalone TypeScript interactive UI",
+  "description": "Bilingual person-first gift idea catalog, 30-second gift matcher, custom gift cost & effort matrix, and local-first gifting memo",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:web": "tsc",

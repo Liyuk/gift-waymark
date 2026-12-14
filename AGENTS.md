@@ -36,10 +36,16 @@ PYTHONPATH=src python3 -m gift_waymark lint "Scorpio female"
 # 4. Typecheck strict TypeScript frontend & rebuild standalone zero-CDN docs/index.html
 npm run typecheck
 npm run build:demo
+
+# 5. Browse v2.0.0 catalog, custom cost matrix & quick matcher
+PYTHONPATH=src python3 -m gift_waymark catalog --who partner
+PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
+PYTHONPATH=src python3 -m gift_waymark match --who friend --fit experience
 ```
 
 ## 3. Repository Boundaries
 
 - Keep Python runtime dependencies at zero (`pyproject.toml` `dependencies = []`).
 - Keep `docs/index.html` zero-CDN (no external `<script src>` or `<link>` fonts/styles).
-- When modifying clue lint, risk matrix, or 3-track planner rules in `src/gift_waymark/`, update the matching TypeScript engine in `web/src/engine.ts`, run `npm run build:demo`, and verify both `unittest` and Playwright smoke checks pass.
+- Keep user-facing UI warm, bilingual (`?lang=zh|en`), and free of robotic compliance jargon while preserving all domain guardrails underneath.
+- When modifying catalog/matcher/custom-matrix rules in `src/gift_waymark/catalog.py`, update the matching TypeScript logic in `web/src/engine.ts`, run `npm run build:demo`, and verify both `unittest` and `scripts/capture_screenshots.py` pass.

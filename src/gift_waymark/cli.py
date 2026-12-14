@@ -7,6 +7,12 @@ import json
 import sys
 from typing import Any
 
+from .catalog import (
+    CUSTOM_FORMAT_MATRIX,
+    GIFT_IDEA_CATALOG,
+    filter_custom_formats,
+    match_quick_gifts,
+)
 from .clues import lint_clue
 from .demo_data import DEMO_SEED, build_demo_bundle, seed_demo_store
 from .mcp_server import WaymarkMCPServer
@@ -171,6 +177,24 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("mcp", help="Run Read + Proposal-Only local MCP stdio JSON-RPC server")
 
+    p_cat = sub.add_parser("catalog", help="Browse the 44-item bilingual gift idea catalog")
+    p_cat.add_argument("--who", default="all", help="Filter by recipient group (partner, friend, parents, mentor, colleague)")
+    p_cat.add_argument("--type", default="all", help="Filter by type (everyday, custom, experience)")
+    p_cat.add_argument("--json", action="store_true", help="Print JSON output")
+
+    p_custom = sub.add_parser("custom-matrix", help="Filter the 17 custom gift formats by days left, budget, and effort")
+    p_custom.add_argument("--days", type=int, default=14, help="Days left until occasion")
+    p_custom.add_argument("--max-rmb", type=int, default=500, help="Max budget in RMB")
+    p_custom.add_argument("--effort", default="all", choices=["all", "low", "medium", "high"])
+    p_custom.add_argument("--json", action="store_true", help="Print JSON output")
+
+    p_match = sub.add_parser("match", help="Run 30-second Quick Gift Matcher")
+    p_match.add_argument("--who", default="partner", choices=["partner", "friend", "parents", "mentor", "colleague"])
+    p_match.add_argument("--budget", default="200_500", choices=["under_200", "200_500", "500_2000", "2000_plus"])
+    p_match.add_argument("--days", type=int, default=10)
+    p_match.add_argument("--fit", default="practical", choices=["practical", "keepsake", "experience"])
+    p_match.add_argument("--json", action="store_true", help="Print JSON output")
+
     args = parser.parse_args(argv)
 
     if args.command == "demo":
@@ -179,6 +203,48 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(bundle, indent=2, ensure_ascii=False))
         else:
             _print_demo(bundle)
+        return 0
+
+    if args.command == "catalog":
+        items = [
+            g.to_dict()
+            for g in GIFT_IDEA_CATALOG
+            if (args.who == "all" or args.who in g.who)
+            and (args.type == "all" or g.gift_type == args.type)
+        ]
+        if args.json:
+            print(json.dumps(items, indent=2, ensure_ascii=False))
+        else:
+            print(f"Gift Idea Catalog ({len(items)} / {len(GIFT_IDEA_CATALOG)}):")
+            for item in items:
+                print(f"- [{item['id']}] {item['title_zh']} / {item['title_en']} ({item['budget_rmb']} · {item['safety']})")
+        return 0
+
+    if args.command == "custom-matrix":
+        rows = filter_custom_formats(days_left=args.days, max_rmb=args.max_rmb, effort=args.effort)
+        if args.json:
+            print(json.dumps(rows, indent=2, ensure_ascii=False))
+        else:
+            realistic = [r for r in rows if r["realistic"]]
+            print(f"Custom Gift Cost & Effort Matrix ({len(realistic)}/{len(CUSTOM_FORMAT_MATRIX)} realistic in {args.days}d, <=¥{args.max_rmb}):")
+            for row in rows:
+                tag = "OK" if row["realistic"] else "TIGHT"
+                print(f"- [{tag}] {row['name_zh']} | {row['budget_rmb']} | {row['lead_label_zh']} | {row['effort_label_zh']}")
+        return 0
+
+    if args.command == "match":
+        res = match_quick_gifts(
+            relationship=args.who,
+            budget_tier=args.budget,
+            days_left=args.days,
+            fit_need=args.fit,
+        )
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            for rec in res["recommendations"]:
+                print(f"- {rec['track_label_zh']}: {rec['title_zh']} ({rec['budget_rmb']})")
+                print(f"  Script: {rec['ask_script_zh']}")
         return 0
 
     if args.command == "verify":

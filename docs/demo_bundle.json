@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "gift-waymark",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "seed": 20261214,
     "reference_date": "2026-12-14",
     "recipient_count": 5,
@@ -9,6 +9,8 @@
     "shared_memory_count": 5,
     "occasion_count": 5,
     "past_gift_count": 7,
+    "catalog_count": 44,
+    "custom_format_count": 17,
     "stereotype_flags_caught": 2,
     "offline_anti_fabrication": true
   },
@@ -49,6 +51,1845 @@
       "summary": "Giver conjecture; treated as an open gap requiring confirmation."
     }
   },
+  "gift_catalog": [
+    {
+      "id": "GI-01",
+      "gift_type": "everyday",
+      "subcategory": "flowers_scents",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥150–¥400",
+      "budget_usd": "$25–$65",
+      "safety": "confirm_first",
+      "lead_days": 1,
+      "title_zh": "玫瑰 / 向日葵 / 组合鲜花束",
+      "title_en": "Roses, Sunflowers, or Seasonal Bouquet",
+      "advice_zh": "鲜花送对很加分，但送之前一定先留意对方有没有花粉过敏（比如百合花粉）或家里有没有养对特定花材敏感的宠物。",
+      "advice_en": "Fresh blooms lift the room, just make sure they have no pollen allergies (especially lilies) or pets sensitive to certain flowers.",
+      "ask_script_zh": "最近路过花店看到向日葵和浅色玫瑰都挺精神，你平时放屋里更喜欢淡香还是无香的花？",
+      "ask_script_en": "Walked past a florist today — do you prefer light blooms like sunflowers, or is strong flower scent too much indoors?",
+      "card_snippet_zh": "路过看到这束花觉得很适合你的心情，不用特意找大花瓶，随手插着就好。",
+      "card_snippet_en": "Picked these up hoping they brighten your table for a few days — no fancy vase needed.",
+      "tags": [
+        "flowers",
+        "celebration"
+      ]
+    },
+    {
+      "id": "GI-02",
+      "gift_type": "everyday",
+      "subcategory": "flowers_scents",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥200–¥500",
+      "budget_usd": "$30–$80",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "室内无火香薰（按对方已有香调补货）",
+      "title_en": "Reed Diffuser or Room Scent (Matching Known Notes)",
+      "advice_zh": "味道非常挑人，从对方家里正在用的木质/柑橘方向选，比买一个“看起来很高级”的盲款稳妥得多。",
+      "advice_en": "Home scent is deeply personal — stick to notes already in their room instead of gambling on an unfamiliar luxury bottle.",
+      "ask_script_zh": "之前去你家觉得那个淡淡的木质香挺舒服，你平时比较喜欢茶香、柑橘还是偏木质的？",
+      "ask_script_en": "Loved the subtle woody scent in your place last time — do you lean toward tea, citrus, or cedar notes?",
+      "card_snippet_zh": "挑了一支跟你平时房间里味道接近的香薰，希望晚上回家能更放松。",
+      "card_snippet_en": "Stuck close to the calm woody notes you already like so your evenings feel unhurried.",
+      "tags": [
+        "scent",
+        "home",
+        "fragrance_sensitive"
+      ]
+    },
+    {
+      "id": "GI-03",
+      "gift_type": "everyday",
+      "subcategory": "flowers_scents",
+      "who": [
+        "partner"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥500–¥1,400",
+      "budget_usd": "$75–$220",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "香水（仅买已用完想回购的那瓶，或一起试香）",
+      "title_en": "Perfume (Exact Restock Only, or Co-Smell Together)",
+      "advice_zh": "香水最怕盲猜，不要按星座或“看起来高级”随便买；要么照着她快见底的同款补，要么约着周末一起去柜台试香。",
+      "advice_en": "Never gamble on perfume from a horoscope or bottle look — either restock the exact bottle they are finishing or test counters together.",
+      "ask_script_zh": "香水很看贴肤后的味道，这周末逛街顺便去试几款你之前想闻的，挑中了算我送你的？",
+      "ask_script_en": "Perfume varies so much on skin — want to swing by a counter this weekend so you can pick the exact bottle you enjoy?",
+      "card_snippet_zh": "把挑香水的决定权留给你自己，今天只负责陪你慢慢试到最顺心的那一瓶。",
+      "card_snippet_en": "Saving the surprise for the outing — you get full veto power at the counter.",
+      "tags": [
+        "scent",
+        "fragrance_sensitive",
+        "partner_only"
+      ]
+    },
+    {
+      "id": "GI-04",
+      "gift_type": "everyday",
+      "subcategory": "skincare_makeup",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥220–¥420",
+      "budget_usd": "$32–$60",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "口红（只送已确认常用色系）",
+      "title_en": "Lipstick (Only in Confirmed Daily Color Family)",
+      "advice_zh": "口红相对好送，但依然要确认对方平时偏爱豆沙、正红还是裸茶色系，以及偏润还是哑光质地。",
+      "advice_en": "Lipstick is friendlier than foundation, provided you already know their daily shade family and matte vs. satin preference.",
+      "ask_script_zh": "我看你最近包里常带偏豆沙的这支，平时是更喜欢哑光还是润一点的质地？",
+      "ask_script_en": "Noticed you reach for rosy-nude shades most days — do you prefer sheer hydration or soft matte?",
+      "card_snippet_zh": "照着你平时最常涂的色系挑了一支，日常出门不用思考就能拿起来用。",
+      "card_snippet_en": "Picked right in your everyday shade lane so it gets used rather than sitting in a drawer.",
+      "tags": [
+        "makeup",
+        "shade_check"
+      ]
+    },
+    {
+      "id": "GI-05",
+      "gift_type": "everyday",
+      "subcategory": "skincare_makeup",
+      "who": [
+        "partner"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥200–¥500",
+      "budget_usd": "$30–$80",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "粉底 / 眼影 / 修容（严禁盲买 · 先问精确色号）",
+      "title_en": "Foundation, Eyeshadow, or Contour (Ask Exact Shade First)",
+      "advice_zh": "粉底、眼影、修容非常挑肤质和精确色号，不熟或没拿到货号前千万别盲买；拿“猜错”当默契测试只会变成抽屉闲置。",
+      "advice_en": "Foundation, eyeshadow, and contour depend tightly on undertone and skin barrier — never blind-buy without an exact shade number.",
+      "ask_script_zh": "最近看你快空瓶了想帮你补一个，你现在用的气垫/粉底色号是几号，还是换季想换别的款？",
+      "ask_script_en": "I wanted to restock your staple without guessing your undertone — what exact shade number are you wearing right now?",
+      "card_snippet_zh": "怕猜错色号给你添麻烦，直接按你自己在用的同款补了一盒。",
+      "card_snippet_en": "Zero guesswork — went straight for your exact confirmed shade.",
+      "tags": [
+        "makeup",
+        "shade_check",
+        "high_miss"
+      ]
+    },
+    {
+      "id": "GI-06",
+      "gift_type": "everyday",
+      "subcategory": "skincare_makeup",
+      "who": [
+        "partner"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥0–¥200",
+      "budget_usd": "$0–$30",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "亲手帮对方画一次妆（替代盲买化妆品）",
+      "title_en": "Offer to Do Their Makeup (Instead of Guessing Shades)",
+      "advice_zh": "与其花几百块猜一个可能闲置的眼影或粉底，不如提前学好步骤、用她自己顺手的化妆品认真帮她画一次妆，比猜色号可靠得多。",
+      "advice_en": "Far more reliable than guessing shades: learn a look in advance and offer to do their makeup using the kit already on their vanity.",
+      "ask_script_zh": "周末出门前我来帮你化妆试试？用你自己的顺手产品，画完咱们正好出门吃饭。",
+      "ask_script_en": "Want to let me do your makeup with your own favorites before dinner this weekend? Zero wasted products.",
+      "card_snippet_zh": "今天不猜色号了，我负责认真帮你画一次出门妆，画不好你随时喊停。",
+      "card_snippet_en": "Skipped guessing a shade — today I am on makeup duty with full undo privileges.",
+      "tags": [
+        "makeup",
+        "experience_hybrid",
+        "partner_only"
+      ]
+    },
+    {
+      "id": "GI-07",
+      "gift_type": "everyday",
+      "subcategory": "food_drink",
+      "who": [
+        "partner",
+        "friend",
+        "parents",
+        "colleague"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥50–¥180",
+      "budget_usd": "$8–$28",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "几样明确喜欢的精品小零食（拒绝大而全礼包）",
+      "title_en": "Curated Favorite Snacks (Skip Sprawling Gift Baskets)",
+      "advice_zh": "先问清口味和忌口，两三样对方明确爱吃的小食，远胜过塞满廉价饼干的大而全礼盒，也不占地方。",
+      "advice_en": "Check dietary limits first; two or three treats they genuinely love beat an oversized gift basket full of filler.",
+      "ask_script_zh": "最近想带点小零食给你，有没有在控糖或忌口的，偏咸口还是微甜？",
+      "ask_script_en": "Picking up a couple of small snacks — any flavors off-limits right now like sugar or nuts?",
+      "card_snippet_zh": "没买花里胡哨的大礼盒，只挑了几样你平时真会拆开吃的小零食。",
+      "card_snippet_en": "Skipped the giant basket and only grabbed the snacks you actually reach for.",
+      "tags": [
+        "snacks",
+        "consumable",
+        "low_clutter"
+      ]
+    },
+    {
+      "id": "GI-08",
+      "gift_type": "everyday",
+      "subcategory": "food_drink",
+      "who": [
+        "partner",
+        "friend",
+        "colleague"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥90–¥200",
+      "budget_usd": "$15–$32",
+      "safety": "confirm_first",
+      "lead_days": 1,
+      "title_zh": "看产地与风味的精品黑巧 / 单品巧克力",
+      "title_en": "Single-Origin Artisan Chocolate (Mind Cocoa % & Sugar)",
+      "advice_zh": "送巧克力重点看可可产地、可可含量和是否含坚果/酒心；控糖人群选 70%–85% 黑巧或明确无糖款。",
+      "advice_en": "Pay attention to cocoa origin, percentage, and nut/liqueur fillings; check low-sugar boundaries first.",
+      "ask_script_zh": "你平时吃巧克力喜欢偏苦的纯黑巧，还是带榛子/焦糖夹心的？",
+      "ask_script_en": "Do you prefer clean dark single-origin bars or milk/praline styles?",
+      "card_snippet_zh": "找了一盒风味比较干净的单品巧克力，配茶或咖啡都很顺口。",
+      "card_snippet_en": "Found a clean single-origin bar that pairs well with afternoon tea or coffee.",
+      "tags": [
+        "snacks",
+        "sugar_check",
+        "consumable"
+      ]
+    },
+    {
+      "id": "GI-09",
+      "gift_type": "everyday",
+      "subcategory": "food_drink",
+      "who": [
+        "parents",
+        "mentor",
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥200–¥500",
+      "budget_usd": "$30–$80",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "好茶（高货单品小罐：高山乌龙 / 老白茶 / 岩茶）",
+      "title_en": "High-Grade Loose-Leaf Tea (Small Tin, Top Quality)",
+      "advice_zh": "茶叶“送贵的、送小罐好货”比买一大堆普通茶包得体得多；老白茶、高山乌龙都很适合平时泡茶的长辈或导师。",
+      "advice_en": "For tea, give a small tin of genuinely good leaves rather than a bulky box — aged white tea or high-mountain oolong are reliable.",
+      "ask_script_zh": "看你桌上有个顺手的茶杯，平时更常喝乌龙、白茶还是普洱？",
+      "ask_script_en": "Noticed your daily tea tumbler — do you lean toward floral oolong, aged white tea, or roasted greens?",
+      "card_snippet_zh": "记得你平时常泡茶，挑了一小罐干净耐泡的好茶，加班或周末都能喝上一杯。",
+      "card_snippet_en": "Picked a small tin of clean single-origin tea to match your morning routine.",
+      "tags": [
+        "tea",
+        "coffee_tea",
+        "consumable",
+        "workplace_safe"
+      ]
+    },
+    {
+      "id": "GI-10",
+      "gift_type": "everyday",
+      "subcategory": "food_drink",
+      "who": [
+        "mentor",
+        "colleague",
+        "friend",
+        "partner"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥90–¥200",
+      "budget_usd": "$15–$32",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "单品浅烘/中烘咖啡豆或气泡饮组合",
+      "title_en": "Single-Origin Pour-Over Beans or Sparkling Drink Pack",
+      "advice_zh": "对每天手冲或喝冷萃的同事/导师最稳：体面不超职场限额、通勤好拎、喝完零负担，也不会造成回礼压力。",
+      "advice_en": "Ideal for daily coffee drinkers or teammates: easy to carry home, zero shelf clutter, and stays comfortably light.",
+      "ask_script_zh": "这周见你常喝手冲/冷萃，你是喜欢果酸明显一点的浅烘，还是坚果可可调的中深烘？",
+      "ask_script_en": "You drink pour-over most mornings — do you lean bright floral light-roast or nutty medium-roast?",
+      "card_snippet_zh": "一点顺手的小心意，正好配合你平时的咖啡习惯，喝完就好，完全不用放在心上。",
+      "card_snippet_en": "A small bag aligned with your daily coffee routine — strictly a light thank-you with zero expectations.",
+      "tags": [
+        "coffee",
+        "coffee_tea",
+        "consumable",
+        "workplace_safe"
+      ]
+    },
+    {
+      "id": "GI-11",
+      "gift_type": "everyday",
+      "subcategory": "food_drink",
+      "who": [
+        "friend",
+        "partner",
+        "mentor"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥200–¥500",
+      "budget_usd": "$30–$80",
+      "safety": "confirm_first",
+      "lead_days": 1,
+      "title_zh": "红酒 / 起泡酒（仅送确定饮酒且匹配口味的人）",
+      "title_en": "Red or Sparkling Wine (Gated Strictly on Drinker Status)",
+      "advice_zh": "第一先确认对方喝不喝酒、方便带回家吗；第二靠你自己的选酒品味挑一瓶风味稳的起泡酒或干红，别只看酒标。",
+      "advice_en": "First verify they actually drink alcohol and can carry a bottle home; then pick a varietal you can personally vouch for.",
+      "ask_script_zh": "平时周末在家会小酌一点红酒或起泡酒吗，还是更喜欢无酒精的气泡饮？",
+      "ask_script_en": "Do you enjoy wine or sparkling bottles at home, or prefer non-alcoholic drinks?",
+      "card_snippet_zh": "挑了一支我自己喝过觉得干净易饮的起泡酒，找个轻松的晚上慢慢喝。",
+      "card_snippet_en": "Brought a crisp bottle I can vouch for personally — save it for an easy evening.",
+      "tags": [
+        "wine",
+        "alcohol",
+        "confirm_drinker"
+      ]
+    },
+    {
+      "id": "GI-12",
+      "gift_type": "everyday",
+      "subcategory": "health_relaxation",
+      "who": [
+        "parents",
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥220–¥500",
+      "budget_usd": "$35–$80",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "轻量级肩颈 / 腰部热敷按摩仪",
+      "title_en": "Lightweight Heated Neck & Shoulder Massager",
+      "advice_zh": "久坐电脑前或长辈看电视时非常实用，重点选轻便、按键简单、不用复杂 App 配对的款式。",
+      "advice_en": "Practical everyday relief for desk workers or parents; pick lightweight models with simple physical buttons.",
+      "ask_script_zh": "晚上窝在沙发看电视时，你喜欢插电款还是无线充电、轻一点可以走动的肩颈热敷？",
+      "ask_script_en": "For evening relaxation, do you prefer a corded heater or a lightweight cordless wrap?",
+      "card_snippet_zh": "希望平时久坐或晚上看剧时能帮肩膀松一松，按键很简单的，不用研究说明书。",
+      "card_snippet_en": "Something light and straightforward for evening shoulder relief — no complicated setup.",
+      "tags": [
+        "relaxation",
+        "parents_fit",
+        "practical"
+      ]
+    },
+    {
+      "id": "GI-13",
+      "gift_type": "everyday",
+      "subcategory": "health_relaxation",
+      "who": [
+        "parents",
+        "partner"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥250–¥550",
+      "budget_usd": "$40–$85",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "泡脚桶（看养生习惯与家里收纳空间）",
+      "title_en": "Foot-Soaking Tub (Check Home Space & Wellness Habit)",
+      "advice_zh": "养生党会很爱，但非可折叠款很占卫生间位置、倒水也沉；送之前先确认对方真的有泡脚习惯且家里放得下。",
+      "advice_en": "Great for wellness enthusiasts, but bulky to store and heavy to drain — confirm they actually want one and have space.",
+      "ask_script_zh": "冬天到了你平时会有泡脚的习惯吗，家里卫生间放一个折叠足浴盆会不会占地？",
+      "ask_script_en": "Do you enjoy evening foot soaks in winter, or would a tub just eat up bathroom floor space?",
+      "card_snippet_zh": "天冷了，晚上泡一泡暖和点；特意挑了不怎么占地的款。",
+      "card_snippet_en": "Picked a compact foldable option so winter evenings feel a bit warmer without crowding the floor.",
+      "tags": [
+        "relaxation",
+        "home_space_check"
+      ]
+    },
+    {
+      "id": "GI-14",
+      "gift_type": "everyday",
+      "subcategory": "health_relaxation",
+      "who": [
+        "parents"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥200–¥500",
+      "budget_usd": "$30–$80",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "维生素 / 鱼油等保健品（除非明确在吃，否则不随便送）",
+      "title_en": "Vitamins & Fish Oil (Only Exact Confirmed Regimen)",
+      "advice_zh": "保健品属于个人健康选择，各人体质和正在吃的药不同，没确认对方正在吃同一牌子、同一剂量前不要随便送，很容易被封存吃灰。",
+      "advice_en": "Supplements carry dietary and medication context — never gift blindly unless they explicitly take that exact brand and ask for a restock.",
+      "ask_script_zh": "我不太敢乱买保健品怕跟平时饮食冲突，你现在固定在吃哪几样需要我顺手带吗？",
+      "ask_script_en": "I never want to guess with vitamins — is there an exact bottle you already take and want restocked?",
+      "card_snippet_zh": "按你平时固定在吃的牌子补了一瓶，吃完了再告诉我。",
+      "card_snippet_en": "Restocked the exact supplement already in your routine.",
+      "tags": [
+        "health",
+        "high_miss",
+        "dietary_check"
+      ]
+    },
+    {
+      "id": "GI-15",
+      "gift_type": "everyday",
+      "subcategory": "jewelry",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥500–¥1,800",
+      "budget_usd": "$75–$280",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "极简金饰 / 银饰项链或手链（先看平时戴金还是银）",
+      "title_en": "Minimal Gold/Silver Necklace or Bracelet (Match Daily Metal)",
+      "advice_zh": "先观察对方平时戴金还是戴银、偏好极简小巧还是夸张设计；顺着已有材质和尺度买基本不会翻车。",
+      "advice_en": "Watch whether they wear gold or silver daily and whether they lean minimal or bold — match that exact metal tone and scale.",
+      "ask_script_zh": "发现你平时常戴细细的金色饰品，耳钉和细项链里你平时更常戴哪一种？",
+      "ask_script_en": "I noticed you wear minimal gold pieces most days — do you reach for delicate pendants or everyday bracelets more?",
+      "card_snippet_zh": "照着你平时常戴的金色极简款挑了一条，日常搭毛衣或衬衫都顺眼。",
+      "card_snippet_en": "Matched the minimal gold pieces you already wear so it blends into your everyday rotation.",
+      "tags": [
+        "jewelry",
+        "gold_or_silver"
+      ]
+    },
+    {
+      "id": "GI-16",
+      "gift_type": "everyday",
+      "subcategory": "jewelry",
+      "who": [
+        "partner",
+        "parents",
+        "friend"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥500–¥2,000",
+      "budget_usd": "$75–$300",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "百搭珍珠耳饰或吊坠",
+      "title_en": "Classic Pearl Earrings or Pendant",
+      "advice_zh": "珍珠本身非常百搭，适合伴侣、妈妈和挚友；送耳饰前只确认一下对方有没有耳洞、金属针不过敏即可。",
+      "advice_en": "Pearls go effortlessly with almost any wardrobe; just check whether they have pierced ears or prefer a pendant.",
+      "ask_script_zh": "你平时戴耳饰多吗，还是更常戴不用摘的项链或胸针？",
+      "ask_script_en": "Do you wear earrings day-to-day, or prefer necklaces and brooches?",
+      "card_snippet_zh": "珍珠怎么搭都很温柔耐看，送你一对平时通勤和聚会都能戴的小耳钉。",
+      "card_snippet_en": "Pearls go with everything — hoping these feel effortless for both workdays and dinners out.",
+      "tags": [
+        "jewelry",
+        "pearls",
+        "parents_fit"
+      ]
+    },
+    {
+      "id": "GI-17",
+      "gift_type": "everyday",
+      "subcategory": "jewelry",
+      "who": [
+        "partner"
+      ],
+      "budget_tier": "2000_plus",
+      "budget_rmb": "¥1,200–¥5,000+",
+      "budget_usd": "$180–$750+",
+      "safety": "confirm_first",
+      "lead_days": 7,
+      "title_zh": "戒指（尺寸和关系含义很强 · 明确后才送）",
+      "title_en": "Ring (Exact Finger Size & Clear Relational Signal Required)",
+      "advice_zh": "戒指既有精确毫米指圈要求，又带着很强的关系信号；关系与场合没完全明确、或没量准指围前绝不盲买。",
+      "advice_en": "Rings carry unmistakable relational signal and exact millimeter sizing — never buy blind without mutual clarity and accurate size.",
+      "ask_script_zh": "挑戒指差半号戴着都不舒服，咱们抽空一起去柜台量一下指围和试戴款式吧？",
+      "ask_script_en": "Half a millimeter changes ring comfort — want to stop by a shop together to check sizing and styles?",
+      "card_snippet_zh": "量准尺寸、一起挑定的款式，比硬猜一个不合手的惊喜更踏实。",
+      "card_snippet_en": "Chosen together at the right size so you can wear it comfortably every day.",
+      "tags": [
+        "jewelry",
+        "ring",
+        "high_miss",
+        "partner_only"
+      ]
+    },
+    {
+      "id": "GI-18",
+      "gift_type": "everyday",
+      "subcategory": "plush_cultural",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥180–¥450",
+      "budget_usd": "$28–$70",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "Jellycat 热门或新款毛绒玩偶",
+      "title_en": "Jellycat-Style Soft Plushie (Popular or New Release)",
+      "advice_zh": "对喜欢可爱毛绒、桌面小陪伴的人来说，Jellycat 之类质感软糯的新款或热门款基本稳妥；极简反感占地方的人则跳过。",
+      "advice_en": "Popular Jellycat-style releases are a cheerful safe bet for plush lovers; skip if they guard shelf space strictly.",
+      "ask_script_zh": "你平时喜欢床头放只软乎乎的小玩偶吗，偏爱小动物还是水果蔬菜那种搞怪款？",
+      "ask_script_en": "Do you like soft plushies on the sofa, or prefer keeping surfaces completely clear?",
+      "card_snippet_zh": "看到这只小家伙第一反应就是很配你的气场，带回来给你捏着解压。",
+      "card_snippet_en": "Saw this soft little release and thought it belonged on your sofa.",
+      "tags": [
+        "plushie",
+        "cute",
+        "clutter_check"
+      ]
+    },
+    {
+      "id": "GI-19",
+      "gift_type": "everyday",
+      "subcategory": "plush_cultural",
+      "who": [
+        "friend",
+        "partner",
+        "colleague"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥60–¥200",
+      "budget_usd": "$10–$30",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "博物馆 / 景区文创周边（出差旅行顺路带）",
+      "title_en": "Museum or Scenic-Spot Cultural Merch (Picked Up on Trips)",
+      "advice_zh": "出差或旅行路过博物馆、美术馆时顺路挑一件精致书签、帆布包或小物，比在网店刻意搜“伴手礼”自然得多。",
+      "advice_en": "Picking up a museum bookmark, tote, or small craft while traveling feels far more natural than hunting generic souvenirs online.",
+      "ask_script_zh": "我下周出差顺路会去那家博物馆，你平时喜欢收集书签、帆布包还是冰箱贴？",
+      "ask_script_en": "I am passing by that museum on my trip next week — do you actually use bookmarks, totes, or magnets?",
+      "card_snippet_zh": "出差路过博物馆顺手挑的小周边，想起你之前聊过相关展览就带回来了。",
+      "card_snippet_en": "Passed the museum shop on my trip and picked up a small keepsake that reminded me of our chat.",
+      "tags": [
+        "cultural",
+        "travel",
+        "workplace_safe"
+      ]
+    },
+    {
+      "id": "GI-20",
+      "gift_type": "everyday",
+      "subcategory": "plush_cultural",
+      "who": [
+        "friend",
+        "partner"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥80–¥260",
+      "budget_usd": "$12–$40",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "明确喜欢的作品 / 宠物 / 本命图案小物",
+      "title_en": "Merch Tied to Their Confirmed Favorite Book, Film, or Pet Motif",
+      "advice_zh": "从对方**已经明确喜欢**的作品、养的宠物或本人公开收藏的图案切入，绝不要用“你是什么星座我就买什么”硬套。",
+      "advice_en": "Start only from a film, book, pet, or collectible motif they explicitly love — never guess personality from zodiac.",
+      "ask_script_zh": "你平时手机壳或桌面小物，更喜欢简洁纯色还是带小猫/你喜欢的动漫元素？",
+      "ask_script_en": "Do you enjoy little nods to your favorite book/pet on desk accessories, or prefer plain minimal?",
+      "card_snippet_zh": "刚好看到这个你一直喜欢的角色正版小物，留给你当书桌小彩蛋。",
+      "card_snippet_en": "Spotted an official little piece from the series you actually follow.",
+      "tags": [
+        "motif",
+        "fandom",
+        "pet_motif"
+      ]
+    },
+    {
+      "id": "GI-21",
+      "gift_type": "everyday",
+      "subcategory": "home_daily",
+      "who": [
+        "friend",
+        "colleague",
+        "partner",
+        "mentor"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥80–¥220",
+      "budget_usd": "$12–$35",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "一件顺手的单只杯子 / 手工茶杯",
+      "title_en": "Single Well-Balanced Everyday Mug or Tea Cup",
+      "advice_zh": "选一件手感好、容量合用的单只杯子或茶器，别送成套大礼盒；适合有喝咖啡/泡茶习惯的人，先确认对方家里不缺杯子。",
+      "advice_en": "Pick one tactile, well-sized mug or tea cup rather than a boxed set — ideal for daily coffee/tea drinkers.",
+      "ask_script_zh": "你平时在工位/书桌最常用多大容量的杯子，习惯带盖还是敞口陶瓷杯？",
+      "ask_script_en": "What mug size do you reach for at your desk — compact ceramic or covered travel tumbler?",
+      "card_snippet_zh": "看着手感很舒服的一只单杯，希望每天泡第一杯茶/咖啡时用着顺手。",
+      "card_snippet_en": "One solid everyday cup picked for your morning pour-over or tea routine.",
+      "tags": [
+        "home",
+        "coffee_tea",
+        "workplace_safe"
+      ]
+    },
+    {
+      "id": "GI-22",
+      "gift_type": "everyday",
+      "subcategory": "home_daily",
+      "who": [
+        "friend",
+        "partner",
+        "parents"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥25–¥90",
+      "budget_usd": "$5–$15",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "与地点 / 宠物 / 照片相关的精致冰箱贴",
+      "title_en": "Fridge Magnet Tied to a Place, Pet, or Shared Photo",
+      "advice_zh": "冰箱贴最忌千篇一律地标款，选和对方真的有关的地点、养的宠物或照片定制一个小磁贴，便宜又不占桌面。",
+      "advice_en": "Skip generic tourist magnets — choose one tied to their city, pet, or shared trip so it earns its spot on the fridge.",
+      "ask_script_zh": "你家冰箱门平时贴东西吗，还是磁吸面习惯留白？",
+      "ask_script_en": "Do you keep magnets on your fridge door, or prefer it completely bare?",
+      "card_snippet_zh": "小东西不占地，贴在冰箱上路过看一眼挺开心。",
+      "card_snippet_en": "Small footprint, easy smile every time you open the fridge.",
+      "tags": [
+        "home",
+        "low_clutter",
+        "travel"
+      ]
+    },
+    {
+      "id": "GI-23",
+      "gift_type": "everyday",
+      "subcategory": "home_daily",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥150–¥420",
+      "budget_usd": "$25–$65",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "分格首饰收纳盒 / 旅行便携首饰包",
+      "title_en": "Compact Jewelry Organizer Box or Travel Pouch",
+      "advice_zh": "如果对方平时戴耳钉、项链或戒指，一个内衬柔软、分区合理的首饰收纳盒是真的每天都会用到的实用好物。",
+      "advice_en": "Genuinely practical for anyone who wears earrings, necklaces, or rings — soft-lined compartments stop tangles on trips.",
+      "ask_script_zh": "你出差或旅行时首饰一般怎么装，需要带独立戒指槽和防氧化格的便携小盒吗？",
+      "ask_script_en": "How do you pack rings and necklaces on trips — could a compact soft-lined travel case help?",
+      "card_snippet_zh": "看你平时小饰品容易放乱，挑了个软衬分格的小收纳盒，出门也能塞进包里。",
+      "card_snippet_en": "For keeping your daily gold studs and necklaces untangled at home and on trips.",
+      "tags": [
+        "home",
+        "jewelry",
+        "practical"
+      ]
+    },
+    {
+      "id": "GI-24",
+      "gift_type": "everyday",
+      "subcategory": "digital_hobbies",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥400–¥1,800",
+      "budget_usd": "$60–$280",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "耳机 / 机械键盘 / 拍立得 / 阅读器（需本人定型号）",
+      "title_en": "Earbuds, Keyboard, Instant Camera, or E-Reader (Recipient Picks Model)",
+      "advice_zh": "只送给已经有明确使用习惯的人（比如早就想换降噪耳机或一直用阅读器），并且让对方自己确认型号、轴体和颜色。",
+      "advice_en": "Only gift to someone with clear daily usage habits — and let them confirm the exact model, switch feel, or color.",
+      "ask_script_zh": "记得你之前提过想换耳机/键盘，你心水列表里是不是已经有固定想买的那一两个型号？",
+      "ask_script_en": "You mentioned wanting an upgrade earlier — do you already have an exact model saved on your shortlist?",
+      "card_snippet_zh": "不替你瞎选参数了，直接按你收藏夹里的型号拿下。",
+      "card_snippet_en": "Left the spec sheet to you — went straight for the exact model on your shortlist.",
+      "tags": [
+        "digital",
+        "high_miss",
+        "confirm_model"
+      ]
+    },
+    {
+      "id": "GI-25",
+      "gift_type": "everyday",
+      "subcategory": "digital_hobbies",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "2000_plus",
+      "budget_rmb": "¥2,000–¥10,000+",
+      "budget_usd": "$300–$1,500+",
+      "safety": "confirm_first",
+      "lead_days": 3,
+      "title_zh": "相机镜头（学问极深 · 严禁替摄影师做主）",
+      "title_en": "Camera Lens (Deep Minefield — Never Decide for Them)",
+      "advice_zh": "相机镜头从广角到长焦、卡口到光圈全都是深水区；千万别凭感觉替人选镜头，最多给预算额度或请对方把精确链接发你。",
+      "advice_en": "From focal length to mount and aperture, camera lenses are a minefield — never guess. Agree on a cap and let them pick the exact lens.",
+      "ask_script_zh": "镜头参数太深了，我不敢替你拿主意——你下一支最想入的焦段和型号是哪颗，预算内我来买单？",
+      "ask_script_en": "Lenses are way too specialized to guess — which exact mount and focal length is next on your list?",
+      "card_snippet_zh": "不敢在焦段和卡口上替你做主，这笔镜头基金留给你自己挑最想要的那颗。",
+      "card_snippet_en": "Way too smart to guess your focal length — this lens fund goes toward your exact pick.",
+      "tags": [
+        "digital",
+        "photography",
+        "high_miss"
+      ]
+    },
+    {
+      "id": "GI-26",
+      "gift_type": "everyday",
+      "subcategory": "apparel",
+      "who": [
+        "partner",
+        "parents",
+        "friend"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥180–¥600",
+      "budget_usd": "$28–$95",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "羊绒围巾 / 针织帽（低尺码风险的秋冬保暖件）",
+      "title_en": "Soft Scarf or Knit Hat (Low Fit-Risk Outerwear)",
+      "advice_zh": "穿搭里围巾和帽子几乎不挑尺码、退换也少，选对方常穿大衣能配上的燕麦色、米白、深灰等中性色最稳。",
+      "advice_en": "Scarves and knit hats carry minimal sizing risk; stick to neutral tones (oatmeal, charcoal, cream) that match their winter coat.",
+      "ask_script_zh": "冬天平时出门你更习惯戴围巾还是毛线帽，喜欢浅米色系还是深色百搭？",
+      "ask_script_en": "Do you wear scarves or beanies more in winter, and prefer neutral oatmeal or darker tones?",
+      "card_snippet_zh": "选了个不挑衣服的温柔中性色，冬天早晚出门挡挡风。",
+      "card_snippet_en": "Picked a soft neutral tone that goes with your winter coat for chilly commutes.",
+      "tags": [
+        "apparel",
+        "winter",
+        "parents_fit"
+      ]
+    },
+    {
+      "id": "GI-27",
+      "gift_type": "everyday",
+      "subcategory": "apparel",
+      "who": [
+        "partner"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥600–¥3,000+",
+      "budget_usd": "$90–$450+",
+      "safety": "confirm_first",
+      "lead_days": 2,
+      "title_zh": "包 / 钱包 / 墨镜 / 衣服鞋子（一起逛街挑买）",
+      "title_en": "Bags, Wallets, Sunglasses, or Shoes (Shop Together)",
+      "advice_zh": "包型肩带长度、墨镜鼻托贴合度、衣服剪裁和鞋楦太私人了；最聪明的送法不是自己盲买，而是约着一起逛街试完买单。",
+      "advice_en": "Bag ergonomics, sunglass bridges, and shoe lasts are too personal to guess — turn a co-shopping outing into the gift.",
+      "ask_script_zh": "衣服包包很看上身版型，这周六下午留出来，我陪你去店里试到满意再刷卡？",
+      "ask_script_en": "Fit and strap length vary so much — want to spend Saturday afternoon trying options together and picking your favorite?",
+      "card_snippet_zh": "与其买回去再麻烦你退换，不如一起逛街试到最舒服的那一件。",
+      "card_snippet_en": "Zero return errands — let us go try things on together and pick what actually feels great.",
+      "tags": [
+        "apparel",
+        "high_miss",
+        "partner_only"
+      ]
+    },
+    {
+      "id": "GI-28",
+      "gift_type": "custom",
+      "subcategory": "handwriting_records",
+      "who": [
+        "partner",
+        "friend",
+        "parents",
+        "mentor"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥10–¥80",
+      "budget_usd": "$2–$12",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "手写明信片 / 手写信（长期坚持最有分量）",
+      "title_en": "Handwritten Postcard or Sincere Letter",
+      "advice_zh": "出差旅行随手寄明信片，或在普通日子写一封讲真话的手写信；写具体小事、不套模板，可以坚持很多年。",
+      "advice_en": "Send postcards casually while away, or write an honest letter referencing specific moments — sincerity beats expensive gifts.",
+      "ask_script_zh": "确认好对方方便收信的地址（或直接夹在礼物盒里当面递交）。",
+      "ask_script_en": "Confirm a reliable mailing address (or hand it directly inside a small card envelope).",
+      "card_snippet_zh": "写在这里的每一句都是想起你的真实瞬间，不用回信，看见开心就好。",
+      "card_snippet_en": "Just wanted to put a few real memories on paper — no need to write back.",
+      "tags": [
+        "custom",
+        "same_day",
+        "low_clutter",
+        "zero_pressure"
+      ]
+    },
+    {
+      "id": "GI-29",
+      "gift_type": "custom",
+      "subcategory": "handwriting_records",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥30–¥120",
+      "budget_usd": "$5–$18",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "车票 / 电影票根 / 门票整理纪念页",
+      "title_en": "Pressed Train, Flight & Movie Ticket Stub Page",
+      "advice_zh": "把一起坐过的车票、机票、看过的电影票根整理成一页加上小手写备注——真实就够了，不需要昂贵装裱。",
+      "advice_en": "Arrange real train, flight, and movie stubs onto one clean page with short captions — authenticity is enough.",
+      "ask_script_zh": "你平时喜欢把纪念小页夹在笔记本里，还是放书桌小框里？",
+      "ask_script_en": "Do you prefer keeping paper keepsakes tucked into an album/book, or out on a shelf?",
+      "card_snippet_zh": "翻抽屉把咱们攒下来的几张票根理成了一页，每张旁边都记了那天的小事。",
+      "card_snippet_en": "Put together the ticket stubs from our trips onto one page with quick notes from each day.",
+      "tags": [
+        "custom",
+        "memories",
+        "low_clutter"
+      ]
+    },
+    {
+      "id": "GI-30",
+      "gift_type": "custom",
+      "subcategory": "birthday_custom",
+      "who": [
+        "parents",
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥80–¥220",
+      "budget_usd": "$12–$35",
+      "safety": "safe_blind",
+      "lead_days": 4,
+      "title_zh": "生日报 / 生日定制月亮（单人或双人版）",
+      "title_en": "Birth-Date Newspaper or Customized Birthday Moon",
+      "advice_zh": "适合纪念生辰或在一起的日期；但定制月亮最好附上一张小卡片写清那个日期对你们的意义，别让它变成看不懂的装饰品。",
+      "advice_en": "Works best when paired with a short card explaining why that exact date matters to the two of you.",
+      "ask_script_zh": "提前核对好阳历出生年月日（和出生城市），别把日期印错。",
+      "ask_script_en": "Double-check the exact birth date and location before ordering custom print.",
+      "card_snippet_zh": "把那天夜里的月相留了下来，记录我们走过的又一年。",
+      "card_snippet_en": "Saved the moon phase from that exact night to mark another year together.",
+      "tags": [
+        "custom",
+        "birthday"
+      ]
+    },
+    {
+      "id": "GI-31",
+      "gift_type": "custom",
+      "subcategory": "birthday_custom",
+      "who": [
+        "partner",
+        "friend",
+        "parents",
+        "colleague"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥180–¥480",
+      "budget_usd": "$28–$75",
+      "safety": "confirm_first",
+      "lead_days": 3,
+      "title_zh": "定制低糖好口味生日蛋糕",
+      "title_en": "Custom Birthday Cake (Flavor & Low-Sugar First)",
+      "advice_zh": "记住一条铁律：蛋糕的口味和减糖控制永远比浮夸翻糖造型重要！提前问忌口（芒果/坚果/酒精/奶制品）。",
+      "advice_en": "Rule of thumb: flavor and restrained sugar matter far more than flashy fondant decoration — always check dietary limits.",
+      "ask_script_zh": "蛋糕你更喜欢水果茶香清爽一点的，还是巧克力坚果类的，糖分要不要尽量减淡？",
+      "ask_script_en": "For cake flavors, do you lean light fruit/tea or rich chocolate, and should I ask for low-sugar?",
+      "card_snippet_zh": "专门叮嘱了少糖多水果，不用拍太久照片，趁新鲜分着吃掉最开心。",
+      "card_snippet_en": "Asked the baker for light sweetness and fresh fruit — meant to be eaten, not just photographed.",
+      "tags": [
+        "custom",
+        "birthday",
+        "food",
+        "sugar_check"
+      ]
+    },
+    {
+      "id": "GI-32",
+      "gift_type": "custom",
+      "subcategory": "photos_memories",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥80–¥260",
+      "budget_usd": "$12–$40",
+      "safety": "safe_blind",
+      "lead_days": 7,
+      "title_zh": "少量精选照片相册 / 胶卷钥匙扣 / 照片夜灯",
+      "title_en": "Curated Short Photo Album, Film Roll Keychain, or Photo Night Light",
+      "advice_zh": "挑 12–24 张有故事的照片远比一次塞满整本相册好看；夜灯、胶卷、小人更适合喜欢轻松可爱风格的朋友。",
+      "advice_en": "Picking a few meaningful photos looks far better than cramming everything in; film rolls and night lights suit lighthearted tastes.",
+      "ask_script_zh": "平时卧室喜欢留小夜灯吗，还是睡觉时喜欢全黑环境？",
+      "ask_script_en": "Do you like a soft bedside night light, or prefer keeping the bedroom completely dark?",
+      "card_snippet_zh": "从相册里精挑了最有印象的十几张，比手机里翻着更有温度。",
+      "card_snippet_en": "Culled down to just our favorite dozen frames — nicer to hold than scrolling a camera roll.",
+      "tags": [
+        "custom",
+        "photos",
+        "memories"
+      ]
+    },
+    {
+      "id": "GI-33",
+      "gift_type": "custom",
+      "subcategory": "geography_travel",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥60–¥260",
+      "budget_usd": "$10–$42",
+      "safety": "safe_blind",
+      "lead_days": 7,
+      "title_zh": "共同读书/生活城市拼图 & 自制旅行地图",
+      "title_en": "Shared City Puzzle & Hand-Marked Travel Map",
+      "advice_zh": "用你们一起读过书、工作或旅行的城市做拼图或地图，标出已经去过和未来想一起去的地方，把地理记忆变成对话。",
+      "advice_en": "Map the cities where you studied, lived, or traveled — marking places visited and spots you want to explore next.",
+      "ask_script_zh": "确认对方家里方便摆拼图或挂画，还是做成可折叠的旅行手册页。",
+      "ask_script_en": "Check whether they enjoy framing puzzles or prefer a foldable travel map booklet.",
+      "card_snippet_zh": "把咱们走过的城市和下一次想去的地方标在同一张图上，剩下的留白慢慢填。",
+      "card_snippet_en": "Marked the cities we've walked so far and left room for wherever we decide to head next.",
+      "tags": [
+        "custom",
+        "travel",
+        "memories"
+      ]
+    },
+    {
+      "id": "GI-34",
+      "gift_type": "custom",
+      "subcategory": "design_pets",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥300–¥1,200",
+      "budget_usd": "$45–$180",
+      "safety": "confirm_first",
+      "lead_days": 21,
+      "title_zh": "定制元素首饰（项链/手链）或宠物肖像/玩偶",
+      "title_en": "Custom-Motif Jewelry or Pet Portrait / Plush",
+      "advice_zh": "定制首饰前必须先收集对方喜欢的日常元素、金/银材质和穿搭习惯；宠物肖像/玩偶只在对方乐于展示宠物时才有意义。",
+      "advice_en": "Collect their favorite elements, gold/silver preference, and daily style before commissioning; pet keepsakes work only if they love displaying pet items.",
+      "ask_script_zh": "如果你家小猫/小狗做成小肖像挂件或徽章，你平时会想挂包上或摆桌边吗？",
+      "ask_script_en": "Would you enjoy a small custom portrait or charm of your pet on your desk/bag, or prefer keeping pet photos private?",
+      "card_snippet_zh": "把你们最常一起出现的日常元素藏进细节里，工期等了两周终于好了。",
+      "card_snippet_en": "Built this slowly around the small motifs and materials you actually wear.",
+      "tags": [
+        "custom",
+        "jewelry",
+        "pet_motif",
+        "long_lead"
+      ]
+    },
+    {
+      "id": "GI-35",
+      "gift_type": "custom",
+      "subcategory": "creative_digital",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥0–¥80",
+      "budget_usd": "$0–$12",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "AI 写曲 + 自己亲手填词的专属歌曲",
+      "title_en": "Custom Song (AI Melody + Your Own Hand-Written Lyrics)",
+      "advice_zh": "千万别让 AI 直接生成肉麻套话歌词——曲子可以交给 AI 尝试几种风格，但歌词一定要自己写进共同暗号和真实细节，真诚比编曲重要。",
+      "advice_en": "Let AI generate the backing melody, then write and edit every line of lyrics yourself with real inside jokes — sincerity beats production.",
+      "ask_script_zh": "不用剧透，顺手问一句对方最近听歌偏好民谣、R&B 还是轻快流行曲风。",
+      "ask_script_en": "Casually check whether they have been into acoustic, lo-fi R&B, or upbeat indie tracks lately.",
+      "card_snippet_zh": "曲子是工具生成的，但每一句词都是我坐在桌前一条条想起咱俩写下来的。",
+      "card_snippet_en": "The melody came from software, but every lyric is a real memory I wrote down for you.",
+      "tags": [
+        "custom",
+        "same_day",
+        "low_clutter",
+        "high_effort"
+      ]
+    },
+    {
+      "id": "GI-36",
+      "gift_type": "custom",
+      "subcategory": "creative_digital",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥0–¥150",
+      "budget_usd": "$0–$22",
+      "safety": "safe_blind",
+      "lead_days": 3,
+      "title_zh": "Vibe Coding 专属小网页（双人纪念页 / 互动信）",
+      "title_en": "Vibe-Coded Private Mini Website for Two",
+      "advice_zh": "用 vibe coding 做一个只有你们俩懂的小网页（时间线、小测验、票根墙），注意保护双方隐私（不裸奔真实住址），手机端浏览要顺滑。",
+      "advice_en": "Build a small private webpage holding your shared timeline, photos, or inside jokes; keep personal data private and mobile-friendly.",
+      "ask_script_zh": "做完把链接发给对方时附上一句专属口令，既零占地又随时能打开看。",
+      "ask_script_en": "Share a private link with an inside-joke passcode — zero shelf clutter and easy to revisit anytime.",
+      "card_snippet_zh": "搭了一个只属于咱俩的小网页，里面藏了几张老照片和只有我们懂的暗号。",
+      "card_snippet_en": "Put together a tiny private page with a few photos and inside jokes just for us.",
+      "tags": [
+        "custom",
+        "low_clutter",
+        "high_effort"
+      ]
+    },
+    {
+      "id": "GI-37",
+      "gift_type": "experience",
+      "subcategory": "culture_stage",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥300–¥1,200",
+      "budget_usd": "$45–$180",
+      "safety": "confirm_first",
+      "lead_days": 5,
+      "title_zh": "电影 / 音乐剧 / 话剧 / 歌剧演出",
+      "title_en": "Cinema, Musical, Stage Play, or Opera Night",
+      "advice_zh": "对方不缺东西时，送一段共同时间往往比物品更好；千万别没确认时间就买不可退改的固定场次，先给两个可选日期并留出改期余地。",
+      "advice_en": "When they lack nothing, share an evening out — never lock non-refundable tickets before checking their calendar and interest.",
+      "ask_script_zh": "下个月有部口碑不错的话剧/音乐剧，这几个周末里哪天你比较空，还是更想换个别的活动？",
+      "ask_script_en": "There is a musical/play running next month — do either of these two weekends feel relaxed, or would you rather skip stage shows?",
+      "card_snippet_zh": "还没锁死不可退场次，挑你最轻松的一个周末一起去看看戏。",
+      "card_snippet_en": "No rigid tickets locked yet — pick whichever evening feels lightest for you.",
+      "tags": [
+        "experience",
+        "lacks_nothing",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-38",
+      "gift_type": "experience",
+      "subcategory": "culture_stage",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥120–¥400",
+      "budget_usd": "$20–$65",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "美术馆展览 / 博物馆 / 水族馆半日游",
+      "title_en": "Art Exhibition, Museum, or Aquarium Afternoon",
+      "advice_zh": "节奏舒缓、时间灵活、不用担心体力透支，走累了还能顺便喝杯茶或咖啡；适合喜欢安静看展的人，不把送礼人自己的硬核爱好硬塞给对方。",
+      "advice_en": "Unhurried pace with flexible timing and low fatigue — pair with tea or coffee afterward without overpacking the schedule.",
+      "ask_script_zh": "最近有个新展/水族馆夜场挺清净的，周末有兴趣去逛半天顺便喝杯热茶吗？",
+      "ask_script_en": "There is a quiet exhibit on this weekend — feel like an unhurried afternoon walk and tea afterward?",
+      "card_snippet_zh": "不赶行程，就慢慢逛半天展览、找家安静的店坐一坐。",
+      "card_snippet_en": "No packed itinerary — just a slow afternoon browsing and catching up over tea.",
+      "tags": [
+        "experience",
+        "lacks_nothing",
+        "parents_fit",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-39",
+      "gift_type": "experience",
+      "subcategory": "wellness_outing",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥350–¥1,200",
+      "budget_usd": "$55–$180",
+      "safety": "confirm_first",
+      "lead_days": 3,
+      "title_zh": "泡澡 / 温泉 / 专业肩颈按摩放松",
+      "title_en": "Hot Spring, Bathhouse, or Spa Massage Session",
+      "advice_zh": "对平时工作紧绷、什么都不缺的人特别管用；确认对方接受按摩或温泉环境，预约可改期时段，并留出不合口味时换成咖啡散步的余地。",
+      "advice_en": "Restorative for overworked friends or partners who want zero more objects; confirm comfort level and keep booking flexible.",
+      "ask_script_zh": "最近看你挺累的，这周想不想去泡个温泉或做个肩颈放松，或者在家点外卖休息？",
+      "ask_script_en": "You've had a packed month — would a quiet spa/hot spring afternoon feel restorative, or would you rather just rest at home?",
+      "card_snippet_zh": "送你一段什么都不用想的放空时间，觉得累了随时可以改期。",
+      "card_snippet_en": "Gifting an unhurried afternoon to recharge — reschedule anytime if energy is low.",
+      "tags": [
+        "experience",
+        "relaxation",
+        "lacks_nothing",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-40",
+      "gift_type": "experience",
+      "subcategory": "active_workshop",
+      "who": [
+        "partner",
+        "friend"
+      ],
+      "budget_tier": "500_2000",
+      "budget_rmb": "¥300–¥1,500",
+      "budget_usd": "$45–$220",
+      "safety": "confirm_first",
+      "lead_days": 5,
+      "title_zh": "滑雪 / 陶艺 / 皮具 / 手冲咖啡体验课",
+      "title_en": "Ski Pass, Pottery, Leathercraft, or Pour-Over Workshop",
+      "advice_zh": "动手类课程和滑雪适合已经明确感兴趣的人；**千万不要把你自己的爱好包装成礼物强行拉对方去**，先问对方是否真有兴致。",
+      "advice_en": "Only book workshops or ski days if the recipient genuinely expressed sustained interest — never disguise your own hobby as their gift.",
+      "ask_script_zh": "你上次说想试试陶艺/滑雪，是真的想找天去体验一次，还是随便聊聊而已？不想去咱们就换别的。",
+      "ask_script_en": "You mentioned pottery/skiing casually — are you genuinely itching to try a session, or happy to swap for a cozy dinner?",
+      "card_snippet_zh": "约了一堂可以慢慢动手的体验课，要是不想去随时告诉我换成吃饭。",
+      "card_snippet_en": "Picked a hands-on workshop you were curious about — totally fine to swap for dinner instead.",
+      "tags": [
+        "experience",
+        "workshop",
+        "confirm_interest",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-41",
+      "gift_type": "experience",
+      "subcategory": "dining_travel",
+      "who": [
+        "partner",
+        "friend",
+        "parents"
+      ],
+      "budget_tier": "200_500",
+      "budget_rmb": "¥250–¥800",
+      "budget_usd": "$40–$125",
+      "safety": "safe_blind",
+      "lead_days": 2,
+      "title_zh": "一次认真安排的饭（少人安静 + 顾及忌口）",
+      "title_en": "A Thoughtfully Arranged Unhurried Meal",
+      "advice_zh": "认真提前订好对方喜欢的菜系、避开忌口和控糖雷区、选安静好聊天的座位，往往比买一件平庸的礼物更被记住。",
+      "advice_en": "Book a quiet table matching their exact tastes and dietary needs — an unhurried meal beats a mediocre physical gift.",
+      "ask_script_zh": "这周找一晚我来安排吃饭，你最近想吃热汤面、粤菜还是日料，有没有特别不想碰的口味？",
+      "ask_script_en": "Let me arrange dinner this week — are you craving warm noodles, dim sum, or something light, and any dietary skips?",
+      "card_snippet_zh": "不想送占地方的东西，只想认真安排一顿符合你口味、不用赶时间的饭。",
+      "card_snippet_en": "Skipped adding objects — just wanted an unhurried meal around the food you genuinely enjoy.",
+      "tags": [
+        "experience",
+        "food",
+        "parents_fit",
+        "lacks_nothing",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-42",
+      "gift_type": "experience",
+      "subcategory": "dining_travel",
+      "who": [
+        "partner",
+        "parents",
+        "friend"
+      ],
+      "budget_tier": "2000_plus",
+      "budget_rmb": "¥1,200–¥4,000+",
+      "budget_usd": "$180–$600+",
+      "safety": "confirm_first",
+      "lead_days": 7,
+      "title_zh": "留白的短途旅行（行程别排太满 · 留出说“不”的空间）",
+      "title_en": "Unhurried Short Weekend Trip (With Room to Say No)",
+      "advice_zh": "短途游最怕做成特种兵打卡表；酒店订可退改，每天只放 1 个核心去处，让对方随时能说“今天不想去这个景点，想回酒店睡觉”。",
+      "advice_en": "Keep bookings refundable and leave wide blank space in the itinerary so they always feel free to skip a stop and rest.",
+      "ask_script_zh": "下个月找个周末出去换两天空气，只定一个想去的咖啡馆或温泉，其他完全看当天心情，好不好？",
+      "ask_script_en": "Want a two-day change of scenery next month with zero packed schedule — just one anchor spot and total freedom to rest?",
+      "card_snippet_zh": "路线留了大把空白，所有安排都可以当天临时推翻。",
+      "card_snippet_en": "Left most of the weekend blank on purpose — feel free to veto any stop on the spot.",
+      "tags": [
+        "experience",
+        "travel",
+        "lacks_nothing",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-43",
+      "gift_type": "experience",
+      "subcategory": "dining_travel",
+      "who": [
+        "mentor",
+        "colleague",
+        "friend"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥60–¥180",
+      "budget_usd": "$10–$28",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "20 分钟轻松咖啡 / 下午茶小叙（职场零压力边界）",
+      "title_en": "Low-Key 20-Min Coffee or Tea Catch-Up",
+      "advice_zh": "给导师、前辈或忙碌的同事送体验，最怕占用对方大量私人周末时间；一杯咖啡加二十分钟真诚感谢，体面且不越界。",
+      "advice_en": "Respect mentors' and colleagues' personal calendars — a 20-minute coffee thank-you stays well within workplace comfort and caps.",
+      "ask_script_zh": "下周您方便的话想请您楼下喝杯咖啡聊二十分钟，如果最近忙就改成我把小茶叶放您桌上？",
+      "ask_script_en": "Would you enjoy a quick 20-minute coffee downstairs next week, or is a small bag of beans on your desk easier right now?",
+      "card_snippet_zh": "非常感谢这一年您的点拨，挑您方便的时候楼下喝杯咖啡，忙的话完全不用勉强。",
+      "card_snippet_en": "Thank you for all the thoughtful guidance — happy to grab a quick coffee whenever easy, or zero pressure if busy.",
+      "tags": [
+        "experience",
+        "coffee",
+        "workplace_safe",
+        "opt_out"
+      ]
+    },
+    {
+      "id": "GI-44",
+      "gift_type": "everyday",
+      "subcategory": "home_daily",
+      "who": [
+        "partner",
+        "friend",
+        "parents",
+        "mentor",
+        "colleague"
+      ],
+      "budget_tier": "under_200",
+      "budget_rmb": "¥20–¥100",
+      "budget_usd": "$4–$16",
+      "safety": "safe_blind",
+      "lead_days": 1,
+      "title_zh": "一张认真写过的手写卡片 + 一件小消耗品",
+      "title_en": "Thoughtful Handwritten Card + Single Small Consumable",
+      "advice_zh": "预算有限或时间只剩 1 天时最可靠的兜底组合：一张不抄网文的手写卡片，配一盒对方喜欢的茶包、咖啡豆或巧克力，零负担又有温度。",
+      "advice_en": "The safest rescue when budget or lead time is tight: a sincere card paired with one small treat they already enjoy.",
+      "ask_script_zh": "确认有没有忌口（无糖/不含坚果/不喝咖啡因），其余无需剧透。",
+      "ask_script_en": "Check dietary skips only (sugar, nuts, caffeine); keep the handwritten card as the surprise.",
+      "card_snippet_zh": "礼轻人意重，挑了你平时常吃的小东西，附上几句想认真谢谢你的话。",
+      "card_snippet_en": "Kept this light and simple around what you actually enjoy, plus a quick note on paper.",
+      "tags": [
+        "everyday",
+        "same_day",
+        "workplace_safe",
+        "zero_pressure"
+      ]
+    }
+  ],
+  "custom_formats": [
+    {
+      "id": "CF-01",
+      "name_zh": "手写明信片（出差/旅行随手寄）",
+      "name_en": "Travel Postcard (Mailed on Trips)",
+      "summary_zh": "出门在外路过好看的书店或邮局随手寄出，长期坚持很多年非常有记忆点。",
+      "summary_en": "Mail a local postcard while traveling; keeping the habit over years creates unmatched continuity.",
+      "budget_tier": "under_200",
+      "min_rmb": 10,
+      "max_rmb": 50,
+      "min_usd": 2,
+      "max_usd": 8,
+      "budget_rmb": "¥10–¥50",
+      "budget_usd": "$2–$8",
+      "lead_tier": "same_day",
+      "lead_days_min": 1,
+      "lead_label_zh": "当天可成（寄送视邮程）",
+      "lead_label_en": "Same day (plus post transit)",
+      "effort_tier": "low",
+      "effort_label_zh": "低：选片手写几句寄出",
+      "effort_label_en": "Low: pick card & jot note",
+      "materials_zh": [
+        "对方可收件地址",
+        "当下看见的风景或想起对方的一件小事"
+      ],
+      "materials_en": [
+        "Reliable mailing address",
+        "One concrete observation from your trip"
+      ],
+      "pitfall_zh": "别写空洞的“祝你天天开心”，写下当时当地为什么突然想起对方，才像真实来信。",
+      "pitfall_en": "Avoid generic greetings — mention the exact street, weather, or moment that reminded you of them.",
+      "fallback_zh": "如果来不及邮寄，先手写好夹在礼物或随身本里亲手递出。",
+      "fallback_en": "If mail transit is tight, hand the stamped postcard over in person inside a small sleeve.",
+      "requires_shared_memory": false,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-02",
+      "name_zh": "认真写一封手写信",
+      "name_en": "Handwritten Letter (Any Occasion)",
+      "summary_zh": "不限节日和预算，用好写顺手的纸笔把平时没当面说出口的感谢与回忆写下来。",
+      "summary_en": "Works on any budget or occasion — put unspoken appreciation and real shared moments on paper.",
+      "budget_tier": "under_200",
+      "min_rmb": 0,
+      "max_rmb": 60,
+      "min_usd": 0,
+      "max_usd": 10,
+      "budget_rmb": "¥0–¥60",
+      "budget_usd": "$0–$10",
+      "lead_tier": "same_day",
+      "lead_days_min": 0,
+      "lead_label_zh": "当天可成（1 小时）",
+      "lead_label_en": "Same day (1 hour)",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：梳理真实回忆认真手写",
+      "effort_label_en": "Medium: recall details & write cleanly",
+      "materials_zh": [
+        "顺手信纸信封",
+        "2–3 个只有你们记得的具体细节"
+      ],
+      "materials_en": [
+        "Good stationery & pen",
+        "2–3 specific shared details"
+      ],
+      "pitfall_zh": "千万别抄网上的煽情长文或 AI 排比句；写得短而真实，比堆砌辞藻动人一百倍。",
+      "pitfall_en": "Never paste AI poetry or cliché quotes — short, honest details outperform dramatic prose.",
+      "fallback_zh": "如果只剩几小时，手写一张质感好点的对折卡片同样有效。",
+      "fallback_en": "With only an hour left, a concise folded card works just as well.",
+      "requires_shared_memory": false,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-03",
+      "name_zh": "车票 / 电影票根 / 门票整理纪念页",
+      "name_en": "Train, Flight & Movie Ticket Stub Page",
+      "summary_zh": "把攒下的高铁票、登机牌、演出和电影票根贴在一页纸上，旁边手写日期与当天小事。",
+      "summary_en": "Arrange saved transit, concert, and movie stubs onto one clean page with brief handwritten captions.",
+      "budget_tier": "under_200",
+      "min_rmb": 30,
+      "max_rmb": 120,
+      "min_usd": 5,
+      "max_usd": 18,
+      "budget_rmb": "¥30–¥120",
+      "budget_usd": "$5–$18",
+      "lead_tier": "same_day",
+      "lead_days_min": 1,
+      "lead_label_zh": "当天可成（1 天内）",
+      "lead_label_en": "Same day (within 1 day)",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：翻找票根 + 手写旁注排版",
+      "effort_label_en": "Medium: gather stubs & caption",
+      "materials_zh": [
+        "平时攒下的真实票根",
+        "卡纸/透明收纳袋/胶点",
+        "手写短旁注"
+      ],
+      "materials_en": [
+        "Saved physical stubs",
+        "Archival page or sleeve",
+        "Short date captions"
+      ],
+      "pitfall_zh": "真实就够了，别硬买厚重相框逼极简主义者挂墙；热敏纸票根记得拍张照留底防褪色。",
+      "pitfall_en": "Authenticity is enough — skip heavy frames for minimalists, and scan thermal-paper stubs before they fade.",
+      "fallback_zh": "如果票根还没找全，先用打印好的行程单或电子票截图做成折页。",
+      "fallback_en": "If some paper stubs are missing, print clean e-ticket dates onto a folded keepsake sheet.",
+      "requires_shared_memory": true,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-04",
+      "name_zh": "AI 写曲 + 自己填词的专属歌曲",
+      "name_en": "Custom Song (AI Melody + Your Own Lyrics)",
+      "summary_zh": "借 AI 工具生成贴合对方听歌口味的旋律，但每一句歌词都由你亲手写进彼此故事。",
+      "summary_en": "Use AI for melody generation while writing every lyric yourself around real moments and inside jokes.",
+      "budget_tier": "under_200",
+      "min_rmb": 0,
+      "max_rmb": 80,
+      "min_usd": 0,
+      "max_usd": 12,
+      "budget_rmb": "¥0–¥80",
+      "budget_usd": "$0–$12",
+      "lead_tier": "same_day",
+      "lead_days_min": 1,
+      "lead_label_zh": "当天可成（2–4 小时）",
+      "lead_label_en": "Same day (2–4 hours)",
+      "effort_tier": "high",
+      "effort_label_zh": "高：反复写词、挑曲风与剪辑",
+      "effort_label_en": "High: write lyrics & iterate audio",
+      "materials_zh": [
+        "对方平时喜欢的曲风",
+        "共同城市/口头禅/回忆细节",
+        "打印好的歌词卡"
+      ],
+      "materials_en": [
+        "Preferred music genre",
+        "Inside jokes & city references",
+        "Printed lyric card"
+      ],
+      "pitfall_zh": "绝对不能直接用 AI 自动填的假大空押韵歌词！必须自己重写，真诚永远比音质炫技重要。",
+      "pitfall_en": "Never leave generic AI-written lyrics unedited — personal specificity matters ten times more than studio polish.",
+      "fallback_zh": "配一张印着完整手写歌词的卡片和扫码试听链接，当面一起听更有仪式感。",
+      "fallback_en": "Print the lyrics on a clean card alongside the audio file so you can listen together.",
+      "requires_shared_memory": true,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-05",
+      "name_zh": "Vibe Coding 双人专属小网页",
+      "name_en": "Vibe-Coded Private Mini Website",
+      "summary_zh": "用 vibe coding 做一个只有你们俩懂的小网页：时间线、老照片、暗号小问答或信件。",
+      "summary_en": "Build a small private webpage holding your timeline, photos, inside-joke quiz, or letter.",
+      "budget_tier": "under_200",
+      "min_rmb": 0,
+      "max_rmb": 150,
+      "min_usd": 0,
+      "max_usd": 22,
+      "budget_rmb": "¥0–¥150",
+      "budget_usd": "$0–$22",
+      "lead_tier": "same_day",
+      "lead_days_min": 1,
+      "lead_label_zh": "当天–3 天（视页面精致度）",
+      "lead_label_en": "Same day to 3 days",
+      "effort_tier": "high",
+      "effort_label_zh": "高：整理素材、写提示词并调试手机排版",
+      "effort_label_en": "High: curate media, code & test mobile",
+      "materials_zh": [
+        "精选照片/文字记录",
+        "双方暗号口令",
+        "离线HTML或私密静态页面"
+      ],
+      "materials_en": [
+        "Selected photos & captions",
+        "Shared passcode",
+        "Private static link or HTML"
+      ],
+      "pitfall_zh": "别把双方真实隐私和未打码信息公网裸奔；特效别太花哨，手机微信内置浏览器能顺滑打开最关键。",
+      "pitfall_en": "Keep private photos off public search engines and test mobile layout before sending.",
+      "fallback_zh": "时间紧就做单页滚动纪念信（零后端静态页），省掉复杂动画。",
+      "fallback_en": "When short on time, ship a crisp single-page letter site instead of multi-view animations.",
+      "requires_shared_memory": true,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-06",
+      "name_zh": "定制低糖好口味生日蛋糕",
+      "name_en": "Custom Low-Sugar Birthday Cake",
+      "summary_zh": "按对方喜欢的口味与忌口向靠谱私房或甜品店预订，重口感轻糖分。",
+      "summary_en": "Order a custom cake tailored to their flavor favorites and sugar tolerance.",
+      "budget_tier": "200_500",
+      "min_rmb": 180,
+      "max_rmb": 480,
+      "min_usd": 28,
+      "max_usd": 75,
+      "budget_rmb": "¥180–¥480",
+      "budget_usd": "$28–$75",
+      "lead_tier": "3_5_days",
+      "lead_days_min": 3,
+      "lead_label_zh": "提前 3–5 天预订",
+      "lead_label_en": "3–5 days ahead",
+      "effort_tier": "low",
+      "effort_label_zh": "低：确认口味忌口后预约取货",
+      "effort_label_en": "Low: confirm dietary specs & order",
+      "materials_zh": [
+        "喜欢的口味（茶味/水果/黑巧）",
+        "忌口与减糖要求",
+        "聚餐人数尺寸"
+      ],
+      "materials_en": [
+        "Favorite flavor profile",
+        "Dietary & sugar limits",
+        "Group size"
+      ],
+      "pitfall_zh": "蛋糕的口味和减糖永远比翻糖造型重要！造型越夸张往往色素越重、腻到没人吃。",
+      "pitfall_en": "Flavor and reduced sugar beat elaborate fondant every time — flashy icing often goes uneaten.",
+      "fallback_zh": "只剩 1–2 天时直接买口碑甜品店的当日切块拼盘或现烤塔类，同样好吃。",
+      "fallback_en": "With 1–2 days left, pick up a fresh pastry box or fruit tart from their favorite local bakery.",
+      "requires_shared_memory": false,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-07",
+      "name_zh": "生日老报纸（出生当日复刻/原版）",
+      "name_en": "Birth-Date Newspaper Edition",
+      "summary_zh": "寻找对方出生当天的报纸排版或纪念版，带出那一年发生过的时代背景。",
+      "summary_en": "Source or print a front-page edition from the exact day they were born.",
+      "budget_tier": "under_200",
+      "min_rmb": 80,
+      "max_rmb": 220,
+      "min_usd": 12,
+      "max_usd": 35,
+      "budget_rmb": "¥80–¥220",
+      "budget_usd": "$12–$35",
+      "lead_tier": "3_5_days",
+      "lead_days_min": 4,
+      "lead_label_zh": "提前 3–5 天",
+      "lead_label_en": "3–5 days ahead",
+      "effort_tier": "low",
+      "effort_label_zh": "低：核对出生日期下单",
+      "effort_label_en": "Low: verify date & order",
+      "materials_zh": [
+        "准确阳历出生年月日",
+        "纸质装帧偏好"
+      ],
+      "materials_en": [
+        "Exact birth date",
+        "Simple folder or sleeve"
+      ],
+      "pitfall_zh": "别买文字糊成一团的廉价影印版；对介意年龄话题的朋友先确认接受度，别拿出生年份开尴尬玩笑。",
+      "pitfall_en": "Avoid blurry scans; skip if the recipient is sensitive about age jokes.",
+      "fallback_zh": "用高清版面数字印制一张配手写贺卡，两天内就能出图。",
+      "fallback_en": "Print a crisp digital archive page locally paired with a personal note.",
+      "requires_shared_memory": false,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-08",
+      "name_zh": "生日定制月亮（单人 / 双人纪念版）",
+      "name_en": "Customized Birthday / Anniversary Moon Print",
+      "summary_zh": "还原出生当晚或两个人重要纪念日夜空的月相（单人或双人月相都有）。",
+      "summary_en": "Render the exact moon phase from their birthday or an anniversary night for two.",
+      "budget_tier": "under_200",
+      "min_rmb": 90,
+      "max_rmb": 300,
+      "min_usd": 14,
+      "max_usd": 45,
+      "budget_rmb": "¥90–¥300",
+      "budget_usd": "$14–$45",
+      "lead_tier": "3_5_days",
+      "lead_days_min": 4,
+      "lead_label_zh": "提前 3–5 天",
+      "lead_label_en": "3–5 days ahead",
+      "effort_tier": "low",
+      "effort_label_zh": "低：输入准确日期与地点下单",
+      "effort_label_en": "Low: enter date/city & order",
+      "materials_zh": [
+        "关键日期（生日或相遇纪念日）",
+        "对应城市经纬度",
+        "卡片附言"
+      ],
+      "materials_en": [
+        "Exact milestone date",
+        "City/coordinates",
+        "Short explanation note"
+      ],
+      "pitfall_zh": "不要只买一个印着月亮的小灯或画框却不写为什么选那一天，否则跟普通网购摆件没区别。",
+      "pitfall_en": "Never hand over a moon print without explaining why that specific night matters to you both.",
+      "fallback_zh": "如果对方空间有限，做一张明信片尺寸的小卡纸版，不用上墙占位置。",
+      "fallback_en": "Keep it postcard-sized if they dislike wall frames.",
+      "requires_shared_memory": false,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-09",
+      "name_zh": "自制旅行地图（已去 & 想去清单版）",
+      "name_en": "Custom Travel Map (Visited & Wish-List Pins)",
+      "summary_zh": "在一张清晰好看的地图上标注两个人一起去过的城市，以及未来想一起走走的地方。",
+      "summary_en": "Mark the cities you have visited together and a few gentle ideas for future trips.",
+      "budget_tier": "under_200",
+      "min_rmb": 40,
+      "max_rmb": 160,
+      "min_usd": 6,
+      "max_usd": 25,
+      "budget_rmb": "¥40–¥160",
+      "budget_usd": "$6–$25",
+      "lead_tier": "3_5_days",
+      "lead_days_min": 3,
+      "lead_label_zh": "提前 3–5 天",
+      "lead_label_en": "3–5 days ahead",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：梳理足迹日期 + 手写标记贴纸",
+      "effort_label_en": "Medium: compile dates & pin locations",
+      "materials_zh": [
+        "共同去过的城市与年份",
+        "3–5 个备选想去目的地",
+        "地图卷轴或折叠本"
+      ],
+      "materials_en": [
+        "Visited cities & dates",
+        "3–5 optional next-trip ideas",
+        "Foldable map or print"
+      ],
+      "pitfall_zh": "“想去的地方”记得写“备选清单”而不是逼着对方按表打卡，留出共同决定的空间。",
+      "pitfall_en": "Frame future pins as open options rather than a rigid bucket-list obligation.",
+      "fallback_zh": "时间紧可直接用厚卡纸打印折叠地图，配几枚彩色贴纸。",
+      "fallback_en": "Print on heavy foldable paper locally and bring colored dot stickers to pin together.",
+      "requires_shared_memory": true,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-10",
+      "name_zh": "少量精选实体相册 / 迷你照片书",
+      "name_en": "Curated Short Photo Album (12–24 Frames)",
+      "summary_zh": "从几千张手机照片里只选最有代表性的十几张印成小册子，留出空白写当时心境。",
+      "summary_en": "Select 12–24 standout photos instead of dumping your entire camera roll, leaving room for captions.",
+      "budget_tier": "under_200",
+      "min_rmb": 80,
+      "max_rmb": 260,
+      "min_usd": 12,
+      "max_usd": 40,
+      "budget_rmb": "¥80–¥260",
+      "budget_usd": "$12–$40",
+      "lead_tier": "1_2_weeks",
+      "lead_days_min": 7,
+      "lead_label_zh": "提前 1–2 周",
+      "lead_label_en": "1–2 weeks ahead",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：挑图调色、排序排版写旁注",
+      "effort_label_en": "Medium: curate, sequence & caption",
+      "materials_zh": [
+        "12–24 张有记忆点的高清合照/风景",
+        "每张一句话旁注"
+      ],
+      "materials_en": [
+        "12–24 high-res photos",
+        "One-sentence memory per frame"
+      ],
+      "pitfall_zh": "一次塞满一百张重复自拍最容易翻两页就合上；挑少量有故事的反而百看不厌。",
+      "pitfall_en": "Cramming 100 similar selfies ruins the pacing — restraint makes every spread readable.",
+      "fallback_zh": "不足 7 天可去线下快印店冲印 10 张小方卡，夹在牛皮纸封套里亲手写背面。",
+      "fallback_en": "Under 7 days, print 10 matte square prints locally and hand-write notes on the backs.",
+      "requires_shared_memory": true,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-11",
+      "name_zh": "共同生活/读书城市的定制地图拼图",
+      "name_en": "Shared City Map Custom Puzzle",
+      "summary_zh": "把两个人一起念过书、住过或长期生活的城市街区做成一块可以一起拼的拼图。",
+      "summary_en": "Turn the neighborhood or city where you both studied or lived into a custom puzzle.",
+      "budget_tier": "200_500",
+      "min_rmb": 100,
+      "max_rmb": 320,
+      "min_usd": 16,
+      "max_usd": 50,
+      "budget_rmb": "¥100–¥320",
+      "budget_usd": "$16–$50",
+      "lead_tier": "1_2_weeks",
+      "lead_days_min": 8,
+      "lead_label_zh": "提前 1–2 周",
+      "lead_label_en": "1–2 weeks ahead",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：选定中心街区坐标并定制",
+      "effort_label_en": "Medium: pick street bounds & order",
+      "materials_zh": [
+        "共同生活/读书的城市街区中心点",
+        "常去的地标名字"
+      ],
+      "materials_en": [
+        "Shared city center coordinates",
+        "Meaningful local landmarks"
+      ],
+      "pitfall_zh": "别选 1000 片纯蓝大海或纯白背景，会拼到崩溃；300–500 片带街道纹理最合适。",
+      "pitfall_en": "Avoid 1,000-piece solid-color puzzles; 300–500 pieces with clear street lines are fun to finish together.",
+      "fallback_zh": "时间不够可先送城市咖啡馆手绘明信片，约定好周末一起去拼。",
+      "fallback_en": "If time is tight, give a hand-drawn city postcard and order the puzzle together.",
+      "requires_shared_memory": true,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-12",
+      "name_zh": "定制照片拼图 / 留白照片墙",
+      "name_en": "Custom Photo Puzzle or Minimal Photo Grid",
+      "summary_zh": "用一张构图开阔的旅行合影做成拼图，或精选 4–6 张做成轻量级免钉照片墙。",
+      "summary_en": "Turn a crisp travel photo into a puzzle or curated 4–6 frame lightweight display.",
+      "budget_tier": "under_200",
+      "min_rmb": 60,
+      "max_rmb": 220,
+      "min_usd": 10,
+      "max_usd": 35,
+      "budget_rmb": "¥60–¥220",
+      "budget_usd": "$10–$35",
+      "lead_tier": "1_2_weeks",
+      "lead_days_min": 7,
+      "lead_label_zh": "提前 1–2 周",
+      "lead_label_en": "1–2 weeks ahead",
+      "effort_tier": "low",
+      "effort_label_zh": "低：挑清照片交由商家制作",
+      "effort_label_en": "Low: select crisp photo & order",
+      "materials_zh": [
+        "画质清晰、色彩对比好的合照",
+        "确认对方租房/居住习惯是否欢迎上墙"
+      ],
+      "materials_en": [
+        "Sharp high-contrast photo",
+        "Confirmation that wall decor is welcome"
+      ],
+      "pitfall_zh": "极简党或租房不便打孔的人最怕别人硬送大相框照片墙；先确认对方想放桌上还是收进本里。",
+      "pitfall_en": "Don't force wall frames onto renters or minimalists — check display preference first.",
+      "fallback_zh": "用磁吸或折页小相框卡片替代大照片墙，零损伤可收纳。",
+      "fallback_en": "Swap wall frames for a compact foldable tabletop photo stand.",
+      "requires_shared_memory": true,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-13",
+      "name_zh": "照片夜灯 / 胶卷钥匙扣 / Q版小人",
+      "name_en": "Photo Night Light, Film Roll Keychain, or Mini Figurine",
+      "summary_zh": "把合照印成亚克力小夜灯、抽拉胶卷或 Q 版手办，轻松有趣不沉重。",
+      "summary_en": "Playful keepsakes turning a favorite photo into a bedside lamp, pull-out film roll, or figurine.",
+      "budget_tier": "under_200",
+      "min_rmb": 50,
+      "max_rmb": 180,
+      "min_usd": 8,
+      "max_usd": 28,
+      "budget_rmb": "¥50–¥180",
+      "budget_usd": "$8–$28",
+      "lead_tier": "1_2_weeks",
+      "lead_days_min": 7,
+      "lead_label_zh": "提前 1–2 周",
+      "lead_label_en": "1–2 weeks ahead",
+      "effort_tier": "low",
+      "effort_label_zh": "低：选照下单（小人需多角度照）",
+      "effort_label_en": "Low: upload clear photos",
+      "materials_zh": [
+        "光线清晰的生活照 1–10 张",
+        "对方审美风格确认"
+      ],
+      "materials_en": [
+        "1–10 clear well-lit photos",
+        "Lighthearted aesthetic fit"
+      ],
+      "pitfall_zh": "非常挑审美风格——只适合喜欢轻松可爱氛围的人，送给偏好极简冷淡风的人容易吃灰尴尬。",
+      "pitfall_en": "Only fits lighthearted styles — avoid giving cute figurines to strict minimalists.",
+      "fallback_zh": "改送可收进包里的小胶卷钥匙扣或拍立得相片卡，不占桌面。",
+      "fallback_en": "Pick a tiny pocket film-roll keychain instead of a desk figurine.",
+      "requires_shared_memory": true,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-14",
+      "name_zh": "宠物肖像画 / 宠物羊毛毡或定制玩偶",
+      "name_en": "Custom Pet Portrait or Pet Plushie",
+      "summary_zh": "把对方深爱的毛孩子画成小幅肖像画或做成羊毛毡挂件、抱枕玩偶。",
+      "summary_en": "Commission a small painted portrait or felted charm/plushie modeled after their pet.",
+      "budget_tier": "500_2000",
+      "min_rmb": 150,
+      "max_rmb": 900,
+      "min_usd": 25,
+      "max_usd": 140,
+      "budget_rmb": "¥150–¥900",
+      "budget_usd": "$25–$140",
+      "lead_tier": "1_2_weeks",
+      "lead_days_min": 10,
+      "lead_label_zh": "提前 1–2 周（精工需 3 周+）",
+      "lead_label_en": "1–2 weeks (3+ wks for custom felt)",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：整理多角度毛色细节照与画师沟通",
+      "effort_label_en": "Medium: gather multi-angle coat photos",
+      "materials_zh": [
+        "宠物正面/侧面/花纹细节高清照",
+        "确认对方是否喜欢公开展示宠物周边"
+      ],
+      "materials_en": [
+        "Front & side coat-detail photos",
+        "Check display comfort"
+      ],
+      "pitfall_zh": "只在对方平时乐于晒宠、愿意展示时才有意义；若对方近期刚经历宠物离世，千万别未经确认突袭送肖像。",
+      "pitfall_en": "Only meaningful if they enjoy displaying pet items — never surprise someone grieving a recent pet loss without checking.",
+      "fallback_zh": "如果工期来不及，先做一张精美宠物冰箱贴或印在帆布小包上。",
+      "fallback_en": "When lead time is tight, print a clean pet fridge magnet or pocket card first.",
+      "requires_shared_memory": false,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-15",
+      "name_zh": "特殊照片手绘油画 / 肌理画",
+      "name_en": "Hand-Painted Oil Painting from a Special Photo",
+      "summary_zh": "挑一张对双方最有意义的旅行风景或合照，请画师手绘成油画质感作品。",
+      "summary_en": "Commission an artist to paint a meaningful landscape or shared photo on canvas.",
+      "budget_tier": "500_2000",
+      "min_rmb": 300,
+      "max_rmb": 1200,
+      "min_usd": 45,
+      "max_usd": 180,
+      "budget_rmb": "¥300–¥1,200",
+      "budget_usd": "$45–$180",
+      "lead_tier": "3_weeks_plus",
+      "lead_days_min": 21,
+      "lead_label_zh": "至少提前 3 周+",
+      "lead_label_en": "3+ weeks ahead",
+      "effort_tier": "low",
+      "effort_label_zh": "低（外包画师微调）/ 高（自己亲手画）",
+      "effort_label_en": "Low (artist) / High (DIY)",
+      "materials_zh": [
+        "构图干净的原图",
+        "画框尺寸与家里墙面风格",
+        "足够晾干油彩的物流时间"
+      ],
+      "materials_en": [
+        "Clean-composition source photo",
+        "Room color palette",
+        "Drying + shipping buffer"
+      ],
+      "pitfall_zh": "油画晾干和返修极耗时，急单必定翻车；若对方不习惯把人脸肖像挂墙上，优先选有共同回忆的风景照。",
+      "pitfall_en": "Oil paint needs drying time — rush orders fail. Prefer a shared scenic place if portraits feel awkward on a wall.",
+      "fallback_zh": "不到 3 周别硬催油画，先打印装进便携小相册，或一起去一次油画体验课。",
+      "fallback_en": "Under 3 weeks, skip commissioned oils and either gift a small print or take a painting workshop together.",
+      "requires_shared_memory": true,
+      "display_sensitive": true
+    },
+    {
+      "id": "CF-16",
+      "name_zh": "定制元素首饰（项链 / 银饰 / 纪念吊坠）",
+      "name_en": "Custom-Designed Necklace or Bracelet",
+      "summary_zh": "先收集对方喜欢的元素、常用材质（金/银）和日常穿搭，再定制专属纪念小饰品。",
+      "summary_en": "Design a necklace or bracelet around motifs, metal tone, and outfits they already wear.",
+      "budget_tier": "500_2000",
+      "min_rmb": 300,
+      "max_rmb": 1200,
+      "min_usd": 45,
+      "max_usd": 180,
+      "budget_rmb": "¥300–¥1,200",
+      "budget_usd": "$45–$180",
+      "lead_tier": "3_weeks_plus",
+      "lead_days_min": 21,
+      "lead_label_zh": "至少提前 3 周+",
+      "lead_label_en": "3+ weeks ahead",
+      "effort_tier": "high",
+      "effort_label_zh": "高：观察日常材质偏好 + 打样沟通设计",
+      "effort_label_en": "High: observe daily wear + iterate design",
+      "materials_zh": [
+        "确认平时戴金还是戴银",
+        "喜欢的极简/复古元素",
+        "项链长度或手腕围度"
+      ],
+      "materials_en": [
+        "Confirmed gold vs. silver tone",
+        "Preferred motif & scale",
+        "Chain length or wrist size"
+      ],
+      "pitfall_zh": "没摸清戴金戴银、过敏金属或直接盲定刻字戒指最容易踩大坑；定制款不可退换，一定要先确认元素方向。",
+      "pitfall_en": "Custom jewelry is non-returnable — never guess metal color, nickel sensitivity, or ring sizes.",
+      "fallback_zh": "工期不足 3 周时，先买确认好材质的极简成品首饰配手写卡，或约好一起去选元素定制。",
+      "fallback_en": "With under 3 weeks left, pick a clean ready-made piece in their exact metal or co-design together.",
+      "requires_shared_memory": false,
+      "display_sensitive": false
+    },
+    {
+      "id": "CF-17",
+      "name_zh": "旅行手账折页（机票 + 照片 + 手写地图）",
+      "name_en": "Foldable Travel Zine (Stubs + Photos + Notes)",
+      "summary_zh": "把同一趟旅行的照片、票根和路线小插画排版折成风琴折页，既有手感又省空间。",
+      "summary_en": "Fold trip stubs, mini photos, and route notes into a compact accordion booklet.",
+      "budget_tier": "under_200",
+      "min_rmb": 30,
+      "max_rmb": 100,
+      "min_usd": 5,
+      "max_usd": 15,
+      "budget_rmb": "¥30–¥100",
+      "budget_usd": "$5–$15",
+      "lead_tier": "3_5_days",
+      "lead_days_min": 3,
+      "lead_label_zh": "提前 3–5 天",
+      "lead_label_en": "3–5 days ahead",
+      "effort_tier": "medium",
+      "effort_label_zh": "中：挑图排版打印 + 手工折叠贴票根",
+      "effort_label_en": "Medium: layout, print & fold",
+      "materials_zh": [
+        "一次共同旅行的存根与 4–8 张小图",
+        "厚卡纸与美纹胶带"
+      ],
+      "materials_en": [
+        "Trip stubs & 4–8 small photos",
+        "Heavy cardstock & tape"
+      ],
+      "pitfall_zh": "别做成松松垮垮一翻就散的散页，折好放进硬质信封或束带里更好收纳。",
+      "pitfall_en": "Bind or tuck into a firm sleeve so stubs don't fall out over time.",
+      "fallback_zh": "急的话直接买现成风琴卡本，一晚上就能贴好写完。",
+      "fallback_en": "Grab a blank accordion card book locally and assemble it in one evening.",
+      "requires_shared_memory": true,
+      "display_sensitive": false
+    }
+  ],
   "recipients": [
     {
       "id": "p_partner",

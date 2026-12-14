@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gift-waymark"
-version = "1.0.0"
-description = "Local-first, AI-harness-native relationship clue notebook & 3-track gifting decision workbench: epistemic clue grading, confirm-before-surprise risk guardrails, and Generic / Custom / Experience planner."
+version = "2.0.0"
+description = "Bilingual person-first gift idea catalog, 30-second gift matcher, custom gift cost & effort matrix, and local-first relationship memo workbench."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

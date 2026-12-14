@@ -13,6 +13,12 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from gift_waymark.catalog import (
+    CUSTOM_FORMAT_MATRIX,
+    GIFT_IDEA_CATALOG,
+    filter_custom_formats,
+    match_quick_gifts,
+)
 from gift_waymark.cli import main as cli_main, verify_invariants
 from gift_waymark.clues import ClueNotebookStore, check_display_consent, lint_clue
 from gift_waymark.demo_data import DEMO_SEED, build_demo_bundle, seed_demo_store
@@ -369,6 +375,82 @@ class MCPAndCLITests(unittest.TestCase):
                 self.assertEqual(loaded[0].statement, "Confirmed oolong drinker")
             finally:
                 store2.close()
+
+
+class CatalogMatcherAndDeAITests(unittest.TestCase):
+    def test_catalog_has_42_plus_grounded_items_and_zero_fake_urls(self) -> None:
+        self.assertGreaterEqual(len(GIFT_IDEA_CATALOG), 42)
+        gift_types = {item.gift_type for item in GIFT_IDEA_CATALOG}
+        self.assertEqual(gift_types, {"everyday", "custom", "experience"})
+        whos = {w for item in GIFT_IDEA_CATALOG for w in item.who}
+        self.assertEqual(whos, {"partner", "friend", "parents", "mentor", "colleague"})
+        for item in GIFT_IDEA_CATALOG:
+            self.assertTrue(item.title_zh and item.title_en)
+            self.assertTrue(item.advice_zh and item.advice_en)
+            self.assertTrue(item.ask_script_zh and item.ask_script_en)
+            assert_no_fabricated_commerce(
+                f"{item.title_en} {item.advice_en} {item.ask_script_en} {item.card_snippet_en}"
+            )
+
+    def test_custom_cost_effort_matrix_has_16_plus_formats_and_deadline_filter(self) -> None:
+        self.assertGreaterEqual(len(CUSTOM_FORMAT_MATRIX), 16)
+        tight = filter_custom_formats(days_left=2, max_rmb=150, effort="all")
+        realistic_ids = {r["id"] for r in tight if r["realistic"]}
+        self.assertIn("CF-01", realistic_ids)  # Postcard same-day
+        self.assertIn("CF-02", realistic_ids)  # Letter same-day
+        self.assertNotIn("CF-15", realistic_ids)  # Oil painting 3+ weeks
+
+        relaxed = filter_custom_formats(days_left=25, max_rmb=1500, effort="high")
+        self.assertTrue(any(r["id"] == "CF-16" and r["realistic"] for r in relaxed))
+
+    def test_quick_gift_matcher_outputs_three_tracks_with_human_scripts(self) -> None:
+        res = match_quick_gifts(
+            relationship="partner",
+            occasion="纪念日",
+            budget_tier="500_2000",
+            days_left=5,
+            fit_need="experience",
+            preferences=("wears_gold", "likes_shows_exhibits"),
+            hard_limits=("fragrance_sensitive",),
+            has_shared_memory=True,
+            recipient_name="林薇",
+        )
+        self.assertEqual(res["priority_track"], "experience")
+        self.assertEqual(len(res["recommendations"]), 3)
+        tracks = [c["track"] for c in res["recommendations"]]
+        self.assertEqual(tracks, ["everyday", "custom", "experience"])
+        for card in res["recommendations"]:
+            self.assertTrue(card["why_zh"] and card["ask_script_zh"] and card["card_note_zh"])
+
+        # Zero shared memory for mentor keeps custom grounded as handwritten card
+        mentor_res = match_quick_gifts(
+            relationship="mentor",
+            budget_tier="under_200",
+            days_left=4,
+            has_shared_memory=False,
+        )
+        custom_card = [c for c in mentor_res["recommendations"] if c["track"] == "custom"][0]
+        self.assertEqual(custom_card["idea_id"], "GI-28")
+
+    def test_cli_v2_subcommands_and_de_ai_html_contract(self) -> None:
+        self.assertEqual(cli_main(["catalog", "--who", "partner"]), 0)
+        self.assertEqual(cli_main(["custom-matrix", "--days", "5", "--max-rmb", "300"]), 0)
+        self.assertEqual(cli_main(["match", "--who", "friend", "--fit", "experience"]), 0)
+
+        html = (PROJECT_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        # Strip embedded JSON bundle so we inspect rendered HTML + UI TS strings cleanly
+        html_ui = re.sub(r"window\.__GIFT_WAYMARK_BUNDLE__ = .*?;\n", "", html, count=1, flags=re.DOTALL)
+        banned_jargon = [
+            "ANTI-FABRICATION GATE",
+            "EPISTEMIC GATES ACTIVE",
+            "Epistemic Gates Active",
+            "[C-PTN-01]",
+            "UnverifiedGuess",
+            "SharedMemoryAnchor",
+            "Surprise-Preserving Pivot",
+        ]
+        for term in banned_jargon:
+            self.assertNotIn(term, html_ui, f"Robotic AI jargon leaked into UI: {term}")
 
 
 if __name__ == "__main__":

@@ -379,7 +379,7 @@ class WaymarkMCPServer:
                 result: Any = {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "gift-waymark-mcp", "version": "1.0.0"},
+                    "serverInfo": {"name": "gift-waymark-mcp", "version": "2.0.0"},
                 }
             elif method == "tools/list":
                 result = {"tools": MCP_TOOLS}

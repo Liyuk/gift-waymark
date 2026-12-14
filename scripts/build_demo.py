@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build deterministic 5-persona bundle and compile standalone zero-CDN docs/index.html."""
+"""Build deterministic bundle and compile standalone zero-CDN docs/index.html."""
 
 from __future__ import annotations
 
@@ -20,12 +20,13 @@ COMPILED_DIR = WEB_DIR / "compiled"
 DOCS_DIR = PROJECT_ROOT / "docs"
 
 JS_ORDER = [
+    "i18n.js",
     "components.js",
     "engine.js",
-    "tabs/planner.js",
-    "tabs/clues.js",
-    "tabs/risk.js",
-    "tabs/retro.js",
+    "tabs/catalog.js",
+    "tabs/matcher.js",
+    "tabs/custom.js",
+    "tabs/memo.js",
     "app.js",
 ]
 
@@ -63,14 +64,12 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
     themes_css = (WEB_DIR / "themes.css").read_text(encoding="utf-8")
     js_bundle = "\n\n".join((COMPILED_DIR / rel).read_text(encoding="utf-8") for rel in JS_ORDER)
 
-    meta = bundle["meta"]
-
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Gift Waymark · Person-First Clue Notebook &amp; 3-Track Gifting Workbench</title>
+<title>Gift Waymark · Person-First Gift Guide, Matcher &amp; Custom Cost Matrix</title>
 <style>
 {styles_css}
 {themes_css}
@@ -80,17 +79,19 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
 <header>
   <div class="header-top">
     <div class="header-title">
-      <h1>🧭 Gift Waymark Workbench</h1>
-      <p>Person-First Relationship Clue Notebook &amp; 3-Track Planner ({meta['recipient_count']} Personas · {meta['clue_count']} Clues · {meta['shared_memory_count']} Memories · Seed {seed})</p>
+      <h1 id="headerTitleText">🎁 Gift Waymark</h1>
+      <p id="headerSubtitleText">Person-first gifting · Everyday goods, custom keepsakes &amp; shared time</p>
     </div>
     <div class="header-controls">
-      <div id="headerProofPill" class="proof-pill">✅ Zero Fabrication · Epistemic Gates Active</div>
-      <button type="button" id="headerWarnPill" class="warn-pill">🛡️ {meta['stereotype_flags_caught']} Stereotypes Caught</button>
-      <button type="button" id="headerResetBtn" class="header-btn" title="Reset interactive ledger state">↺ Reset</button>
+      <div id="headerTipPill" class="tip-pill">💡 Confirm before guessing · Zero zodiac stereotypes or fake links</div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" id="langToggleZh" class="lang-btn">中文</button>
+        <button type="button" id="langToggleEn" class="lang-btn active">EN</button>
+      </div>
       <div class="appearance-wrap">
-        <button type="button" id="appearanceBtn" class="header-btn" aria-expanded="false" aria-haspopup="true">🎨 Appearance</button>
+        <button type="button" id="appearanceBtn" class="header-btn" aria-expanded="false" aria-haspopup="true">🎨 Theme</button>
         <div id="appearancePopover" class="appearance-popover">
-          <div class="appearance-pop-title">Workbench Theme</div>
+          <div id="appearancePopTitle" class="appearance-pop-title">Visual Theme</div>
           <select id="themeSelect" class="appearance-select" aria-label="Select visual theme">
             <option value="classic">Waymark Paper Light (Default)</option>
             <option value="linear-dark">Linear Dark</option>
@@ -102,16 +103,16 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="Gift Waymark Views">
-    <button type="button" class="tab-btn active" role="tab" data-tab="planner" aria-selected="true">🧭 1. 3-Track Planner</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="clues" aria-selected="false">📒 2. Clue &amp; Memory Ledger</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="risk" aria-selected="false">🛡️ 3. Confirm-First Risk Matrix</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="retro" aria-selected="false">🗓️ 4. Occasions &amp; Retro Log</button>
+    <button type="button" class="tab-btn active" role="tab" data-tab="catalog" aria-selected="true">🎁 1. Gift Idea Catalog</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="matcher" aria-selected="false">✨ 2. Quick Gift Matcher</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="custom" aria-selected="false">🛠️ 3. Custom Cost &amp; Effort</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="memo" aria-selected="false">📒 4. People &amp; Gift Memo</button>
   </nav>
 </header>
 <main>
   <div class="banner">
-    <span><strong>Person-First Gifting Architecture:</strong> Zero external CDN · Python 3.12 stdlib kernel + Strict TypeScript interactive workbench · Deterministic seed <span class="mono">{seed}</span></span>
-    <span class="mono" style="color:var(--primary);font-weight:600;">Epistemic Clues · Confirm-Before-Surprise · 3 Tracks</span>
+    <span id="bannerLeftText"><strong>Solve gifting in 4 steps:</strong> Browse 44 grounded ideas → Match in 30s with scripts → Check custom cost &amp; lead time → Keep a personal memo</span>
+    <span id="bannerRightText" style="color:var(--primary);font-weight:600;">100% Local · Zero Ads or Affiliate Links</span>
   </div>
   <div id="tabContent"></div>
 </main>
