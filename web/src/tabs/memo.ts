@@ -15,12 +15,15 @@ function renderMemoTab(state: WorkbenchState): string {
       <div class="card-header" style="margin-bottom:8px;">
         <div>
           <h2 class="card-title">${t(lang, "人名与送礼备忘本（保存在本地浏览器）", "People & Gift Memo (Saved Locally)")}</h2>
-          <p class="card-subtitle">${t(lang, "平时随手记下戴金还是戴银、鞋码、讨厌的口味、去年送过什么和对方反应，送礼前翻出来一眼就知道怎么选", "Jot down gold vs. silver, shoe sizes, dislikes, and past reactions — saved locally with instant JSON export")}</p>
+          <p class="card-subtitle">${t(lang, "平时随手记下戴金还是戴银、鞋码、讨厌的口味、去年送过什么和对方反应，送礼前翻出来一眼就知道怎么选", "Jot down gold vs. silver, shoe sizes, dislikes, and past reactions — saved locally with instant backup")}</p>
         </div>
         <div class="pill-bar">
           <button type="button" id="memoAddPersonToggleBtn" class="action-btn">${t(lang, "+ 添加新人", "+ Add Person")}</button>
-          <button type="button" id="memoUseInMatcherBtn" class="action-btn secondary">${t(lang, "用 TA 的备忘去挑方案 →", "Match Gifts for Them →")}</button>
-          <button type="button" id="memoExportJsonBtn" class="action-btn secondary">${t(lang, "导出 JSON", "Export JSON")}</button>
+          <button type="button" id="memoProfileCardBtn" class="action-btn secondary">${t(lang, "🖼️ 生成 TA 的送礼说明书", "🖼️ Export Guide PNG")}</button>
+          <button type="button" id="memoUseInMatcherBtn" class="action-btn secondary">${t(lang, "用 TA 的备忘去挑方案 →", "Match Gifts →")}</button>
+          <button type="button" id="memoExportJsonBtn" class="action-btn secondary">${t(lang, "备份到本地", "Export Backup")}</button>
+          <button type="button" id="memoImportJsonBtn" class="action-btn secondary">${t(lang, "导入备份", "Import Backup")}</button>
+          <input id="memoImportFileInput" type="file" accept=".json,application/json" style="display:none;" />
           <button type="button" id="memoResetDemoBtn" class="action-btn secondary">${t(lang, "恢复示例", "Reset Demo")}</button>
         </div>
       </div>
@@ -121,7 +124,7 @@ function renderMemoTab(state: WorkbenchState): string {
             </div>
           </div>
           <div class="field" style="margin-bottom:6px;">
-            <input id="memoNoteText" type="text" value="${esc(state.memoNoteText)}" placeholder="${t(lang, "比如：平时喝深烘拿铁；或试试输入「天蝎座女生」看避坑提示", "e.g. Drinks oat-milk flat whites; or try typing 'Scorpio female'")}" />
+            <input id="memoNoteText" type="text" value="${esc(state.memoNoteText)}" placeholder="${t(lang, "比如：平时喝深烘拿铁、只戴细金饰、对百合花粉过敏…", "e.g. Drinks dark-roast lattes, wears fine gold, sensitive to lily pollen…")}" />
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <label class="checkbox-inline" style="margin:0;">

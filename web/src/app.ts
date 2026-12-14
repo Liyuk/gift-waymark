@@ -1,24 +1,54 @@
+const LANG_STORAGE_KEY = "gift_waymark_lang_v3";
+const THEME_STORAGE_KEY = "gift_waymark_theme_v3";
+const THEME_ORDER: ThemeId[] = ["warm-editorial", "clean-light", "night-paper"];
+
 function detectInitialLang(): Lang {
   const params = new URLSearchParams(window.location.search);
   const qLang = params.get("lang");
   if (qLang === "zh" || qLang === "en") return qLang;
   try {
-    const saved = window.localStorage.getItem("gift-waymark-lang");
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === "zh" || saved === "en") return saved;
   } catch {
     // ignore
   }
-  return "en";
+  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+
+function detectInitialTheme(): ThemeId {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "warm-editorial" || saved === "clean-light" || saved === "night-paper") {
+      return saved;
+    }
+  } catch {
+    // ignore
+  }
+  return "warm-editorial";
+}
+
+function applyTheme(theme: ThemeId): void {
+  if (theme === "warm-editorial") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", theme);
+  }
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // ignore
+  }
 }
 
 function detectInitialTab(): TabId {
   const params = new URLSearchParams(window.location.search);
-  const raw = params.get("tab") ?? "catalog";
+  const raw = params.get("tab");
+  if (!raw) return "matcher";
   if (raw === "catalog" || raw === "matcher" || raw === "custom" || raw === "memo") return raw;
   if (raw === "planner") return "matcher";
   if (raw === "clues" || raw === "retro") return "memo";
   if (raw === "risk") return "catalog";
-  return "catalog";
+  return "matcher";
 }
 
 function syncMatcherFromPerson(person: MemoPerson, matcher: MatcherInputState): MatcherInputState {
@@ -39,6 +69,7 @@ function syncMatcherFromPerson(person: MemoPerson, matcher: MatcherInputState): 
 
 function createInitialState(bundle: DemoBundle): WorkbenchState {
   const lang = detectInitialLang();
+  const theme = detectInitialTheme();
   const activeTab = detectInitialTab();
   const memoPeople = loadMemoPeople(lang);
   const firstPerson = memoPeople[0];
@@ -56,8 +87,9 @@ function createInitialState(bundle: DemoBundle): WorkbenchState {
     hardLimits: [],
   });
 
-  return {
+  const state: WorkbenchState = {
     lang,
+    theme,
     activeTab,
     giftCatalog: bundle.gift_catalog,
     customFormats: bundle.custom_formats,
@@ -80,6 +112,9 @@ function createInitialState(bundle: DemoBundle): WorkbenchState {
     memoStatusMsg: null,
     memoShowAddPerson: false,
   };
+
+  applyPlanHashIfPresent(state);
+  return state;
 }
 
 let appState: WorkbenchState;
@@ -90,63 +125,58 @@ function syncUrlParams(): void {
   url.searchParams.set("lang", appState.lang);
   window.history.replaceState({}, "", url.toString());
   try {
-    window.localStorage.setItem("gift-waymark-lang", appState.lang);
+    window.localStorage.setItem(LANG_STORAGE_KEY, appState.lang);
   } catch {
     // ignore
   }
 }
 
 function updateHeaderChrome(): void {
-  const { lang } = appState;
+  const { lang, theme } = appState;
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  applyTheme(theme);
 
   const titleEl = document.getElementById("headerTitleText");
   const subEl = document.getElementById("headerSubtitleText");
-  const tipPill = document.getElementById("headerTipPill");
-  const appBtn = document.getElementById("appearanceBtn");
-  const appPopTitle = document.getElementById("appearancePopTitle");
-  const bannerLeft = document.getElementById("bannerLeftText");
-  const bannerRight = document.getElementById("bannerRightText");
+  const langBtn = document.getElementById("langToggleBtn");
+  const themeBtn = document.getElementById("themeCycleBtn");
+  const quizBtn = document.getElementById("openQuizBtn");
+  const hintBtnText = document.getElementById("openHintCardBtnText");
+  const footerNote = document.getElementById("footerCraftNote");
 
-  if (titleEl) titleEl.textContent = t(lang, "🎁 送礼路标 · Gift Waymark", "🎁 Gift Waymark");
+  if (titleEl) {
+    titleEl.innerHTML =
+      lang === "zh"
+        ? '送礼不踩雷<span class="brand-suffix"> · 送礼路标</span>'
+        : "Gift Waymark";
+  }
   if (subEl) {
     subEl.textContent = t(
       lang,
-      "先看人，再挑礼物 · 通用好物 · 定制纪念 · 共同体验",
-      "Person-first gifting · Everyday goods, custom keepsakes & shared time",
+      "先看人再挑礼 · 30 秒出方案 · 悄悄问 TA 不破梗 · 手写礼卡一键出图",
+      "Person-first gifting · 30s matcher, no-spoiler hint cards & custom lead-time guide",
     );
   }
-  if (tipPill) {
-    tipPill.textContent = t(
+  if (langBtn) langBtn.textContent = lang === "zh" ? "中/EN" : "EN/中";
+  if (themeBtn) {
+    const icon = theme === "night-paper" ? "🌙" : theme === "clean-light" ? "☀️" : "📜";
+    themeBtn.innerHTML = `<span class="theme-icon">${icon}</span><span class="theme-label"> ${esc(t(lang, THEME_LABELS[theme].zh, THEME_LABELS[theme].en))}</span>`;
+  }
+  if (quizBtn) quizBtn.textContent = t(lang, "🎯 防踩雷小测", "🎯 Gifting Quiz");
+  if (hintBtnText) hintBtnText.textContent = t(lang, "悄悄问 TA", "Hint Card");
+  if (footerNote) {
+    footerNote.textContent = t(
       lang,
-      "💡 先确认偏好再惊喜 · 不靠星座和性别猜礼物",
-      "💡 Confirm before guessing · Zero zodiac stereotypes or fake links",
+      "100% 本地运行 · 无广告不卖货 · 零追踪 · 开源单文件",
+      "100% local · Zero ads or affiliate links · Zero-CDN single file · MCP ready",
     );
-  }
-  if (appBtn) appBtn.textContent = t(lang, "🎨 外观", "🎨 Theme");
-  if (appPopTitle) appPopTitle.textContent = t(lang, "界面主题", "Visual Theme");
-  if (bannerLeft) {
-    bannerLeft.innerHTML =
-      lang === "zh"
-        ? "<strong>把「不知道送什么」拆成四步：</strong> 逛 44 个灵感方向 → 30 秒按人匹配与话术 → 算清定制花费与工期 → 随手记下个人备忘"
-        : "<strong>Solve gifting in 4 steps:</strong> Browse 44 grounded ideas → Match in 30s with scripts → Check custom cost & lead time → Keep a personal memo";
-  }
-  if (bannerRight) {
-    bannerRight.textContent = t(lang, "纯本地运行 · 不卖货不发广告", "100% Local · Zero Ads or Affiliate Links");
-  }
-
-  const zhBtn = document.getElementById("langToggleZh");
-  const enBtn = document.getElementById("langToggleEn");
-  if (zhBtn && enBtn) {
-    zhBtn.classList.toggle("active", lang === "zh");
-    enBtn.classList.toggle("active", lang === "en");
   }
 
   const tabLabels: Record<TabId, string> = {
-    catalog: t(lang, "🎁 1. 礼物灵感库", "🎁 1. Gift Idea Catalog"),
-    matcher: t(lang, "✨ 2. 30 秒挑合适方案", "✨ 2. Quick Gift Matcher"),
-    custom: t(lang, "🛠️ 3. 定制礼物成本与精力图鉴", "🛠️ 3. Custom Cost & Effort"),
-    memo: t(lang, "📒 4. 人名与送礼备忘本", "📒 4. People & Gift Memo"),
+    matcher: t(lang, "✨ 30秒挑礼", "✨ 30s Matcher"),
+    catalog: t(lang, "🎁 灵感库", "🎁 44 Ideas"),
+    custom: t(lang, "🛠️ 定制工期", "🛠️ Custom Guide"),
+    memo: t(lang, "📒 备忘本", "📒 Memo"),
   };
 
   document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
@@ -160,6 +190,10 @@ function updateHeaderChrome(): void {
 
 function renderApp(focusRestore?: { id: string; start: number | null; end: number | null }): void {
   updateHeaderChrome();
+  if (renderHashOverlayIfNeeded(appState)) {
+    return;
+  }
+
   const container = document.getElementById("tabContent");
   if (!container) return;
 
@@ -195,7 +229,7 @@ function toggleArrayItem(arr: string[], item: string): string[] {
 }
 
 function bindDynamicHandlers(): void {
-  // --- Tab 1: Catalog ---
+  // --- Catalog Tab ---
   document.querySelectorAll<HTMLButtonElement>("[data-cat-who]").forEach((btn) => {
     btn.addEventListener("click", () => {
       appState.catalogWho = btn.dataset.catWho as WorkbenchState["catalogWho"];
@@ -240,8 +274,37 @@ function bindDynamicHandlers(): void {
       renderApp();
     });
   }
+  document.querySelectorAll<HTMLButtonElement>("[data-catalog-to-matcher]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idea = appState.giftCatalog.find((x) => x.id === btn.dataset.catalogToMatcher);
+      if (idea) {
+        appState.matcher.relationship = idea.who[0] ?? "friend";
+        appState.matcher.budgetTier = idea.budget_tier;
+        appState.matcher.fitNeed =
+          idea.gift_type === "experience" ? "experience" : idea.gift_type === "custom" ? "keepsake" : "practical";
+        appState.activeTab = "matcher";
+        syncUrlParams();
+        renderApp();
+      }
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-catalog-gift-card]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idea = appState.giftCatalog.find((x) => x.id === btn.dataset.catalogGiftCard);
+      if (idea) {
+        const msg = appState.lang === "zh" ? idea.card_snippet_zh : idea.card_snippet_en;
+        openShareCardModal(appState.lang, "gift-card", `gift-waymark-${idea.id}.png`, {
+          occasion: t(appState.lang, "一点心意", "A Little Note"),
+          recipientName: t(appState.lang, "特别的你", "You"),
+          message: msg,
+          giftTitle: ideaTitle(appState.lang, idea),
+          dateStr: todayIsoDate(),
+        });
+      }
+    });
+  });
 
-  // --- Tab 2: Quick Gift Matcher ---
+  // --- Quick Gift Matcher Tab ---
   const personSelect = document.getElementById("matcherPersonSelect") as HTMLSelectElement | null;
   if (personSelect) {
     personSelect.addEventListener("change", () => {
@@ -291,13 +354,6 @@ function bindDynamicHandlers(): void {
       renderApp();
     });
   });
-  const daysInput = document.getElementById("matcherDaysInput") as HTMLInputElement | null;
-  if (daysInput) {
-    daysInput.addEventListener("change", () => {
-      appState.matcher.daysLeft = Math.max(0, Math.min(90, Number(daysInput.value || 0)));
-      renderApp();
-    });
-  }
   document.querySelectorAll<HTMLButtonElement>("[data-match-days]").forEach((btn) => {
     btn.addEventListener("click", () => {
       appState.matcher.daysLeft = Number(btn.dataset.matchDays!);
@@ -332,18 +388,45 @@ function bindDynamicHandlers(): void {
   document.querySelectorAll<HTMLButtonElement>(".copy-match-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.copyTarget ?? "");
-      if (target && navigator.clipboard) {
-        void navigator.clipboard.writeText(target.textContent ?? "");
-        const prev = btn.textContent;
-        btn.textContent = t(appState.lang, "已复制！", "Copied!");
-        setTimeout(() => {
-          btn.textContent = prev;
-        }, 1100);
+      if (target) {
+        void copyTextSafe(target.textContent ?? "").then((ok) => {
+          if (ok) flashButtonLabel(btn, t(appState.lang, "已复制！", "Copied!"));
+        });
       }
     });
   });
+  document.getElementById("sharePlanLinkBtn")?.addEventListener("click", (e) => {
+    const url = buildPlanHashUrl(appState);
+    void copyTextSafe(url).then((ok) => {
+      if (ok) flashButtonLabel(e.currentTarget as HTMLElement, t(appState.lang, "✅ 已复制链接", "✅ Link Copied"));
+    });
+  });
+  document.getElementById("matcherOpenQuizBtn")?.addEventListener("click", () => {
+    openGiftQuizModal(appState.lang);
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-gift-card-track]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const track = btn.dataset.giftCardTrack;
+      const result = runQuickMatcher(appState);
+      const card = result.cards.find((c) => c.track === track);
+      if (!card) return;
+      const personObj = appState.memoPeople.find((p) => p.id === appState.matcher.personId);
+      const displayName =
+        appState.matcher.personId === "custom"
+          ? appState.matcher.customName.trim() || t(appState.lang, "特别的你", "You")
+          : (personObj?.name.split("（")[0].split(" (")[0] ?? t(appState.lang, "特别的你", "You"));
 
-  // --- Tab 3: Custom Cost & Effort Matrix ---
+      openShareCardModal(appState.lang, "gift-card", `gift-waymark-${card.track}-card.png`, {
+        occasion: appState.matcher.occasion || t(appState.lang, "一点心意", "A Little Note"),
+        recipientName: displayName,
+        message: card.cardDraft,
+        giftTitle: ideaTitle(appState.lang, card.idea),
+        dateStr: todayIsoDate(),
+      });
+    });
+  });
+
+  // --- Custom Cost & Effort Matrix Tab ---
   const customDays = document.getElementById("customDaysInput") as HTMLInputElement | null;
   if (customDays) {
     customDays.addEventListener("change", () => {
@@ -375,8 +458,16 @@ function bindDynamicHandlers(): void {
       renderApp();
     });
   });
+  document.getElementById("exportCustomMatrixCardBtn")?.addEventListener("click", () => {
+    openShareCardModal(
+      appState.lang,
+      "custom-guide",
+      "gift-waymark-custom-lead-time-guide.png",
+      appState.customFormats,
+    );
+  });
 
-  // --- Tab 4: People & Gift Memo ---
+  // --- People & Gift Memo Tab ---
   document.querySelectorAll<HTMLButtonElement>("[data-memo-person]").forEach((btn) => {
     btn.addEventListener("click", () => {
       appState.selectedMemoId = btn.dataset.memoPerson!;
@@ -385,92 +476,122 @@ function bindDynamicHandlers(): void {
     });
   });
 
-  const addPersonToggle = document.getElementById("memoAddPersonToggleBtn");
-  if (addPersonToggle) {
-    addPersonToggle.addEventListener("click", () => {
-      appState.memoShowAddPerson = !appState.memoShowAddPerson;
-      renderApp();
-    });
-  }
+  document.getElementById("memoAddPersonToggleBtn")?.addEventListener("click", () => {
+    appState.memoShowAddPerson = !appState.memoShowAddPerson;
+    renderApp();
+  });
 
-  const saveNewPersonBtn = document.getElementById("saveNewPersonBtn");
-  if (saveNewPersonBtn) {
-    saveNewPersonBtn.addEventListener("click", () => {
-      const nameEl = document.getElementById("newPersonName") as HTMLInputElement | null;
-      const relEl = document.getElementById("newPersonRel") as HTMLSelectElement | null;
-      const occEl = document.getElementById("newPersonOcc") as HTMLInputElement | null;
-      const name = nameEl?.value.trim() ?? "";
-      if (!name) return;
-      const newPerson: MemoPerson = {
-        id: `mp_${Date.now()}`,
-        name,
-        relationship: (relEl?.value ?? "friend") as RelationshipType,
-        occasionTitle: occEl?.value.trim() || t(appState.lang, "生日", "Birthday"),
-        daysLeft: 14,
-        budgetTier: "200_500",
-        lacksNothing: false,
-        metalPref: "unknown",
-        shoeOrSizeNote: "",
-        dislikesAndLimits: "",
-        sharedMemories: [],
-        preferences: [],
-        hardLimits: [],
-        notes: [],
-        pastGifts: [],
+  document.getElementById("saveNewPersonBtn")?.addEventListener("click", () => {
+    const nameEl = document.getElementById("newPersonName") as HTMLInputElement | null;
+    const relEl = document.getElementById("newPersonRel") as HTMLSelectElement | null;
+    const occEl = document.getElementById("newPersonOcc") as HTMLInputElement | null;
+    const name = nameEl?.value.trim() ?? "";
+    if (!name) return;
+    const newPerson: MemoPerson = {
+      id: `mp_${Date.now()}`,
+      name,
+      relationship: (relEl?.value ?? "friend") as RelationshipType,
+      occasionTitle: occEl?.value.trim() || t(appState.lang, "生日", "Birthday"),
+      daysLeft: 14,
+      budgetTier: "200_500",
+      lacksNothing: false,
+      metalPref: "unknown",
+      shoeOrSizeNote: "",
+      dislikesAndLimits: "",
+      sharedMemories: [],
+      preferences: [],
+      hardLimits: [],
+      notes: [],
+      pastGifts: [],
+    };
+    appState.memoPeople.push(newPerson);
+    appState.selectedMemoId = newPerson.id;
+    appState.memoShowAddPerson = false;
+    appState.memoStatusMsg = t(appState.lang, `已添加 ${name} 到本地备忘本。`, `Added ${name} to your local memo.`);
+    markMemoCustomized(true);
+    saveMemoPeople(appState.memoPeople);
+    renderApp();
+  });
+
+  document.getElementById("memoProfileCardBtn")?.addEventListener("click", () => {
+    const person = appState.memoPeople.find((p) => p.id === appState.selectedMemoId);
+    if (!person) return;
+    const prof: SharedProfilePayload = {
+      v: 1,
+      name: person.name.split("（")[0].split(" (")[0],
+      drinkVibe: person.notes[0]?.text ?? "",
+      metalStyle: person.shoeOrSizeNote,
+      prefs: [...person.preferences],
+      limits: [...person.hardLimits],
+      note: person.dislikesAndLimits,
+    };
+    openShareCardModal(appState.lang, "profile-card", `gift-waymark-${person.id}-guide.png`, prof);
+  });
+
+  document.getElementById("memoUseInMatcherBtn")?.addEventListener("click", () => {
+    const person = appState.memoPeople.find((p) => p.id === appState.selectedMemoId);
+    if (person) {
+      appState.matcher = syncMatcherFromPerson(person, appState.matcher);
+      appState.activeTab = "matcher";
+      syncUrlParams();
+      renderApp();
+    }
+  });
+
+  document.getElementById("memoExportJsonBtn")?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(appState.memoPeople, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "gift-waymark-memo.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    appState.memoStatusMsg = t(appState.lang, "已导出 gift-waymark-memo.json 备份文件。", "Exported gift-waymark-memo.json.");
+    renderApp();
+  });
+
+  const importBtn = document.getElementById("memoImportJsonBtn");
+  const importFile = document.getElementById("memoImportFileInput") as HTMLInputElement | null;
+  if (importBtn && importFile) {
+    importBtn.addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", () => {
+      const file = importFile.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result)) as MemoPerson[];
+          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].id && parsed[0].name) {
+            appState.memoPeople = parsed;
+            appState.selectedMemoId = parsed[0].id;
+            markMemoCustomized(true);
+            saveMemoPeople(parsed);
+            appState.memoStatusMsg = t(appState.lang, `已成功导入 ${parsed.length} 位亲友备忘。`, `Imported ${parsed.length} people from backup.`);
+            renderApp();
+          }
+        } catch {
+          appState.memoStatusMsg = t(appState.lang, "备份文件格式不正确，请确认是导出的 JSON 文件。", "Invalid backup JSON file.");
+          renderApp();
+        }
       };
-      appState.memoPeople.push(newPerson);
-      appState.selectedMemoId = newPerson.id;
-      appState.memoShowAddPerson = false;
-      appState.memoStatusMsg = t(appState.lang, `已添加 ${name} 到本地备忘本。`, `Added ${name} to your local memo.`);
-      saveMemoPeople(appState.memoPeople);
-      renderApp();
+      reader.readAsText(file);
     });
   }
 
-  const useInMatcherBtn = document.getElementById("memoUseInMatcherBtn");
-  if (useInMatcherBtn) {
-    useInMatcherBtn.addEventListener("click", () => {
-      const person = appState.memoPeople.find((p) => p.id === appState.selectedMemoId);
-      if (person) {
-        appState.matcher = syncMatcherFromPerson(person, appState.matcher);
-        appState.activeTab = "matcher";
-        syncUrlParams();
-        renderApp();
-      }
-    });
-  }
-
-  const exportJsonBtn = document.getElementById("memoExportJsonBtn");
-  if (exportJsonBtn) {
-    exportJsonBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(appState.memoPeople, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "gift-waymark-memo.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      appState.memoStatusMsg = t(appState.lang, "已导出 gift-waymark-memo.json 备份文件。", "Exported gift-waymark-memo.json.");
-      renderApp();
-    });
-  }
-
-  const resetDemoBtn = document.getElementById("memoResetDemoBtn");
-  if (resetDemoBtn) {
-    resetDemoBtn.addEventListener("click", () => {
-      try {
-        window.localStorage.removeItem(MEMO_STORAGE_KEY);
-      } catch {
-        // ignore
-      }
-      appState.memoPeople = buildDefaultMemoPeople(appState.lang);
-      appState.selectedMemoId = appState.memoPeople[0].id;
-      appState.memoStatusMsg = t(appState.lang, "已恢复 5 位示例亲友备忘。", "Restored the 5 demo people.");
-      renderApp();
-    });
-  }
+  document.getElementById("memoResetDemoBtn")?.addEventListener("click", () => {
+    try {
+      window.localStorage.removeItem(MEMO_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    markMemoCustomized(false);
+    appState.memoPeople = buildDefaultMemoPeople(appState.lang);
+    appState.selectedMemoId = appState.memoPeople[0].id;
+    appState.memoStatusMsg = t(appState.lang, "已恢复 5 位示例亲友备忘。", "Restored the 5 demo people.");
+    renderApp();
+  });
 
   const sizeInput = document.getElementById("memoSizeInput") as HTMLInputElement | null;
   const limitsInput = document.getElementById("memoLimitsInput") as HTMLInputElement | null;
@@ -478,28 +599,29 @@ function bindDynamicHandlers(): void {
   if (sizeInput && activePerson) {
     sizeInput.addEventListener("change", () => {
       activePerson.shoeOrSizeNote = sizeInput.value;
+      markMemoCustomized(true);
       saveMemoPeople(appState.memoPeople);
     });
   }
   if (limitsInput && activePerson) {
     limitsInput.addEventListener("change", () => {
       activePerson.dislikesAndLimits = limitsInput.value;
+      markMemoCustomized(true);
       saveMemoPeople(appState.memoPeople);
     });
   }
 
-  const addMemBtn = document.getElementById("memoAddMemBtn");
-  if (addMemBtn && activePerson) {
-    addMemBtn.addEventListener("click", () => {
-      const el = document.getElementById("memoAddMemInput") as HTMLInputElement | null;
-      const val = el?.value.trim() ?? "";
-      if (!val) return;
-      activePerson.sharedMemories.push(val);
-      saveMemoPeople(appState.memoPeople);
-      appState.memoStatusMsg = t(appState.lang, "已记下这条共同经历，匹配定制礼物时会自动用上。", "Saved shared memory for custom gift ideas.");
-      renderApp();
-    });
-  }
+  document.getElementById("memoAddMemBtn")?.addEventListener("click", () => {
+    if (!activePerson) return;
+    const el = document.getElementById("memoAddMemInput") as HTMLInputElement | null;
+    const val = el?.value.trim() ?? "";
+    if (!val) return;
+    activePerson.sharedMemories.push(val);
+    markMemoCustomized(true);
+    saveMemoPeople(appState.memoPeople);
+    appState.memoStatusMsg = t(appState.lang, "已记下这条共同经历，匹配定制礼物时会自动用上。", "Saved shared memory for custom gift ideas.");
+    renderApp();
+  });
 
   const kindSel = document.getElementById("memoNoteKind") as HTMLSelectElement | null;
   const catSel = document.getElementById("memoNoteCat") as HTMLSelectElement | null;
@@ -532,65 +654,59 @@ function bindDynamicHandlers(): void {
     });
   }
 
-  const addNoteBtn = document.getElementById("memoAddNoteBtn");
-  if (addNoteBtn && activePerson) {
-    addNoteBtn.addEventListener("click", () => {
-      const text = appState.memoNoteText.trim();
-      if (!text) return;
-      activePerson.notes.unshift({
-        id: `n_${Date.now()}`,
-        kind: appState.memoNoteKind,
-        category: appState.memoNoteCategory,
-        text,
-        exactConfirmed: appState.memoNoteExact,
-        date: "2026-12-14",
-      });
-      appState.memoNoteText = "";
-      appState.memoStatusMsg = t(appState.lang, "已保存到本地备忘本。", "Saved to local memo.");
-      saveMemoPeople(appState.memoPeople);
-      renderApp();
+  document.getElementById("memoAddNoteBtn")?.addEventListener("click", () => {
+    if (!activePerson) return;
+    const text = appState.memoNoteText.trim();
+    if (!text) return;
+    activePerson.notes.unshift({
+      id: `n_${Date.now()}`,
+      kind: appState.memoNoteKind,
+      category: appState.memoNoteCategory,
+      text,
+      exactConfirmed: appState.memoNoteExact,
+      date: todayIsoDate(),
     });
-  }
+    appState.memoNoteText = "";
+    appState.memoStatusMsg = t(appState.lang, "已保存到本地备忘本。", "Saved to local memo.");
+    markMemoCustomized(true);
+    saveMemoPeople(appState.memoPeople);
+    renderApp();
+  });
 
-  const addPastBtn = document.getElementById("memoAddPastBtn");
-  if (addPastBtn && activePerson) {
-    addPastBtn.addEventListener("click", () => {
-      const titleEl = document.getElementById("memoPastTitle") as HTMLInputElement | null;
-      const outEl = document.getElementById("memoPastOutcome") as HTMLSelectElement | null;
-      const costEl = document.getElementById("memoPastCost") as HTMLInputElement | null;
-      const reactEl = document.getElementById("memoPastReaction") as HTMLInputElement | null;
-      const title = titleEl?.value.trim() ?? "";
-      if (!title) return;
-      activePerson.pastGifts.unshift({
-        id: `pg_${Date.now()}`,
-        date: "2026-12-14",
-        occasion: activePerson.occasionTitle,
-        title,
-        category: "other",
-        costLabel: costEl?.value.trim() || "—",
-        outcome: (outEl?.value ?? "loved") as MemoPastGift["outcome"],
-        reaction: reactEl?.value.trim() || t(appState.lang, "已记入历史", "Logged"),
-      });
-      saveMemoPeople(appState.memoPeople);
-      appState.memoStatusMsg = t(appState.lang, "已记录此次送礼反馈，下次会自动防重提醒。", "Saved past gift feedback for repeat protection.");
-      renderApp();
+  document.getElementById("memoAddPastBtn")?.addEventListener("click", () => {
+    if (!activePerson) return;
+    const titleEl = document.getElementById("memoPastTitle") as HTMLInputElement | null;
+    const outEl = document.getElementById("memoPastOutcome") as HTMLSelectElement | null;
+    const costEl = document.getElementById("memoPastCost") as HTMLInputElement | null;
+    const reactEl = document.getElementById("memoPastReaction") as HTMLInputElement | null;
+    const title = titleEl?.value.trim() ?? "";
+    if (!title) return;
+    activePerson.pastGifts.unshift({
+      id: `pg_${Date.now()}`,
+      date: todayIsoDate(),
+      occasion: activePerson.occasionTitle,
+      title,
+      category: "other",
+      costLabel: costEl?.value.trim() || "—",
+      outcome: (outEl?.value ?? "loved") as MemoPastGift["outcome"],
+      reaction: reactEl?.value.trim() || t(appState.lang, "已记入历史", "Logged"),
     });
-  }
+    markMemoCustomized(true);
+    saveMemoPeople(appState.memoPeople);
+    appState.memoStatusMsg = t(appState.lang, "已记录此次送礼反馈，下次会自动防重提醒。", "Saved past gift feedback for repeat protection.");
+    renderApp();
+  });
 }
 
 function switchLanguage(nextLang: Lang): void {
   if (appState.lang === nextLang) return;
   appState.lang = nextLang;
-  // Refresh default demo people names if user hasn't customized memo storage yet
-  try {
-    if (!window.localStorage.getItem(MEMO_STORAGE_KEY)) {
-      appState.memoPeople = buildDefaultMemoPeople(nextLang);
-      const current = appState.memoPeople.find((p) => p.id === appState.selectedMemoId) ?? appState.memoPeople[0];
-      appState.selectedMemoId = current.id;
-      appState.matcher = syncMatcherFromPerson(current, appState.matcher);
-    }
-  } catch {
-    // ignore
+  // Refresh default demo profiles cleanly when user hasn't customized memo storage
+  if (!isMemoCustomized()) {
+    appState.memoPeople = buildDefaultMemoPeople(nextLang);
+    const current = appState.memoPeople.find((p) => p.id === appState.selectedMemoId) ?? appState.memoPeople[0];
+    appState.selectedMemoId = current.id;
+    appState.matcher = syncMatcherFromPerson(current, appState.matcher);
   }
   syncUrlParams();
   renderApp();
@@ -599,6 +715,7 @@ function switchLanguage(nextLang: Lang): void {
 document.addEventListener("DOMContentLoaded", () => {
   appState = createInitialState(window.__GIFT_WAYMARK_BUNDLE__);
   syncUrlParams();
+  bindGlobalModalClosers();
 
   document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -608,28 +725,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const zhBtn = document.getElementById("langToggleZh");
-  const enBtn = document.getElementById("langToggleEn");
-  if (zhBtn) zhBtn.addEventListener("click", () => switchLanguage("zh"));
-  if (enBtn) enBtn.addEventListener("click", () => switchLanguage("en"));
+  document.getElementById("langToggleBtn")?.addEventListener("click", () => {
+    switchLanguage(appState.lang === "zh" ? "en" : "zh");
+  });
 
-  const appearanceBtn = document.getElementById("appearanceBtn");
-  const appearancePopover = document.getElementById("appearancePopover");
-  const themeSelect = document.getElementById("themeSelect") as HTMLSelectElement | null;
-  if (appearanceBtn && appearancePopover && themeSelect) {
-    appearanceBtn.addEventListener("click", () => {
-      const open = appearancePopover.classList.toggle("open");
-      appearanceBtn.setAttribute("aria-expanded", String(open));
-    });
-    themeSelect.addEventListener("change", () => {
-      if (themeSelect.value === "classic") {
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.setAttribute("data-theme", themeSelect.value);
-      }
-      appearancePopover.classList.remove("open");
-    });
-  }
+  document.getElementById("themeCycleBtn")?.addEventListener("click", () => {
+    const idx = THEME_ORDER.indexOf(appState.theme);
+    appState.theme = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+    renderApp();
+  });
+
+  document.getElementById("openQuizBtn")?.addEventListener("click", () => {
+    openGiftQuizModal(appState.lang);
+  });
+
+  document.getElementById("openHintCardBtn")?.addEventListener("click", () => {
+    openHintCardModal(appState.lang, "profile");
+  });
+
+  window.addEventListener("hashchange", () => {
+    applyPlanHashIfPresent(appState);
+    renderApp();
+  });
 
   renderApp();
 });

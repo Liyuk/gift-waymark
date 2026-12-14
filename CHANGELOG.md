@@ -2,6 +2,17 @@
 
 All notable changes to `gift-waymark` will be documented in this file.
 
+## [2.1.0] - 2026-12-14
+
+### Added & Changed — Viral Two-Player Sharing, Stationery PNG Cards & Warm Editorial Polish
+- **30-Second Matcher (`?tab=matcher`) as Default Landing Tab**: Streamlined 3-step controls with collapsible preferences/red-lines drawer (`details.prefs-drawer`), multi-reminder summary, natural ask scripts, non-cringey card notes, and **1-click 3:4 Boutique Stationery Gift Card PNG** export (`web/src/share.ts`, zero prices printed).
+- **Two-Player No-Spoiler Hint Loop (`#quiz=` & `#profile=`)**:
+  - **Ask Without Spoiling (`#quiz=`)**: Send a 10-second, 3-question link (*drink vibe, gold/silver/minimalist, what collects dust*); recipient taps through and sends back a `#profile=` reply link or saves a 3:4 PNG card.
+  - **My Gifting Guide (`#profile=`)**: Build a personal "Happy to receive / Please skip" cheat-sheet link or 3:4 PNG card, with a 1-click **"Match 3 Gift Ideas for Them"** handoff into the Matcher.
+- **3-Question Gifting Savvy Quiz (`#giftQuizModal`) + PNG Result Poster**: Interactive 3-question quiz scoring gifting instincts and exporting a shareable 3:4 PNG poster.
+- **17 Custom Gift Lead-Time Traffic Lights (`?tab=custom`)**: Grouped into **Same-Day (`0–1d`)**, **3–5 Days Ahead**, and **1–3 Weeks Ahead** tiers with 1-click **Custom Guide PNG** export.
+- **Warm Paper Editorial UI, SEO & Social Cards**: Added `og:title`, `og:description`, `og:image`, and `twitter:card` in `docs/index.html`, responsive `390×844` mobile layout, human-first `README.md` / `README.zh-CN.md`, and `docs/SHARE_KIT.md`.
+
 ## [2.0.0] - 2026-12-14
 
 ### Changed — De-AI & 3-Pain-Point Bilingual Redesign

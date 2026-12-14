@@ -1,78 +1,46 @@
-# `gift-waymark`
+# Gift Waymark · Person-First Gifting Advisor
 
-[![CI](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Python 3.12 Stdlib](https://img.shields.io/badge/Python-3.12%20Zero--Dep-3776ab.svg)](./pyproject.toml)
-[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%20Zero--CDN-3178c6.svg)](./tsconfig.json)
+**Stop guessing gifts from horoscopes or shopping lists — get 3 tailored directions, natural ask scripts, and a printable stationery card in 30 seconds.**
 
-**A bilingual (`中文 / EN`), human-first gift guide & local-first memo workbench built to solve the three real pain points of thoughtful gifting:** not knowing *what* actually makes a good gift, not knowing *which* option fits *this* person right now, and not knowing *how much money, lead time, and personal effort* custom gifts really take.
+> **[✨ Open Web App (Zero Install · Works on Phone & Desktop) →](https://liyuk.github.io/gift-waymark/)**  
+> **[中文主页 (`?lang=zh`)](https://liyuk.github.io/gift-waymark/?tab=matcher&lang=zh)** · **[中文说明](./README.zh-CN.md)** · **[Share Kit](./docs/SHARE_KIT.md)** · **[Project Story](./docs/PROJECT_STORY.md)**
 
-**[Live Interactive Workbench (GitHub Pages)](https://liyuk.github.io/gift-waymark/)** · **[中文主页 (`?lang=zh`)](https://liyuk.github.io/gift-waymark/?tab=catalog&lang=zh)** · **[中文文档](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Project Story](./docs/PROJECT_STORY.md)** · **[v2.0.0 Release](https://github.com/Liyuk/gift-waymark/releases/tag/v2.0.0)**
+100% local in your browser. Zero ads, zero affiliate links, zero tracking, zero sign-up.
 
 ---
 
-## What v2.0.0 Solves (4 Bilingual Tabs)
+## What You Can Do in 30 Seconds
 
-### 1. Gift Idea Catalog (`?tab=catalog&lang=en` / `?tab=catalog&lang=zh`)
-*Solves Pain #1: "I don't even know what kinds of things make good gifts."*  
-Browse **44 concrete, grounded gift directions** across **Everyday Goods** (bouquets, tea, single-origin coffee, snacks, massagers, gold/silver/pearls, Jellycat & museum merch, scarves, plus clear red flags against blind foundation, perfume, camera lenses, rings, and vitamins), **Custom Keepsakes**, and **Shared Experiences** — with instant filters for **Who × Budget × Type × Safety**.
+### 1. 30-Second Person-First Gift Matcher
+Pick who you're gifting, your budget, days left, and what fits them right now (*Practical upgrade*, *Meaningful keepsake*, or *Lacks nothing — shared time*). Instantly get **3 clear directions (Everyday / Custom / Experience)**, **how to ask naturally without spoiling the surprise**, a **non-cringey card note**, and a **1-click 3:4 stationery PNG gift card** (zero prices printed).
 
-![Gift Waymark Gift Idea Catalog (EN)](docs/screenshots/hero.png)
+![Gift Waymark 30-Second Matcher (EN)](docs/screenshots/hero.webp)
 
-![Gift Waymark 礼物灵感库 (中文)](docs/screenshots/hero-zh.png)
+### 2. Two-Player No-Spoiler Hint Loop (`#quiz=` & `#profile=`) & 3-Question Gifting Quiz
+- **💌 Ask Without Spoiling (`#quiz=`)**: Send a 10-second, 3-question link (*drink vibe, gold/silver/minimalist, what collects dust*). When they tap through, they get a reply link back to you — no awkward interrogation.
+- **📋 My Gifting Guide (`#profile=`)**: Build your own "Please gift / Please skip" cheat-sheet link or 3:4 PNG card to share with friends or a partner.
+- **🎯 3-Question Gifting Quiz**: Test your gifting instincts and export a shareable 3:4 PNG result poster.
 
-### 2. 30-Second Quick Gift Matcher (`?tab=matcher&lang=zh`)
-*Solves Pain #2: "I don't know what fits this specific person best."*  
-Pick a saved person or custom relationship, set budget and days left, choose what fits right now (*Practical everyday* / *Meaningful keepsake* / *Lacks nothing — shared time*), and tap known preferences & hard limits. Instantly outputs **3 clear directions (Everyday / Custom / Experience)** with plain-language **why it fits**, **how to ask naturally without spoiling the surprise**, and a **short, non-cringey card note draft**.
+### 3. 44 Grounded Ideas, 17 Custom Lead-Time Traffic Lights & Local Memo
+- **🎁 44 Grounded Gift Ideas**: Filter by **Who × Budget × Type × Safety** — from tea, single-origin coffee, and fine gold/silver to clear red flags against blind foundation shades, perfume, rings, or camera lenses.
 
-![Gift Waymark 30-Second Quick Gift Matcher](docs/screenshots/quick-matcher.png)
+![44 Grounded Gift Ideas](docs/screenshots/quick-matcher.webp)
 
-### 3. Custom Gift Cost & Effort Matrix (`?tab=custom&lang=zh`)
-*Solves Pain #3: "I want to make something personal, but don't know the options, cost, lead time, or effort."*  
-Filter **17 custom gift formats** — from same-day postcards, letters, ticket-stub pages, AI-melody + hand-written songs, and vibe-coded mini websites (`¥0–¥150` / `$0–$22`) to low-sugar birthday cakes, birth-date newspapers, curated short photo albums, shared-city puzzles, pet portraits, oil paintings, and custom-motif jewelry (`¥300–¥1,200` / `$45–$180`, `3+ weeks`) — with live **"Days Left × Budget × Effort × Materials"** filtering and honest pitfall warnings.
+- **🛠️ 17 Custom Gift Lead-Time Traffic Lights**: Instantly see what's **🟢 Same-Day (`0–1d`)**, **🟡 3–5 Days Ahead**, or **🔴 1–3 Weeks Ahead**, with real cost ranges, effort levels, and quick fallbacks when you're short on time.
 
-![Gift Waymark Custom Gift Cost & Effort Matrix](docs/screenshots/custom-cost-matrix.png)
+![17 Custom Gift Lead-Time & Cost Guide](docs/screenshots/custom-cost-matrix.webp)
 
-### 4. Local-First People & Gift Memo (`?tab=memo`)
-Save everyday clues (*gold vs. silver, shoe size, dislikes, allergies, what you gave last year and how they reacted*) right in `localStorage` with 1-click JSON backup export, seeded with 5 realistic demo people. Quiet background checks warn gently against repeat misses and zodiac/gender/job-title guesswork.
+- **📒 Local People & Gift Memo**: Save metal tone, shoe size, allergies, shared memories, and past gift reactions in `localStorage` with 1-click JSON backup.
 
 ---
 
-## Why This Exists
+## Why It Works
 
-Grounded in Liyuk's essay [`gifting-question-framework`](https://liyuk.com/writing/2025/02/gifting-question-framework/) (*"送礼不是选商品：一套理解关系的提问框架"*), `gift-waymark` keeps three practical human rules front and center without any robotic jargon or affiliate shopping links:
+Grounded in Liyuk's essay [`gifting-question-framework`](https://liyuk.com/writing/2025/02/gifting-question-framework/) (*"Gifting isn't picking products — it's a framework for understanding a relationship"*):
 
 1. **Person first, category second**: Look at what they actually wear, drink, enjoy, or avoid — never guess from horoscopes, gender buckets, job titles, or price tags.
 2. **Confirm before you gamble**: For high-miss categories (foundation shade, perfume, rings, camera lenses, vitamins, non-refundable tickets), use a casual question instead of turning a wrong guess into a rapport test.
 3. **Three distinct tracks**: **Everyday** solves daily utility without bloated gift baskets; **Custom** carries real two-person context (or stays an honest handwritten card when none exists); **Experience** shares unhurried time when they lack nothing, always leaving room to reschedule or say "no."
-
----
-
-## Quickstart (CLI, Python Engine, Local Workbench & MCP)
-
-Zero Python `pip` dependencies (Python `>=3.12` stdlib only); Node `24` + single `typescript` devDependency for rebuilding `docs/index.html`.
-
-```bash
-git clone https://github.com/Liyuk/gift-waymark.git
-cd gift-waymark
-
-# 1. Run Python unit & integration tests (19 tests)
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-
-# 2. Browse catalog, custom cost matrix, quick matcher, and invariant checks via CLI
-PYTHONPATH=src python3 -m gift_waymark catalog --who partner
-PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
-PYTHONPATH=src python3 -m gift_waymark match --who friend --fit experience
-PYTHONPATH=src python3 -m gift_waymark verify
-
-# 3. Run local Read + Proposal-Only MCP stdio server
-PYTHONPATH=src python3 -m gift_waymark mcp
-
-# 4. Typecheck strict TypeScript & rebuild standalone zero-CDN docs/index.html
-npm ci
-npm run typecheck
-npm run build:demo
-```
 
 ---
 
@@ -86,6 +54,45 @@ Full verified comparison matrix lives in [`docs/COMPETITIVE_LANDSCAPE.md`](./doc
 - **Professionals needing automated LinkedIn/Gmail/WhatsApp contact sync across thousands of contacts**: Use **Dex**, **Mesh**, or **Monica**.
 
 ---
+
+## For Developers & AI Harness Integration
+
+[![CI](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Python 3.12 Stdlib](https://img.shields.io/badge/Python-3.12%20Zero--Dep-3776ab.svg)](./pyproject.toml)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%20Zero--CDN-3178c6.svg)](./tsconfig.json)
+
+Underneath the warm UI, `gift-waymark` is a zero-dependency Python `>=3.12` stdlib engine + strict TypeScript standalone zero-CDN bundle (`docs/index.html`) with 6 enforced domain invariants:
+
+1. **Epistemic Clue Separation**: `ConfirmedLiked`, `ObservedInUse`, `MentionedWish`, `HardConstraint`, `UnverifiedGuess`.
+2. **Anti-Stereotype Lint**: Blocks heuristics inferred from gender, zodiac/astrology, job title, or price-equals-thoughtfulness.
+3. **Confirm-Before-Surprise Risk Matrix**: High-Gate categories require `exact_spec_verified=True` on `ConfirmedLiked`/`ObservedInUse` or trigger `Confirm First — Do Not Gamble`.
+4. **Evidence-Gated Three-Track Planner**: Custom track hard-gated on `>= 1` `SharedMemoryAnchor`; Experience track requires explicit `opt_out_clause`.
+5. **Budget Ceiling & Anti-Fabrication Gate**: Integer-cent budgets (`ensure_int_cents`), workplace caps, and strict prohibition of synthetic URLs/ASINs/SKUs (`assert_no_fabricated_commerce`).
+6. **Read + Proposal-Only MCP Boundary**: Diagnostic tools are read-only; `propose_clue_from_chat` clamps agent-extracted clues to `UnverifiedGuess` (`PENDING_HUMAN_CONFIRMATION`) until a distinct human `approver_id` commits via `approve_proposal()`.
+
+```bash
+git clone https://github.com/Liyuk/gift-waymark.git
+cd gift-waymark
+
+# 1. Run Python unit & integration tests (zero external pip deps)
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+# 2. Run deterministic 5-persona audit, invariant verifier & CLI tools
+PYTHONPATH=src python3 -m gift_waymark demo
+PYTHONPATH=src python3 -m gift_waymark verify
+PYTHONPATH=src python3 -m gift_waymark catalog --who partner
+PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
+PYTHONPATH=src python3 -m gift_waymark match --who friend --fit experience
+
+# 3. Run local Read + Proposal-Only MCP stdio server
+PYTHONPATH=src python3 -m gift_waymark mcp
+
+# 4. Typecheck strict TypeScript & rebuild standalone zero-CDN docs/index.html
+npm ci
+npm run typecheck
+npm run build:demo
+```
 
 ## License
 

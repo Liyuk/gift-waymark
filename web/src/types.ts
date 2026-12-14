@@ -1,5 +1,6 @@
 type Lang = "zh" | "en";
 type TabId = "catalog" | "matcher" | "custom" | "memo";
+type ThemeId = "warm-editorial" | "clean-light" | "night-paper";
 
 type RelationshipType = "partner" | "friend" | "parents" | "mentor" | "colleague";
 type BudgetTier = "under_200" | "200_500" | "500_2000" | "2000_plus";
@@ -7,6 +8,7 @@ type GiftTypeFilter = "all" | "everyday" | "custom" | "experience";
 type SafetyFilter = "all" | "safe_blind" | "confirm_first";
 type FitNeed = "practical" | "keepsake" | "experience";
 type EffortTier = "all" | "low" | "medium" | "high";
+type ShareCardStyle = "gift-card" | "profile-card" | "custom-guide" | "quiz-result";
 
 interface GiftIdea {
   id: string;
@@ -133,8 +135,38 @@ interface MatcherInputState {
   hardLimits: string[];
 }
 
+interface SharedProfilePayload {
+  v: 1;
+  name: string;
+  drinkVibe: string;
+  metalStyle: string;
+  prefs: string[];
+  limits: string[];
+  note: string;
+}
+
+interface SharedQuizInvitePayload {
+  v: 1;
+  from: string;
+  lang: Lang;
+}
+
+interface SharedPlanPayload {
+  v: 1;
+  rel: RelationshipType;
+  occ: string;
+  budget: BudgetTier;
+  days: number;
+  fit: FitNeed;
+  mem: boolean;
+  prefs: string[];
+  limits: string[];
+  name?: string;
+}
+
 interface WorkbenchState {
   lang: Lang;
+  theme: ThemeId;
   activeTab: TabId;
   giftCatalog: GiftIdea[];
   customFormats: CustomFormatSpec[];

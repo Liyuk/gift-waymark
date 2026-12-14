@@ -452,6 +452,30 @@ class CatalogMatcherAndDeAITests(unittest.TestCase):
         for term in banned_jargon:
             self.assertNotIn(term, html_ui, f"Robotic AI jargon leaked into UI: {term}")
 
+        head_match = re.search(r"<head>(.*?)</head>", html, re.DOTALL | re.IGNORECASE)
+        self.assertIsNotNone(head_match)
+        head_html = head_match.group(1)
+        for meta_tag in ("og:title", "og:description", "og:image", "twitter:card"):
+            self.assertIn(meta_tag, head_html, f"Missing social meta tag in <head>: {meta_tag}")
+
+        shell_before_script = html.split("<script>", 1)[0]
+        legacy_labels = [
+            "Waymark Paper Light (Default)",
+            "Linear Dark",
+            "Confirm before guessing · Zero zodiac stereotypes",
+            "Solve gifting in 4 steps",
+        ]
+        for legacy in legacy_labels:
+            self.assertNotIn(legacy, shell_before_script, f"Legacy label leaked into HTML shell: {legacy}")
+
+        for share_symbol in (
+            "generateShareCardDataUrl",
+            "openHintCardModal",
+            "openGiftQuizModal",
+            "renderHashOverlayIfNeeded",
+        ):
+            self.assertIn(share_symbol, html_ui, f"Missing bundled share.ts symbol: {share_symbol}")
+
 
 if __name__ == "__main__":
     unittest.main()

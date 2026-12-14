@@ -1,73 +1,46 @@
-# `gift-waymark`
+# 送礼不踩雷 · 送礼路标 (Gift Waymark)
 
-[![CI](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Python 3.12 Stdlib](https://img.shields.io/badge/Python-3.12%20零依赖-3776ab.svg)](./pyproject.toml)
-[![TypeScript Strict](https://img.shields.io/badge/TypeScript-严格模式零CDN-3178c6.svg)](./tsconfig.json)
+**别再靠星座和网红榜单盲猜礼物了——30 秒看人选方案、拿到不破梗问法，一键生成可保存的手写礼卡图。**
 
-**中英双语、以人为先的送礼决策指南与本地备忘工具（`v2.0.0`）：** 直接解决送礼时最常卡住的三个真实痛点——**不知道有哪些东西适合拿来送礼**、**不知道送给 TA 什么最合适**、以及**定制礼物不知道有哪些玩法、要花多少钱、提前几天准备、耗多少精力**。
+> **[✨ 手机电脑零安装 · 打开就能用 →](https://liyuk.github.io/gift-waymark/?tab=matcher&lang=zh)**  
+> **[English Version](./README.md)** · **[多平台分享文案库](./docs/SHARE_KIT.md)** · **[项目手记](./docs/PROJECT_STORY.md)**
 
-**[在线打开工作台（中文默认入口）](https://liyuk.github.io/gift-waymark/?tab=catalog&lang=zh)** · **[English Workbench](https://liyuk.github.io/gift-waymark/?tab=catalog&lang=en)** · **[English README](./README.md)** · **[竞品调研](./docs/COMPETITIVE_LANDSCAPE.md)** · **[项目手记](./docs/PROJECT_STORY.md)** · **[v2.0.0 发布说明](https://github.com/Liyuk/gift-waymark/releases/tag/v2.0.0)**
+纯本地运行在你的浏览器里：无广告、不卖货、无追踪、无需注册登录。
 
 ---
 
-## v2.0.0 四大核心功能（支持顶栏一键切换 `中文 / EN`）
+## 你打开就能用的 3 个核心场景
 
-### 1. 礼物灵感库（`?tab=catalog&lang=zh`）
-*解决痛点一：「不知道有哪些东西适合拿来送礼」*  
-整理了 **44 个真实可落地的送礼方向**，覆盖通用好物（鲜花香薰、口红 vs 亲手帮画一次妆、喜欢的零食/好茶/红酒、肩颈按摩仪、金银/珍珠首饰、Jellycat/博物馆文创、单只杯子/冰箱贴/首饰收纳盒、已有习惯的数码 vs 严禁替买相机镜头、围巾帽子 vs 一起逛街买包）、定制纪念与共同体验，支持按 **送给谁 × 预算 × 类型 × 稳妥度** 即时筛选，并附上一句自然确认话术。
+### 1. 30 秒挑礼：三路方案 + 自然问法 + 手写礼卡一键出图
+选定送给谁、预算、剩余天数和 TA 现在最缺什么（*实用好物* / *留个纪念* / *什么都不缺*），不用填几十个复杂表单，立刻给出 **通用好物 / 定制纪念 / 共同体验** 三路清晰建议。每条都自带**怎么自然开口确认而不破坏惊喜**、**不肉麻的简短卡片赠言**，点一下就能生成 **3:4 暖纸手账礼卡 PNG**（无价格标签，方便保存发微信或打印）。
 
-![Gift Waymark 礼物灵感库](docs/screenshots/hero-zh.png)
+![Gift Waymark 30 秒挑礼](docs/screenshots/hero-zh.webp)
 
-### 2. 30 秒挑合适方案（`?tab=matcher&lang=zh`）
-*解决痛点二：「不知道送给 TA 什么最合适」*  
-四步快速点选（关系与日子 → 预算与剩余天数 → 缺实用好物/想留纪念/什么都不缺 → 偏好与忌口禁忌），立刻给出 **通用好物 / 定制纪念 / 共同体验** 三路清晰方案，并用大白话告诉你**为什么适合 TA**、**怎么自然开口确认而不破坏惊喜**，外加一段**不肉麻的简短手写卡片草稿**。
+### 2. 双人互动不破梗：`#quiz=` 悄悄问 TA & `#profile=` 防踩雷说明书
+- **💌 悄悄问 TA 3 个小问题（`#quiz=`）**：不知道买什么又怕直接问破梗？发一个 10 秒小链接给 TA（*日常饮品、金/银/极简风格、最怕收到什么*），对方点完就会生成回执说明书链接发回给你。
+- **📋 我的防踩雷送礼说明书（`#profile=`）**：填好自己喜欢什么、避开什么，生成专属链接或 3:4 说明书卡片发朋友圈或对象，以后收礼再也不尴尬。
+- **🎯 3 题防踩雷小测**：3 道真实送礼场景测试你的避坑直觉，并可一键生成结果海报 PNG。
 
-![Gift Waymark 30 秒挑合适方案](docs/screenshots/quick-matcher.png)
+### 3. 44 个经得起验证的礼物灵感、17 种定制工期红绿灯 & 本地备忘本
+- **🎁 44 个经得起验证的灵感库**：按 **送给谁 × 预算 × 类型 × 稳妥度** 筛选——涵盖好茶、单品咖啡、金银饰品、文创等日常好物，也明确标出粉底色号、香水、戒指尺码、相机镜头等“千万别盲买”的高风险品类。
 
-### 3. 定制礼物成本与精力图鉴（`?tab=custom&lang=zh`）
-*解决痛点三：「定制礼物不知道有哪些玩法、花多少钱、提前几天、耗多少精力」*  
-把 **17 种常见定制玩法** 全部摊开摆在台面上：从当天可成的手写明信片、票根整理页、AI 写曲+自己填词、vibe coding 双人小网页（`¥0–¥150`），到提前 3–5 天的生日老报纸、定制月亮、减糖低甜好口味蛋糕，再到 1–3 周+ 的精选短相册、共同城市地图拼图、宠物肖像、油画、定制元素首饰（`¥300–¥1,200`）。拨动顶部的 **「还剩 X 天 / 预算上限 / 愿花精力 / 手头材料」**，立刻筛出今天还来得及做、不容易踩坑的方案。
+![44 个经得起验证的礼物灵感](docs/screenshots/quick-matcher.webp)
 
-![Gift Waymark 定制礼物成本与精力图鉴](docs/screenshots/custom-cost-matrix.png)
+- **🛠️ 17 种定制工期红绿灯**：一眼分清 **🟢 当天就能搞定（0–1 天）**、**🟡 提前 3–5 天稳妥**、**🔴 需提前 1–3 周打样/制作**，标明真实花费、精力消耗与“来不及时怎么改备选”，支持一键导出图鉴 PNG。
 
-### 4. 人名与送礼备忘本（`?tab=memo&lang=zh`）
-纯本地运行（保存在浏览器 `localStorage`，支持一键导出 `.json` 备份），自带 5 位典型亲友示例（伴侣、挚友、技术导师、妈妈、同事）。平时随手记下**戴金还是戴银、鞋码、讨厌的口味、去年送过什么、对方当时反应**；输入新想法时，后台会安静帮你做防重提醒和盲买/星座性别刻板印象避坑提示。
+![17 种定制礼物成本与工期图鉴](docs/screenshots/custom-cost-matrix.webp)
+
+- **📒 本地人名与送礼备忘本**：把平时听到的金银偏好、鞋码、忌口、共同回忆和历年送礼反应保存在本地 `localStorage`，支持随时导出 `.json` 备份；输入新想法时安静提供防重与盲买避坑提醒。
 
 ---
 
-## 设计原则
+## 为什么这样设计
 
 基于文章[《送礼不是选商品：一套理解关系的提问框架》](https://liyuk.com/writing/2025/02/gifting-question-framework/)整理的三条朴素原则：
 
 1. **先看人，再看品类**：看对方真正在用什么、喜欢什么、忌讳什么，不拿星座、生肖、性别或价格高低硬套。
 2. **先确认需求，再制造惊喜**：粉底色号、香水、戒指尺码、相机镜头、保健品和不可退票务都很挑人，用自然问法先确认一句，别把“猜错”当默契测试。
 3. **三类礼物各司其职**：通用好物解决日常实用；定制款必须携带两人独有的记忆线索，否则宁可写张真话卡片；对方什么都不缺时，选一段留白、允许改期或说“不”的共同体验。
-
----
-
-## 本地运行与命令行工具
-
-Python 端仅依赖 Python `>=3.12` 标准库（零第三方 `pip` 依赖）；前端打包依赖 Node `24` 与 `typescript`。
-
-```bash
-git clone https://github.com/Liyuk/gift-waymark.git
-cd gift-waymark
-
-# 1. 运行 Python 单元测试与集成测试（19 项）
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-
-# 2. 命令行查看灵感库、定制成本表、30 秒匹配与规则校验
-PYTHONPATH=src python3 -m gift_waymark catalog --who partner
-PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
-PYTHONPATH=src python3 -m gift_waymark match --who friend --fit experience
-PYTHONPATH=src python3 -m gift_waymark verify
-
-# 3. TypeScript 严格检查并重新打包单文件离线 docs/index.html
-npm ci
-npm run typecheck
-npm run build:demo
-```
 
 ---
 
@@ -80,6 +53,45 @@ npm run build:demo
 - **需要自动同步微信/邮件/领英上千位商务人脉**：使用 **Dex**、**Mesh** 或 **Monica**。
 
 ---
+
+## 开发者与进阶用法（Python CLI & MCP）
+
+[![CI](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/gift-waymark/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Python 3.12 Stdlib](https://img.shields.io/badge/Python-3.12%20零依赖-3776ab.svg)](./pyproject.toml)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-严格模式零CDN-3178c6.svg)](./tsconfig.json)
+
+温暖界面之下，是一套零第三方 `pip` 依赖的 Python `>=3.12` 标准库引擎与严格 TypeScript 零 CDN 单文件构建产物（`docs/index.html`），严格执行 6 条核心约束：
+
+1. **线索可信度分级**：严格区分 `ConfirmedLiked`、`ObservedInUse`、`MentionedWish`、`HardConstraint`、`UnverifiedGuess`。
+2. **反刻板印象校验**：拦截基于星座、生肖、性别、职业或“越贵越用心”的盲猜。
+3. **高风险先确认门禁**：粉底、香水、贴身鞋服、戒指、相机镜头、保健品、不可退体验必须核实精确规格，否则触发“先确认再买”。
+4. **三轨证据门禁**：定制款强制要求至少 1 条真实共同回忆；体验款必须附带可改期/可拒绝的 `opt_out_clause`。
+5. **整数分预算上限与反杜撰门禁**：禁用浮点预算，严格禁止编造商品链接、ASIN、SKU 或虚构实时报价。
+6. **只读 + 提案隔离的 MCP 边界**：诊断工具全只读；`propose_clue_from_chat` 强制降级为待人工确认状态，必须由人类 `approver_id` 调用 `approve_proposal()` 方可入库。
+
+```bash
+git clone https://github.com/Liyuk/gift-waymark.git
+cd gift-waymark
+
+# 1. 运行 Python 单元测试与集成测试
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+# 2. 运行 5 人示例演示、核心不变量核验与命令行工具
+PYTHONPATH=src python3 -m gift_waymark demo
+PYTHONPATH=src python3 -m gift_waymark verify
+PYTHONPATH=src python3 -m gift_waymark catalog --who partner
+PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
+PYTHONPATH=src python3 -m gift_waymark match --who friend --fit experience
+
+# 3. 启动本地只读 + 提案隔离 MCP stdio 服务
+PYTHONPATH=src python3 -m gift_waymark mcp
+
+# 4. TypeScript 严格检查并重新打包单文件离线 docs/index.html
+npm ci
+npm run typecheck
+npm run build:demo
+```
 
 ## 协议
 

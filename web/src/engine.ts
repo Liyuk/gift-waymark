@@ -1,4 +1,26 @@
 const MEMO_STORAGE_KEY = "gift-waymark-memo-v2";
+const MEMO_CUSTOMIZED_KEY = "gift_waymark_memo_custom_v3";
+
+function todayIsoDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function isMemoCustomized(): boolean {
+  try {
+    return window.localStorage.getItem(MEMO_CUSTOMIZED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markMemoCustomized(flag = true): void {
+  try {
+    if (flag) window.localStorage.setItem(MEMO_CUSTOMIZED_KEY, "1");
+    else window.localStorage.removeItem(MEMO_CUSTOMIZED_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 const ZODIAC_CHECK_RE =
   /(?:\b(?:aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|zodiac|horoscope|astrology)\b|白羊座?|金牛座?|双子座?|巨蟹座?|狮子座?|处女座?|天秤座?|天蝎座?|射手座?|摩羯座?|水瓶座?|双鱼座?|星座|生肖|属相)/i;

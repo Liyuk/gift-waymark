@@ -2,11 +2,17 @@ function t(lang: Lang, zh: string, en: string): string {
   return lang === "zh" ? zh : en;
 }
 
+const THEME_LABELS: Record<ThemeId, { zh: string; en: string }> = {
+  "warm-editorial": { zh: "暖纸手账", en: "Warm Paper" },
+  "clean-light": { zh: "纯净白", en: "Clean Light" },
+  "night-paper": { zh: "深夜护眼", en: "Late Night" },
+};
+
 const WHO_LABELS: Record<RelationshipType, { zh: string; en: string }> = {
   partner: { zh: "伴侣", en: "Partner" },
   friend: { zh: "好友", en: "Friend" },
-  parents: { zh: "父母长辈", en: "Parents" },
-  mentor: { zh: "导师前辈", en: "Mentor" },
+  parents: { zh: "父母", en: "Parents" },
+  mentor: { zh: "导师", en: "Mentor" },
   colleague: { zh: "同事", en: "Colleague" },
 };
 
