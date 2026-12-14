@@ -1,0 +1,14 @@
+{
+  "name": "gift-waymark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first relationship clue notebook & 3-track gifting decision workbench with standalone TypeScript interactive UI",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:web": "tsc",
+    "build:demo": "tsc && python3 scripts/build_demo.py"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

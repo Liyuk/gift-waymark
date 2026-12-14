@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gift-waymark"
+version = "1.0.0"
+description = "Local-first, AI-harness-native relationship clue notebook & 3-track gifting decision workbench: epistemic clue grading, confirm-before-surprise risk guardrails, and Generic / Custom / Experience planner."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Liyuk" }]
+dependencies = []
+
+[project.scripts]
+waymark = "gift_waymark.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
