@@ -30,6 +30,17 @@ JS_ORDER = [
     "app.js",
 ]
 
+FAVICON_DATA_URI = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' rx='8' fill='%23b8543a'/%3E"
+    "%3Crect x='7' y='13' width='18' height='12' rx='2' fill='none' stroke='%23fffdf9' stroke-width='2'/%3E"
+    "%3Crect x='6' y='10' width='20' height='4' rx='1' fill='none' stroke='%23fffdf9' stroke-width='2'/%3E"
+    "%3Cline x1='16' y1='10' x2='16' y2='25' stroke='%23fffdf9' stroke-width='2'/%3E"
+    "%3Cpath d='M16 10c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z' fill='none' stroke='%23fffdf9' stroke-width='1.8'/%3E"
+    "%3C/svg%3E"
+)
+
 
 def _ensure_compiled_ts() -> None:
     expected = [COMPILED_DIR / rel for rel in JS_ORDER]
@@ -69,7 +80,13 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Gift Waymark · Person-First 4-Step Gifting Funnel</title>
+<title>Gift Waymark · 4-Step Gifting Funnel &amp; 3×3 Gift Universe</title>
+<link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}" />
+<meta name="description" content="Bilingual person-first 4-step gifting decision funnel: Set Context, Unified 3x3 Gift Universe (59 ideas), Shortlist &amp; De-Risk Desk with Plan B pivots, and Delivery &amp; People Archive." />
+<meta property="og:title" content="Gift Waymark · 4-Step Gifting Decision Funnel" />
+<meta property="og:description" content="Set boundaries first, explore one calm 3x3 gift universe, compare candidates with natural scripts &amp; Plan B pivots, and keep a local people archive." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://liyuk.github.io/gift-waymark/" />
 <style>
 {styles_css}
 {themes_css}
