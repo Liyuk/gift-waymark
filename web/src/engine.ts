@@ -1,4 +1,5 @@
 const MEMO_STORAGE_KEY = "gift-waymark-memo-v2";
+const CHECKLIST_STORAGE_KEY = "gift-waymark-checklist-v21";
 
 const ZODIAC_CHECK_RE =
   /(?:\b(?:aries|taurus|gemini|cancer|leo|virgo|libra|scorpio|sagittarius|capricorn|aquarius|pisces|zodiac|horoscope|astrology)\b|白羊座?|金牛座?|双子座?|巨蟹座?|狮子座?|处女座?|天秤座?|天蝎座?|射手座?|摩羯座?|水瓶座?|双鱼座?|星座|生肖|属相)/i;
@@ -17,8 +18,10 @@ function buildDefaultMemoPeople(lang: Lang): MemoPerson[] {
       name: isZh ? "林薇（伴侣）" : "Lin Wei (Partner)",
       relationship: "partner",
       occasionTitle: isZh ? "纪念日" : "Anniversary",
+      scenario: "anniversary",
       daysLeft: 12,
       budgetTier: "500_2000",
+      budgetCapRmb: 1500,
       lacksNothing: false,
       metalPref: "gold",
       shoeOrSizeNote: isZh ? "上衣 S · 日常戴 14k 细金饰（不戴银）" : "Tops S · Wears minimal 14k yellow gold daily (no silver)",
@@ -90,9 +93,11 @@ function buildDefaultMemoPeople(lang: Lang): MemoPerson[] {
       id: "mp_friend",
       name: isZh ? "Maya（挚友）" : "Maya Lin (Best Friend)",
       relationship: "friend",
-      occasionTitle: isZh ? "30岁生日" : "30th Birthday",
+      occasionTitle: isZh ? "30 岁生日" : "30th Birthday",
+      scenario: "birthday",
       daysLeft: 9,
       budgetTier: "500_2000",
+      budgetCapRmb: 1000,
       lacksNothing: true,
       metalPref: "silver",
       shoeOrSizeNote: isZh ? "极简一居室，日用品自己随手就买了，反感占桌面的小摆件" : "Minimalist 1BR studio; buys her own gear and dislikes shelf clutter",
@@ -146,8 +151,10 @@ function buildDefaultMemoPeople(lang: Lang): MemoPerson[] {
       name: isZh ? "陈老师（技术导师）" : "David Chen (Tech Mentor)",
       relationship: "mentor",
       occasionTitle: isZh ? "年末致谢" : "Year-End Thank-You",
+      scenario: "thank_you",
       daysLeft: 5,
       budgetTier: "under_200",
+      budgetCapRmb: 350,
       lacksNothing: true,
       metalPref: "none",
       shoeOrSizeNote: isZh ? "职场合规上限 ¥350 / $50，拒绝回礼压力" : "Workplace cap $50 / ¥350; keep zero reciprocity pressure",
@@ -191,8 +198,10 @@ function buildDefaultMemoPeople(lang: Lang): MemoPerson[] {
       name: isZh ? "妈妈（父母长辈）" : "Mei-Ling (Mom)",
       relationship: "parents",
       occasionTitle: isZh ? "生日" : "Mom's Birthday",
+      scenario: "partner_parents",
       daysLeft: 18,
       budgetTier: "200_500",
+      budgetCapRmb: 500,
       lacksNothing: false,
       metalPref: "pearls",
       shoeOrSizeNote: isZh ? "平时穿 38 码（但宽脚需试穿，不盲买鞋）" : "EU 38 (needs wide-fit check — shop together for shoes)",
@@ -256,8 +265,10 @@ function buildDefaultMemoPeople(lang: Lang): MemoPerson[] {
       name: isZh ? "Alex（团队同事）" : "Alex Rivera (Colleague)",
       relationship: "colleague",
       occasionTitle: isZh ? "转岗告别" : "Team Farewell",
+      scenario: "workplace_milestone",
       daysLeft: 4,
       budgetTier: "under_200",
+      budgetCapRmb: 250,
       lacksNothing: false,
       metalPref: "none",
       shoeOrSizeNote: isZh ? "每天坐地铁通勤，大件易碎盆栽不好带回家" : "Subway commuter — keep gifts compact and unbreakable",
@@ -304,7 +315,13 @@ function loadMemoPeople(lang: Lang): MemoPerson[] {
     const raw = window.localStorage.getItem(MEMO_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as MemoPerson[];
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map((p) => ({
+          ...p,
+          scenario: p.scenario ?? (p.relationship === "mentor" ? "thank_you" : p.relationship === "colleague" ? "workplace_milestone" : p.relationship === "parents" ? "partner_parents" : p.relationship === "partner" ? "anniversary" : "birthday"),
+          budgetCapRmb: p.budgetCapRmb ?? BUDGET_LABELS[p.budgetTier ?? "200_500"].capRmb,
+        }));
+      }
     }
   } catch {
     // ignore storage read error
@@ -320,194 +337,247 @@ function saveMemoPeople(people: MemoPerson[]): void {
   }
 }
 
+function loadChecklistDone(): Record<string, boolean> {
+  try {
+    const raw = window.localStorage.getItem(CHECKLIST_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, boolean>;
+      if (parsed && typeof parsed === "object") return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+function saveChecklistDone(done: Record<string, boolean>): void {
+  try {
+    window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(done));
+  } catch {
+    // ignore
+  }
+}
+
 function findIdea(catalog: GiftIdea[], id: string): GiftIdea {
   return catalog.find((item) => item.id === id) ?? catalog[0];
 }
 
-function runQuickMatcher(state: WorkbenchState): QuickMatchResult {
-  const { lang, giftCatalog, matcher } = state;
-  const prefSet = new Set(matcher.preferences);
-  const limitSet = new Set(matcher.hardLimits);
-  const isWorkplace = matcher.relationship === "mentor" || matcher.relationship === "colleague" || limitSet.has("workplace_cap");
+function getContextDisplayName(state: WorkbenchState): string {
+  const { lang, context, memoPeople } = state;
+  if (context.personId === "custom") {
+    return context.customName.trim() || t(lang, WHO_LABELS[context.relationship].zh, WHO_LABELS[context.relationship].en);
+  }
+  const found = memoPeople.find((p) => p.id === context.personId);
+  if (!found) return t(lang, "TA", "Them");
+  return found.name.split("（")[0].split(" (")[0];
+}
+
+function getContextScenarioMeta(state: WorkbenchState): ScenarioMeta {
+  return state.scenarios.find((s) => s.id === state.context.scenario) ?? state.scenarios[0];
+}
+
+function ideaConflictsWithContext(lang: Lang, idea: GiftIdea, ctx: ContextState): string[] {
+  const conflicts: string[] = [];
+  const limitSet = new Set(ctx.hardLimits);
+
+  if (limitSet.has("fragrance_sensitive") && (idea.tags.includes("fragrance_sensitive") || idea.id === "GI-01")) {
+    conflicts.push(t(lang, "对方怕香精或花粉敏感，买前需避开浓香或改送无香款。", "Fragrance/pollen sensitivity set — skip scents or lilies."));
+  }
+  if (limitSet.has("no_clutter") && (idea.id === "GI-18" || idea.id === "GI-51" || idea.id === "GI-52" || idea.id === "GI-56")) {
+    conflicts.push(t(lang, "对方反感占桌面或墙面的摆件，优先考虑消耗品或薄页/体验。", "Minimalist redline: avoid shelf figurines or wall frames."));
+  }
+  if (limitSet.has("low_sugar") && (idea.tags.includes("sugar_check") || idea.id === "GI-14")) {
+    conflicts.push(t(lang, "控糖/不乱送保健品提醒：务必选减糖无糖或换成纯茶。", "Low-sugar / no-supplements redline active."));
+  }
+  if (limitSet.has("non_drinker") && idea.tags.includes("alcohol")) {
+    conflicts.push(t(lang, "对方严格不喝酒，请直接切换到 Plan B（无酒精茶饮/咖啡）。", "Non-drinker redline: switch to Plan B zero-proof tea/coffee."));
+  }
+  if ((limitSet.has("workplace_cap") || ctx.relationship === "mentor" || ctx.relationship === "colleague") && idea.min_rmb > 350) {
+    conflicts.push(t(lang, "可能超出职场礼仪限额（约 ¥350 / $50），建议控制在轻巧消耗品。", "May exceed workplace gift cap (~$50 / ¥350)."));
+  }
+  if (ctx.scenario === "early_ambiguous" && (idea.id === "GI-17" || idea.id === "GI-03" || idea.min_rmb >= 600)) {
+    conflicts.push(t(lang, "刚认识 / 暧昧期送高承诺或高价礼物容易造成压力，建议降级为轻巧方案。", "High-commitment or high-price gift risks overstepping in early stages."));
+  }
+  if (idea.gift_type === "custom" && !ctx.hasSharedMemory && ["GI-29", "GI-32", "GI-33", "GI-35", "GI-36", "GI-51", "GI-52", "GI-53", "GI-54", "GI-55", "GI-56"].includes(idea.id)) {
+    conflicts.push(t(lang, "暂无共同私密回忆素材，建议先选「认真手写信/明信片」避免硬凹煽情。", "No shared memories marked yet — use a sincere letter or postcard instead."));
+  }
+  if (ctx.metalPref === "gold" && idea.id === "GI-15") {
+    // gentle confirmation only, not conflict
+  } else if (ctx.metalPref === "none" && (idea.id === "GI-15" || idea.id === "GI-16" || idea.id === "GI-17" || idea.id === "GI-34")) {
+    conflicts.push(t(lang, "对方平时不戴首饰，建议换成日用好物或体验。", "Marked as rarely wearing jewelry — consider daily utility or experiences."));
+  }
+  return conflicts;
+}
+
+function filterUniverseIdeas(state: WorkbenchState): GiftIdea[] {
+  const { giftCatalog, context } = state;
+  const searchLower = state.universeSearch.trim().toLowerCase();
+
+  return giftCatalog.filter((item) => {
+    if (state.universeRow !== "all" && item.gift_type !== state.universeRow) return false;
+    if (state.universeCol !== "all" && item.col !== state.universeCol) return false;
+    if (state.universeRisk !== "all" && item.risk_tier !== state.universeRisk) return false;
+    if (state.universeTimelineOnly && item.lead_days > context.daysLeft) return false;
+    if (state.universeScenarioOnly && !item.scenarios.includes(context.scenario)) return false;
+
+    if (state.universeBudget === "within_context") {
+      if (item.min_rmb > context.budgetCapRmb) return false;
+    } else if (state.universeBudget !== "all") {
+      if (item.budget_tier !== state.universeBudget) return false;
+    }
+
+    if (searchLower) {
+      const hay =
+        `${item.title_zh} ${item.title_en} ${item.advice_zh} ${item.advice_en} ${item.col} ${item.tags.join(" ")} ${item.scenarios.join(" ")}`.toLowerCase();
+      if (!hay.includes(searchLower)) return false;
+    }
+    return true;
+  });
+}
+
+function computeDefaultShortlist(state: WorkbenchState): string[] {
+  const { context, giftCatalog } = state;
+  const prefSet = new Set(context.preferences);
+  const limitSet = new Set(context.hardLimits);
+  const isWorkplace =
+    context.relationship === "mentor" ||
+    context.relationship === "colleague" ||
+    limitSet.has("workplace_cap") ||
+    context.scenario === "workplace_milestone";
   const isMinimalist = limitSet.has("no_clutter");
   const isFragranceSensitive = limitSet.has("fragrance_sensitive");
   const isLowSugar = limitSet.has("low_sugar");
   const isNonDrinker = limitSet.has("non_drinker");
 
-  // 1. Everyday Gift
   let everydayId = "GI-07";
-  if (isWorkplace) {
-    everydayId = prefSet.has("tea_coffee") ? (matcher.relationship === "mentor" ? "GI-09" : "GI-10") : isMinimalist ? "GI-44" : "GI-10";
-  } else if (matcher.relationship === "parents") {
-    if (prefSet.has("tea_coffee") && isMinimalist) everydayId = "GI-09";
-    else if ((matcher.budgetTier === "500_2000" || matcher.budgetTier === "2000_plus") && prefSet.has("wears_gold")) everydayId = "GI-16";
-    else if (!isMinimalist) everydayId = "GI-12";
-    else everydayId = "GI-09";
-  } else if (prefSet.has("wears_gold") || prefSet.has("wears_silver")) {
-    everydayId = matcher.budgetTier === "500_2000" || matcher.budgetTier === "2000_plus" ? "GI-15" : isMinimalist ? "GI-21" : "GI-23";
-  } else if (prefSet.has("tea_coffee")) {
-    everydayId = matcher.budgetTier === "under_200" ? "GI-21" : "GI-09";
-  } else if (prefSet.has("likes_makeup") && matcher.relationship === "partner" && !isFragranceSensitive) {
-    everydayId = "GI-06";
-  } else if (prefSet.has("likes_plush_cute") && !isMinimalist) {
-    everydayId = "GI-18";
-  } else if (isMinimalist) {
-    everydayId = isLowSugar ? "GI-09" : "GI-07";
-  } else if (matcher.budgetTier === "under_200") {
-    everydayId = isLowSugar ? "GI-21" : "GI-07";
-  } else if (matcher.budgetTier === "200_500") {
-    everydayId = isFragranceSensitive ? "GI-23" : "GI-26";
-  } else if (!isNonDrinker && prefSet.has("likes_wine")) {
-    everydayId = "GI-11";
-  } else {
-    everydayId = "GI-16";
-  }
-
-  // 2. Custom Keepsake
   let customId = "GI-28";
-  if (matcher.hasSharedMemory && !isWorkplace) {
-    if (matcher.daysLeft < 7 || isMinimalist) {
-      if (prefSet.has("likes_music_creative")) customId = "GI-35";
-      else if (matcher.daysLeft >= 2) customId = "GI-29";
-      else customId = "GI-28";
-    } else if (prefSet.has("has_pet") && (matcher.budgetTier === "500_2000" || matcher.budgetTier === "2000_plus")) {
-      customId = "GI-34";
-    } else if (prefSet.has("likes_travel_photos")) {
-      customId = "GI-33";
-    } else {
-      customId = "GI-32";
-    }
-  }
-
-  // 3. Shared Experience
   let expId = "GI-41";
-  if (isWorkplace) {
-    expId = "GI-43";
-  } else if (prefSet.has("likes_shows_exhibits")) {
-    expId = matcher.budgetTier === "500_2000" || matcher.budgetTier === "2000_plus" ? "GI-37" : "GI-38";
-  } else if (matcher.relationship === "parents") {
-    expId = matcher.budgetTier === "200_500" ? "GI-41" : "GI-38";
-  } else if (matcher.budgetTier === "2000_plus" && matcher.relationship === "partner") {
-    expId = "GI-42";
-  } else if (prefSet.has("needs_rest") && (matcher.budgetTier === "500_2000" || matcher.budgetTier === "2000_plus")) {
-    expId = "GI-39";
-  } else if (matcher.budgetTier === "under_200") {
+
+  // High-pain scenario defaults first
+  if (context.scenario === "48h_emergency") {
+    everydayId = isWorkplace || context.budgetCapRmb <= 200 ? "GI-44" : "GI-46";
+    if (isLowSugar) everydayId = "GI-10";
+    customId = context.hasSharedMemory && !isWorkplace ? "GI-29" : "GI-28";
+    expId = isWorkplace ? "GI-43" : "GI-38";
+  } else if (context.scenario === "early_ambiguous") {
+    everydayId = prefSet.has("tea_coffee") ? "GI-10" : "GI-48";
+    customId = "GI-49";
     expId = "GI-38";
-  }
-
-  const everydayIdea = findIdea(giftCatalog, everydayId);
-  const customIdea = findIdea(giftCatalog, customId);
-  const expIdea = findIdea(giftCatalog, expId);
-
-  const priorityTrack: QuickMatchResult["priorityTrack"] =
-    matcher.fitNeed === "experience" || (isMinimalist && matcher.relationship !== "colleague")
-      ? "experience"
-      : matcher.fitNeed === "keepsake" && matcher.hasSharedMemory && !isWorkplace
-        ? "custom"
-        : "everyday";
-
-  const personObj = state.memoPeople.find((p) => p.id === matcher.personId);
-  const displayName =
-    matcher.personId === "custom"
-      ? matcher.customName.trim() || t(lang, WHO_LABELS[matcher.relationship].zh, WHO_LABELS[matcher.relationship].en)
-      : (personObj?.name.split("（")[0].split(" (")[0] ?? t(lang, "你", "you"));
-
-  const occTitle = matcher.occasion.trim() || t(lang, "这个特别的日子", "this occasion");
-
-  const reminders: string[] = [];
-  if (isFragranceSensitive) {
-    reminders.push(t(lang, "已自动避开香水、浓香香薰与百合花束，避免引起不适。", "Filtered out blind perfume, heavy scents, and lilies."));
-  }
-  if (isMinimalist) {
-    reminders.push(t(lang, "对方反感占地方的小摆件：已优先推荐消耗品、薄页纪念或共同体验。", "Prioritized consumables, flat paper keepsakes, or shared time over shelf clutter."));
-  }
-  if (isLowSugar) {
-    reminders.push(t(lang, "已开启控糖与保健品避坑：不盲买甜腻蛋糕或未确认的维生素/鱼油。", "Avoided sugary treats and unconfirmed vitamins/fish oil."));
-  }
-  if (isNonDrinker) {
-    reminders.push(t(lang, "已自动过滤红酒/起泡酒，改为好茶、单品咖啡或无酒精饮品。", "Excluded alcohol in favor of tea, coffee, or zero-proof options."));
-  }
-  if (matcher.daysLeft < 7) {
-    reminders.push(t(lang, `距今只剩 ${matcher.daysLeft} 天：需要 1–3 周的实体定制已自动换成当天或短期可做的方案。`, `Only ${matcher.daysLeft} day(s) left: shifted custom ideas to fast-turnaround options.`));
-  }
-  if (!matcher.hasSharedMemory && !isWorkplace) {
-    reminders.push(t(lang, "你们还没有记下具体共同经历：定制方案先用一张写满真话的卡片，不硬套刻字。", "No shared story noted yet — keeping custom warm and honest with a handwritten card."));
-  }
-  if (reminders.length === 0) {
-    reminders.push(t(lang, "遇上粉底色号、香水、尺码或镜头，用下面“怎么自然问”的话术确认一句，远胜过盲猜。", "For shades, scents, sizing, or camera gear, one casual check beats a blind guess."));
-  }
-
-  const makeCard = (
-    track: "everyday" | "custom" | "experience",
-    idea: GiftIdea,
-  ): QuickMatchCard => {
-    let why = ideaAdvice(lang, idea);
-    if (track === "custom" && (!matcher.hasSharedMemory || isWorkplace)) {
-      why = t(
-        lang,
-        "你们之间暂时没有共同旅行/票根等私密素材，与其送尴尬的刻字小摆件，不如手写几句具体的感谢，得体又有分量。",
-        "Without shared personal history here, custom trinkets feel generic — a specific handwritten note lands far better.",
-      );
-    } else if (track === "experience") {
-      why += t(lang, " 记得提前留出“那天累了随时改期或换喝杯咖啡”的余地。", " Keep dates flexible so they always feel free to reschedule.");
+  } else if (context.scenario === "partner_parents") {
+    everydayId = isLowSugar ? "GI-09" : isMinimalist ? "GI-45" : "GI-12";
+    customId = "GI-28";
+    expId = "GI-41";
+  } else if (context.scenario === "workplace_milestone") {
+    everydayId = context.relationship in { mentor: 1, colleague: 1 } ? "GI-10" : "GI-46";
+    if (isMinimalist) everydayId = "GI-44";
+    customId = "GI-28";
+    expId = context.relationship === "mentor" || context.relationship === "colleague" ? "GI-43" : "GI-59";
+  } else {
+    // Classic Birthday / Anniversary / Holiday / Thank-You
+    if (isWorkplace) {
+      everydayId = prefSet.has("tea_coffee") ? (context.relationship === "mentor" ? "GI-09" : "GI-10") : "GI-44";
+    } else if (context.relationship === "parents") {
+      everydayId = prefSet.has("tea_coffee") && isMinimalist ? "GI-09" : !isMinimalist ? "GI-12" : "GI-45";
+    } else if ((prefSet.has("wears_gold") || prefSet.has("wears_silver") || context.metalPref === "gold" || context.metalPref === "silver") && context.metalPref !== "none") {
+      everydayId = context.budgetCapRmb >= 500 ? "GI-15" : isMinimalist ? "GI-21" : "GI-23";
+    } else if (prefSet.has("tea_coffee")) {
+      everydayId = context.budgetCapRmb <= 200 ? "GI-21" : "GI-09";
+    } else if (prefSet.has("likes_makeup") && context.relationship === "partner" && !isFragranceSensitive) {
+      everydayId = "GI-06";
+    } else if (prefSet.has("likes_plush_cute") && !isMinimalist) {
+      everydayId = "GI-18";
+    } else if (isMinimalist) {
+      everydayId = isLowSugar ? "GI-09" : "GI-07";
+    } else if (context.budgetCapRmb <= 200) {
+      everydayId = isLowSugar ? "GI-21" : "GI-07";
+    } else if (!isNonDrinker && prefSet.has("likes_wine")) {
+      everydayId = "GI-11";
+    } else {
+      everydayId = isFragranceSensitive ? "GI-23" : "GI-26";
     }
 
-    const prefix = lang === "zh" ? `${displayName}，${occTitle}快乐！` : `Happy ${occTitle}, ${displayName}! `;
-    const snippet = lang === "zh" ? idea.card_snippet_zh : idea.card_snippet_en;
+    if (context.hasSharedMemory && !isWorkplace) {
+      if (context.daysLeft < 7 || isMinimalist) {
+        customId = prefSet.has("likes_music_creative") ? "GI-35" : context.daysLeft >= 1 ? "GI-29" : "GI-28";
+      } else if (prefSet.has("has_pet") && context.budgetCapRmb >= 500) {
+        customId = "GI-55";
+      } else if (prefSet.has("likes_travel_photos")) {
+        customId = context.daysLeft >= 3 ? "GI-33" : "GI-29";
+      } else {
+        customId = context.daysLeft >= 7 ? "GI-32" : "GI-29";
+      }
+    }
 
-    return {
-      track,
-      trackLabel: t(lang, TYPE_LABELS[track].zh, TYPE_LABELS[track].en),
-      isPriority: track === priorityTrack,
-      idea,
-      feasibleOnTime: idea.lead_days <= matcher.daysLeft,
-      whyFits: why,
-      askScript: lang === "zh" ? idea.ask_script_zh : idea.ask_script_en,
-      cardDraft: `${prefix}${snippet}`,
-    };
-  };
+    if (isWorkplace) {
+      expId = "GI-43";
+    } else if (prefSet.has("likes_shows_exhibits")) {
+      expId = context.budgetCapRmb >= 500 && context.daysLeft >= 5 ? "GI-37" : "GI-38";
+    } else if (context.relationship === "parents") {
+      expId = "GI-41";
+    } else if (context.budgetCapRmb >= 2000 && context.relationship === "partner" && context.daysLeft >= 7) {
+      expId = "GI-42";
+    } else if (prefSet.has("needs_rest") && context.budgetCapRmb >= 500) {
+      expId = "GI-39";
+    } else if (context.budgetCapRmb <= 200) {
+      expId = "GI-38";
+    }
+  }
 
-  return {
-    priorityTrack,
-    reminders,
-    cards: [
-      makeCard("everyday", everydayIdea),
-      makeCard("custom", customIdea),
-      makeCard("experience", expIdea),
-    ],
-  };
+  const picks = [everydayId, customId, expId].filter((id, i, arr) => arr.indexOf(id) === i);
+  // Ensure all IDs exist in catalog
+  return picks.filter((id) => giftCatalog.some((g) => g.id === id));
 }
 
-function evaluateCustomFormats(state: WorkbenchState): Array<CustomFormatSpec & {
-  timeOk: boolean;
-  budgetOk: boolean;
-  effortOk: boolean;
-  materialOk: boolean;
-  realistic: boolean;
-}> {
-  return state.customFormats.map((cf) => {
-    const timeOk = cf.lead_days_min <= state.customDaysLeft;
-    const budgetOk = cf.min_rmb <= state.customMaxBudgetRmb;
-    const effortOk = state.customEffort === "all" || cf.effort_tier === state.customEffort;
+function evaluateShortlistCandidate(idea: GiftIdea, state: WorkbenchState): ShortlistEvaluation {
+  const { lang, context } = state;
+  const displayName = getContextDisplayName(state);
+  const occTitle = context.occasion.trim() || t(lang, "这个特别的日子", "this occasion");
 
-    let materialOk = true;
-    if (state.customMaterial === "photos") {
-      materialOk = cf.id === "CF-10" || cf.id === "CF-12" || cf.id === "CF-13" || cf.id === "CF-14" || cf.id === "CF-15" || cf.id === "CF-05" || cf.id === "CF-17";
-    } else if (state.customMaterial === "city_stubs") {
-      materialOk = cf.id === "CF-03" || cf.id === "CF-09" || cf.id === "CF-11" || cf.id === "CF-17";
-    } else if (state.customMaterial === "zero_prep") {
-      materialOk = !cf.requires_shared_memory && cf.lead_days_min <= 4;
-    }
+  const effectiveCap =
+    context.hardLimits.includes("workplace_cap") || context.relationship === "mentor" || context.relationship === "colleague"
+      ? Math.min(context.budgetCapRmb, 350)
+      : context.budgetCapRmb;
 
-    return {
-      ...cf,
-      timeOk,
-      budgetOk,
-      effortOk,
-      materialOk,
-      realistic: timeOk && budgetOk && effortOk && materialOk,
-    };
-  });
+  let budgetStatus: "fit" | "tight" | "over" = "fit";
+  let budgetNote = t(lang, `符合 ¥${effectiveCap} 预算`, `Fits within ¥${effectiveCap} cap`);
+  if (idea.min_rmb > effectiveCap) {
+    budgetStatus = "over";
+    budgetNote = t(lang, `起步约 ${idea.budget_rmb}，超出当前 ¥${effectiveCap} 预算`, `Starts around ${idea.budget_usd}, over current cap`);
+  } else if (idea.max_rmb > effectiveCap) {
+    budgetStatus = "tight";
+    budgetNote = t(lang, `可选入门档控制在 ¥${effectiveCap} 内`, `Keep choice near lower end of range`);
+  }
+
+  const deadlineOk = idea.lead_days <= context.daysLeft;
+  const deadlineNote = deadlineOk
+    ? t(lang, `来得及（${idea.lead_label_zh} ≤ 剩 ${context.daysLeft} 天）`, `Fits timeline (${idea.lead_label_en} ≤ ${context.daysLeft}d left)`)
+    : t(lang, `时间偏紧：需 ${idea.lead_label_zh}，当前仅剩 ${context.daysLeft} 天`, `Too tight: needs ${idea.lead_label_en}, only ${context.daysLeft}d left`);
+
+  const conflicts = ideaConflictsWithContext(lang, idea, context);
+  const missingInfo = lang === "zh" ? idea.missing_info_zh : idea.missing_info_en;
+  const askScript = lang === "zh" ? idea.ask_script_zh : idea.ask_script_en;
+  const pivotText = lang === "zh" ? idea.pivot_zh : idea.pivot_en;
+  const snippet = lang === "zh" ? idea.card_snippet_zh : idea.card_snippet_en;
+  const cardDraft =
+    lang === "zh"
+      ? `${displayName}，${occTitle}快乐！${snippet}`
+      : `Happy ${occTitle}, ${displayName}! ${snippet}`;
+
+  const isRecommendedFit = budgetStatus !== "over" && deadlineOk && conflicts.length === 0 && idea.risk_tier !== "never_guess";
+
+  return {
+    idea,
+    budgetStatus,
+    budgetNote,
+    deadlineOk,
+    deadlineNote,
+    conflicts,
+    missingInfo,
+    askScript,
+    pivotText,
+    cardDraft,
+    isRecommendedFit,
+  };
 }
 
 function runMemoSanityChecks(
@@ -547,7 +617,6 @@ function runMemoSanityChecks(
     });
   }
 
-  // Anti-repeat & past miss check
   const lower = trimmed.toLowerCase();
   for (const pg of person.pastGifts) {
     const sameCategory = pg.category === category;

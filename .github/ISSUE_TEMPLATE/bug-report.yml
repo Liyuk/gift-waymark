@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a bug in the CLI, Python engine, MCP server, or browser workbench
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Surface
+      options:
+        - "Browser Workbench (docs/index.html)"
+        - "Python CLI (`waymark` / `python3 -m gift_waymark`)"
+        - "Risk Matrix / Planner Engine"
+        - "Local MCP Server (`waymark mcp`)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior. Do not paste private recipient names or addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ?tab=shortlist&lang=zh
+        2. Select scenario ...
+        3. Observed ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (Version, Python 3.12+, Browser/OS)
+      placeholder: "e.g. gift-waymark v2.1.0, Python 3.12.3, Chromium on Linux"

@@ -2,22 +2,30 @@
 
 All notable changes to `gift-waymark` will be documented in this file.
 
+## [2.1.0] - 2026-12-17
+
+### Changed — MECE 4-Step Gifting Decision Funnel & Warm Editorial Stationery Redesign
+- **Eliminated Duplication Between Catalog and Custom Cost Matrix**:
+  - Merged the former Tab 1 (Catalog) and Tab 3 (Custom Cost Matrix) into a single strictly **MECE 3×3 Gift Universe (`?tab=universe`)** across **3 Rows** (*Everyday Objects*, *Custom Keepsakes*, *Shared Experiences*) × **9 Columns** (*Consumables*, *Daily Utility*, *Hobby Gear*, *Handwritten*, *Photo & Place*, *Co-Created Song/Web/Art*, *Shows & Museums*, *Wellness & Spa*, *Dining & Trips*), expanded and deduplicated to **59 concrete gift items** (`src/gift_waymark/catalog.py`).
+  - Every card now uniformly displays all **4 hard decision metrics**: **Budget Range (`¥` / `$`)**, **Latest Lead Time (`Same day / 2d / 5d / 2w+`)**, **Personal Effort (`Low / Medium / High`)**, and **Blind-Buy Risk (`Safe Blind / Ask First / Never Guess`)**, plus a **1-click Add to Shortlist** toggle.
+- **Connected 4-Step Gifting Decision Funnel**:
+  - **Step 1 · Set Context (`?tab=context`)**: Select recipient or custom person, choose from **8 scenarios including 4 high-pain scenarios** (`48h_emergency`, `early_ambiguous`, `partner_parents`, `workplace_milestone`), set budget cap & hard `daysLeft` filter, metal preference, preferences, and redlines.
+  - **Step 2 · Unified 3×3 Gift Universe (`?tab=universe`)**: Interactive 3×3 MECE grid navigator + live filters + redline/deadline badges + 1-click Shortlist toggle.
+  - **Step 3 · Shortlist & De-Risk Desk (`?tab=shortlist`)**: Pre-seeded with context-matched candidates (or updated dynamically from Step 2), comparing **Budget Fit**, **Deadline Feasibility**, **Effort**, **Missing Info & Redlines**, **Copyable 1-Line Natural Confirmation Script**, **Automatic Plan B Pivot**, and **Non-Cringey Card Note Draft**.
+  - **Step 4 · Delivery & People Archive (`?tab=archive`)**: Interactive 6-item pre-gifting delivery checklist (`localStorage`), 1-click logging from Shortlist into the People Archive, and local JSON export.
+- **Warm Editorial Stationery Aesthetic**: Replaced the dark-navy SaaS admin chrome with warm cream paper (`#FBF7F0`), soft card linen (`#FFFDF9`), terracotta accent (`#B8543A`), sage green (`#3D6B53`), ink charcoal (`#231F20`), editorial serif display headings, and removed developer-brag clutter (`Seed = 20261214`, `Python 3.12 stdlib`) from the visible hero header.
+- **OSS Customization & Story**: Added `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/{gift-idea-submission.yml,bug-report.yml,config.yml}`, full `pyproject.toml` metadata, and expanded `docs/PROJECT_STORY.md`.
+
 ## [2.0.0] - 2026-12-14
 
 ### Changed — De-AI & 3-Pain-Point Bilingual Redesign
-- **Eliminated Robotic AI-Compliance Jargon from UI**: Removed internal engineering labels (*"ANTI-FABRICATION GATE: 0 SKUs"*, *"EPISTEMIC GATES ACTIVE"*, *"[C-PTN-01]"*, *"UnverifiedGuess"*, *"SharedMemoryAnchor"*, *"Surprise-Preserving Pivot"*) from all visible browser UI cards and banners, rewriting every underlying safety rule as warm, practical human advice.
-- **4 Human-First Bilingual Tabs (`中文 / EN` toggle + `?lang=zh|en`)**:
-  - **Tab 1 · Gift Idea Catalog (`?tab=catalog`)**: **44 concrete gift ideas** (`src/gift_waymark/catalog.py`) grounded in Liyuk's gifting essay across Everyday Goods, Custom Keepsakes, and Shared Experiences, with instant filters for **Who × Budget × Type × Safety** and natural confirmation scripts.
-  - **Tab 2 · 30-Second Quick Gift Matcher (`?tab=matcher`)**: 4-step interactive matcher outputting **3 clear recommendations (Everyday / Custom / Experience)** with plain-language **why it fits**, **how to ask naturally without spoiling the surprise**, and a **short, non-cringey card note draft**.
-  - **Tab 3 · Custom Gift Cost & Effort Matrix (`?tab=custom`)**: **17 custom gift formats** showing real **Budget Range (`¥` / `$`)**, **Lead Time Needed**, **Personal Effort**, **Materials Required**, **Common Pitfalls**, and live **Days Left × Budget × Effort × Materials** feasibility filtering + quick fallbacks.
-  - **Tab 4 · People & Gift Memo (`?tab=memo`)**: Clean local-first notebook (`localStorage` + JSON export, seeded with 5 realistic demo people) with quiet background anti-repeat and blind-buy/stereotype sanity checks.
-- **CLI, Tests & Screenshots**: Added `catalog`, `custom-matrix`, and `match` CLI subcommands (`src/gift_waymark/cli.py`); expanded unit test suite to **19 passing tests** including de-AI HTML verification; regenerated all 4 `1440×900` screenshots (`hero`, `hero-zh`, `quick-matcher`, `custom-cost-matrix`) in PNG and WebP.
+- **Eliminated Robotic AI-Compliance Jargon from UI**: Removed internal engineering labels from all visible browser UI cards and banners, rewriting every underlying safety rule as warm, practical human advice.
+- **4 Human-First Bilingual Tabs (`中文 / EN` toggle + `?lang=zh|en`)**: Catalog (44 items), 30-Second Quick Gift Matcher, Custom Gift Cost & Effort Matrix (17 formats), and local-first People & Gift Memo.
+- **CLI, Tests & Screenshots**: Added `catalog`, `custom-matrix`, and `match` CLI subcommands (`src/gift_waymark/cli.py`); expanded unit test suite to 19 passing tests.
 
 ## [1.0.0] - 2026-12-14
 
 ### Added
-- **Typed Epistemic Clue & Shared-Memory Notebook (`src/gift_waymark/clues.py`)**: Zero-dependency SQLite store separating `ConfirmedLiked`, `ObservedInUse`, `MentionedWish`, `HardConstraint`, and `UnverifiedGuess`; `SharedMemoryAnchor` records with `display_consent` (`yes` / `private_only` / `unknown`); and **Anti-Stereotype Lint** catching gender, zodiac/astrology, job-title, and price-proxy heuristics.
-- **Deterministic Confirm-Before-Surprise Risk Matrix (`src/gift_waymark/risk.py`)**: Evaluates 14 gift categories across `Low`, `Moderate`, and `High-Gate` tiers (`skincare_foundation`, `fragrance_scent`, `fitted_apparel_shoes`, `ring`, `camera_lens_digital_gear`, `health_supplements`, `non_refundable_experience`), emitting `Confirm First — Do Not Gamble` gates, low-awkwardness confirmation prompts, and surprise-preserving fallback pivots.
-- **Evidence-Gated Three-Track Planner (`src/gift_waymark/planner.py`)**: Evaluates `Generic` (anti-padding), `Custom` (hard-gated on `>= 1` `SharedMemoryAnchor`), and `Experience` (mandatory `opt_out_clause` + interest/schedule checks), with integer-cent budget caps, workplace compliance limits, anti-fabrication URL/SKU blocking, grounded card-note drafts, past-gift dedup, and retrospective logging.
-- **Deterministic 5-Persona Dataset, CLI & Scoped MCP Server (`demo_data.py`, `cli.py`, `mcp_server.py`)**: `Seed = 20261214` covering Partner, Best Friend, Tech Mentor, Mom, and Colleague; `waymark` CLI (`demo`, `verify`, `plan`, `risk`, `lint`, `clues`, `retro`, `mcp`); and JSON-RPC 2.0 stdio MCP server separating read tools from `PENDING_HUMAN_CONFIRMATION` proposals.
-- **Zero-CDN Strict TypeScript 4-Tab Workbench (`web/`, `scripts/build_demo.py`, `docs/index.html`)**: Interactive browser workbench featuring 3-Track Decision Planner, Live Clue & Anti-Stereotype Validator, Confirm-Before-Surprise Risk Matrix, and Occasions / Retro Log.
+- **Typed Epistemic Clue & Shared-Memory Notebook (`src/gift_waymark/clues.py`)**: Zero-dependency SQLite store separating `ConfirmedLiked`, `ObservedInUse`, `MentionedWish`, `HardConstraint`, and `UnverifiedGuess`; `SharedMemoryAnchor` records with `display_consent`; and Anti-Stereotype Lint.
+- **Deterministic Confirm-Before-Surprise Risk Matrix (`src/gift_waymark/risk.py`)** & **Evidence-Gated Three-Track Planner (`src/gift_waymark/planner.py`)**.
+- **Deterministic 5-Persona Dataset, CLI & Scoped MCP Server (`demo_data.py`, `cli.py`, `mcp_server.py`)**.

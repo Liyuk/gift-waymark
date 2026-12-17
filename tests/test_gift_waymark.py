@@ -378,35 +378,53 @@ class MCPAndCLITests(unittest.TestCase):
 
 
 class CatalogMatcherAndDeAITests(unittest.TestCase):
-    def test_catalog_has_42_plus_grounded_items_and_zero_fake_urls(self) -> None:
-        self.assertGreaterEqual(len(GIFT_IDEA_CATALOG), 42)
+    def test_catalog_has_50_plus_mece_3x3_items_and_zero_fake_urls(self) -> None:
+        from gift_waymark.catalog import SCENARIO_CATALOG, UNIVERSE_COLS, UNIVERSE_ROWS
+
+        self.assertGreaterEqual(len(GIFT_IDEA_CATALOG), 50)
+        self.assertEqual(len(UNIVERSE_ROWS), 3)
+        self.assertEqual(len(UNIVERSE_COLS), 9)
+        self.assertEqual(len(SCENARIO_CATALOG), 8)
+
         gift_types = {item.gift_type for item in GIFT_IDEA_CATALOG}
         self.assertEqual(gift_types, {"everyday", "custom", "experience"})
+        cols = {item.col for item in GIFT_IDEA_CATALOG}
+        self.assertEqual(cols, {c["id"] for c in UNIVERSE_COLS})
         whos = {w for item in GIFT_IDEA_CATALOG for w in item.who}
         self.assertEqual(whos, {"partner", "friend", "parents", "mentor", "colleague"})
+
+        seen_ids: set[str] = set()
         for item in GIFT_IDEA_CATALOG:
+            self.assertNotIn(item.id, seen_ids, f"Duplicate ID: {item.id}")
+            seen_ids.add(item.id)
             self.assertTrue(item.title_zh and item.title_en)
             self.assertTrue(item.advice_zh and item.advice_en)
             self.assertTrue(item.ask_script_zh and item.ask_script_en)
+            self.assertTrue(item.pivot_zh and item.pivot_en)
+            self.assertTrue(item.missing_info_zh and item.missing_info_en)
+            self.assertIn(item.risk_tier, {"safe_blind", "ask_first", "never_guess"})
+            self.assertIn(item.effort_tier, {"low", "medium", "high"})
+            self.assertIn(item.lead_tier, {"same_day", "2_days", "5_days", "2_weeks_plus"})
             assert_no_fabricated_commerce(
-                f"{item.title_en} {item.advice_en} {item.ask_script_en} {item.card_snippet_en}"
+                f"{item.title_en} {item.advice_en} {item.ask_script_en} {item.card_snippet_en} {item.pivot_en}"
             )
 
     def test_custom_cost_effort_matrix_has_16_plus_formats_and_deadline_filter(self) -> None:
         self.assertGreaterEqual(len(CUSTOM_FORMAT_MATRIX), 16)
         tight = filter_custom_formats(days_left=2, max_rmb=150, effort="all")
         realistic_ids = {r["id"] for r in tight if r["realistic"]}
-        self.assertIn("CF-01", realistic_ids)  # Postcard same-day
-        self.assertIn("CF-02", realistic_ids)  # Letter same-day
-        self.assertNotIn("CF-15", realistic_ids)  # Oil painting 3+ weeks
+        self.assertIn("CF-01", realistic_ids)
+        self.assertIn("CF-02", realistic_ids)
+        self.assertNotIn("CF-15", realistic_ids)
 
         relaxed = filter_custom_formats(days_left=25, max_rmb=1500, effort="high")
         self.assertTrue(any(r["id"] == "CF-16" and r["realistic"] for r in relaxed))
 
-    def test_quick_gift_matcher_outputs_three_tracks_with_human_scripts(self) -> None:
+    def test_quick_gift_matcher_and_high_pain_scenarios(self) -> None:
         res = match_quick_gifts(
             relationship="partner",
             occasion="纪念日",
+            scenario="anniversary",
             budget_tier="500_2000",
             days_left=5,
             fit_need="experience",
@@ -420,7 +438,12 @@ class CatalogMatcherAndDeAITests(unittest.TestCase):
         tracks = [c["track"] for c in res["recommendations"]]
         self.assertEqual(tracks, ["everyday", "custom", "experience"])
         for card in res["recommendations"]:
-            self.assertTrue(card["why_zh"] and card["ask_script_zh"] and card["card_note_zh"])
+            self.assertTrue(card["why_zh"] and card["ask_script_zh"] and card["card_note_zh"] and card["pivot_zh"])
+
+        for sc in ("48h_emergency", "early_ambiguous", "partner_parents", "workplace_milestone"):
+            sc_res = match_quick_gifts(scenario=sc, days_left=2 if sc == "48h_emergency" else 7)
+            self.assertEqual(sc_res["scenario"], sc)
+            self.assertEqual(len(sc_res["recommendations"]), 3)
 
         # Zero shared memory for mentor keeps custom grounded as handwritten card
         mentor_res = match_quick_gifts(
@@ -432,13 +455,13 @@ class CatalogMatcherAndDeAITests(unittest.TestCase):
         custom_card = [c for c in mentor_res["recommendations"] if c["track"] == "custom"][0]
         self.assertEqual(custom_card["idea_id"], "GI-28")
 
-    def test_cli_v2_subcommands_and_de_ai_html_contract(self) -> None:
-        self.assertEqual(cli_main(["catalog", "--who", "partner"]), 0)
+    def test_cli_v21_subcommands_and_de_ai_html_contract(self) -> None:
+        self.assertEqual(cli_main(["catalog", "--who", "partner", "--col", "consumables"]), 0)
+        self.assertEqual(cli_main(["catalog", "--scenario", "48h_emergency"]), 0)
         self.assertEqual(cli_main(["custom-matrix", "--days", "5", "--max-rmb", "300"]), 0)
-        self.assertEqual(cli_main(["match", "--who", "friend", "--fit", "experience"]), 0)
+        self.assertEqual(cli_main(["match", "--who", "friend", "--scenario", "early_ambiguous"]), 0)
 
         html = (PROJECT_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-        # Strip embedded JSON bundle so we inspect rendered HTML + UI TS strings cleanly
         html_ui = re.sub(r"window\.__GIFT_WAYMARK_BUNDLE__ = .*?;\n", "", html, count=1, flags=re.DOTALL)
         banned_jargon = [
             "ANTI-FABRICATION GATE",
@@ -448,9 +471,11 @@ class CatalogMatcherAndDeAITests(unittest.TestCase):
             "UnverifiedGuess",
             "SharedMemoryAnchor",
             "Surprise-Preserving Pivot",
+            "Seed = 20261214",
+            "Python 3.12 stdlib",
         ]
         for term in banned_jargon:
-            self.assertNotIn(term, html_ui, f"Robotic AI jargon leaked into UI: {term}")
+            self.assertNotIn(term, html_ui, f"Robotic/dev-brag jargon leaked into UI: {term}")
 
 
 if __name__ == "__main__":

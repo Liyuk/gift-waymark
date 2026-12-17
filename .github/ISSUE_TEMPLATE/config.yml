@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Privacy Reporting
+    url: https://github.com/Liyuk/gift-waymark/security/advisories/new
+    about: Report vulnerabilities or privacy boundary issues privately instead of opening a public issue.
+  - name: Gifting Framework Essay (Context)
+    url: https://liyuk.com/writing/2025/02/gifting-question-framework/
+    about: Read the underlying person-first gifting framework essay.

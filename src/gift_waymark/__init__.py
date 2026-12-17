@@ -68,4 +68,4 @@ __all__ = [
     "seed_demo_store",
 ]
 
-__version__ = "1.0.0"
+__version__ = "2.1.0"

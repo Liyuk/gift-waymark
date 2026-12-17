@@ -23,10 +23,10 @@ JS_ORDER = [
     "i18n.js",
     "components.js",
     "engine.js",
-    "tabs/catalog.js",
-    "tabs/matcher.js",
-    "tabs/custom.js",
-    "tabs/memo.js",
+    "tabs/context.js",
+    "tabs/universe.js",
+    "tabs/shortlist.js",
+    "tabs/archive.js",
     "app.js",
 ]
 
@@ -69,7 +69,7 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Gift Waymark · Person-First Gift Guide, Matcher &amp; Custom Cost Matrix</title>
+<title>Gift Waymark · Person-First 4-Step Gifting Funnel</title>
 <style>
 {styles_css}
 {themes_css}
@@ -79,40 +79,40 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
 <header>
   <div class="header-top">
     <div class="header-title">
-      <h1 id="headerTitleText">🎁 Gift Waymark</h1>
-      <p id="headerSubtitleText">Person-first gifting · Everyday goods, custom keepsakes &amp; shared time</p>
+      <h1 id="headerTitleText">Gift Waymark</h1>
+      <p id="headerSubtitleText">Set boundaries first, then pick a thoughtful fit from one calm 3×3 gift universe</p>
     </div>
     <div class="header-controls">
-      <div id="headerTipPill" class="tip-pill">💡 Confirm before guessing · Zero zodiac stereotypes or fake links</div>
+      <button type="button" id="headerShortlistPill" class="shortlist-pill-btn">Shortlist · 3</button>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button type="button" id="langToggleZh" class="lang-btn">中文</button>
         <button type="button" id="langToggleEn" class="lang-btn active">EN</button>
       </div>
       <div class="appearance-wrap">
-        <button type="button" id="appearanceBtn" class="header-btn" aria-expanded="false" aria-haspopup="true">🎨 Theme</button>
+        <button type="button" id="appearanceBtn" class="header-btn" aria-expanded="false" aria-haspopup="true">Theme</button>
         <div id="appearancePopover" class="appearance-popover">
-          <div id="appearancePopTitle" class="appearance-pop-title">Visual Theme</div>
+          <div id="appearancePopTitle" class="appearance-pop-title">Paper Theme</div>
           <select id="themeSelect" class="appearance-select" aria-label="Select visual theme">
-            <option value="classic">Waymark Paper Light (Default)</option>
-            <option value="linear-dark">Linear Dark</option>
+            <option value="classic">Warm Stationery (Default)</option>
             <option value="ft-ledger">Warm Print Ledger</option>
-            <option value="eink">E-Ink Monochrome</option>
+            <option value="eink">E-Ink Paper</option>
+            <option value="night-study">Night Study</option>
           </select>
         </div>
       </div>
     </div>
   </div>
-  <nav class="tabs" role="tablist" aria-label="Gift Waymark Views">
-    <button type="button" class="tab-btn active" role="tab" data-tab="catalog" aria-selected="true">🎁 1. Gift Idea Catalog</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="matcher" aria-selected="false">✨ 2. Quick Gift Matcher</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="custom" aria-selected="false">🛠️ 3. Custom Cost &amp; Effort</button>
-    <button type="button" class="tab-btn" role="tab" data-tab="memo" aria-selected="false">📒 4. People &amp; Gift Memo</button>
+  <nav class="tabs" role="tablist" aria-label="Gift Waymark Steps">
+    <button type="button" class="tab-btn" role="tab" data-tab="context" aria-selected="false">01 · Set Context</button>
+    <button type="button" class="tab-btn active" role="tab" data-tab="universe" aria-selected="true">02 · 3×3 Gift Universe</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="shortlist" aria-selected="false">03 · Shortlist Desk</button>
+    <button type="button" class="tab-btn" role="tab" data-tab="archive" aria-selected="false">04 · Delivery &amp; Archive</button>
   </nav>
 </header>
 <main>
-  <div class="banner">
-    <span id="bannerLeftText"><strong>Solve gifting in 4 steps:</strong> Browse 44 grounded ideas → Match in 30s with scripts → Check custom cost &amp; lead time → Keep a personal memo</span>
-    <span id="bannerRightText" style="color:var(--primary);font-weight:600;">100% Local · Zero Ads or Affiliate Links</span>
+  <div class="context-ribbon">
+    <span id="contextRibbonLeft"><strong>Active Context:</strong> Lin Wei · Anniversary · Cap ¥1500 · 12d left</span>
+    <button type="button" id="contextRibbonEdit" class="ribbon-link">Edit Context</button>
   </div>
   <div id="tabContent"></div>
 </main>

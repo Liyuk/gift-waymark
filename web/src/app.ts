@@ -13,25 +13,28 @@ function detectInitialLang(): Lang {
 
 function detectInitialTab(): TabId {
   const params = new URLSearchParams(window.location.search);
-  const raw = params.get("tab") ?? "catalog";
-  if (raw === "catalog" || raw === "matcher" || raw === "custom" || raw === "memo") return raw;
-  if (raw === "planner") return "matcher";
-  if (raw === "clues" || raw === "retro") return "memo";
-  if (raw === "risk") return "catalog";
-  return "catalog";
+  const raw = params.get("tab") ?? "universe";
+  if (raw === "context" || raw === "universe" || raw === "shortlist" || raw === "archive") return raw;
+  if (raw === "catalog" || raw === "custom" || raw === "risk") return "universe";
+  if (raw === "matcher" || raw === "planner") return "shortlist";
+  if (raw === "memo" || raw === "clues" || raw === "retro") return "archive";
+  return "universe";
 }
 
-function syncMatcherFromPerson(person: MemoPerson, matcher: MatcherInputState): MatcherInputState {
+function syncContextFromPerson(person: MemoPerson, ctx: ContextState): ContextState {
   return {
-    ...matcher,
+    ...ctx,
     personId: person.id,
     customName: "",
     relationship: person.relationship,
+    scenario: person.scenario,
     occasion: person.occasionTitle,
     budgetTier: person.budgetTier,
+    budgetCapRmb: person.budgetCapRmb,
     daysLeft: person.daysLeft,
     fitNeed: person.lacksNothing ? "experience" : person.sharedMemories.length > 0 ? "keepsake" : "practical",
     hasSharedMemory: person.sharedMemories.length > 0,
+    metalPref: person.metalPref,
     preferences: [...person.preferences],
     hardLimits: [...person.hardLimits],
   };
@@ -43,34 +46,41 @@ function createInitialState(bundle: DemoBundle): WorkbenchState {
   const memoPeople = loadMemoPeople(lang);
   const firstPerson = memoPeople[0];
 
-  const baseMatcher: MatcherInputState = syncMatcherFromPerson(firstPerson, {
+  const baseCtx: ContextState = syncContextFromPerson(firstPerson, {
     personId: firstPerson.id,
     customName: "",
     relationship: "partner",
-    occasion: lang === "zh" ? "生日" : "Birthday",
-    budgetTier: "200_500",
+    scenario: "anniversary",
+    occasion: lang === "zh" ? "纪念日" : "Anniversary",
+    budgetTier: "500_2000",
+    budgetCapRmb: 1500,
     daysLeft: 12,
     fitNeed: "practical",
     hasSharedMemory: true,
+    metalPref: "gold",
     preferences: [],
     hardLimits: [],
   });
 
-  return {
+  const initialState: WorkbenchState = {
     lang,
     activeTab,
+    universeRows: bundle.universe_taxonomy.rows,
+    universeCols: bundle.universe_taxonomy.cols,
+    scenarios: bundle.scenarios,
     giftCatalog: bundle.gift_catalog,
-    customFormats: bundle.custom_formats,
-    catalogWho: "all",
-    catalogBudget: "all",
-    catalogType: "all",
-    catalogSafety: "all",
-    catalogSearch: "",
-    matcher: baseMatcher,
-    customDaysLeft: 7,
-    customMaxBudgetRmb: 500,
-    customEffort: "all",
-    customMaterial: "all",
+    context: baseCtx,
+    universeRow: "all",
+    universeCol: "all",
+    universeBudget: "all",
+    universeTimelineOnly: false,
+    universeScenarioOnly: false,
+    universeRisk: "all",
+    universeSearch: "",
+    shortlistIds: [],
+    shortlistCustomized: false,
+    selectedFinalId: null,
+    checklistDone: loadChecklistDone(),
     memoPeople,
     selectedMemoId: firstPerson.id,
     memoNoteKind: "liked",
@@ -80,9 +90,18 @@ function createInitialState(bundle: DemoBundle): WorkbenchState {
     memoStatusMsg: null,
     memoShowAddPerson: false,
   };
+
+  initialState.shortlistIds = computeDefaultShortlist(initialState);
+  return initialState;
 }
 
 let appState: WorkbenchState;
+
+function syncShortlistDefaultsIfUnlocked(): void {
+  if (!appState.shortlistCustomized) {
+    appState.shortlistIds = computeDefaultShortlist(appState);
+  }
+}
 
 function syncUrlParams(): void {
   const url = new URL(window.location.href);
@@ -97,42 +116,42 @@ function syncUrlParams(): void {
 }
 
 function updateHeaderChrome(): void {
-  const { lang } = appState;
+  const { lang, context, shortlistIds } = appState;
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
 
   const titleEl = document.getElementById("headerTitleText");
   const subEl = document.getElementById("headerSubtitleText");
-  const tipPill = document.getElementById("headerTipPill");
+  const shortlistBtn = document.getElementById("headerShortlistPill");
   const appBtn = document.getElementById("appearanceBtn");
   const appPopTitle = document.getElementById("appearancePopTitle");
-  const bannerLeft = document.getElementById("bannerLeftText");
-  const bannerRight = document.getElementById("bannerRightText");
+  const ctxRibbonLeft = document.getElementById("contextRibbonLeft");
+  const ctxRibbonEdit = document.getElementById("contextRibbonEdit");
 
-  if (titleEl) titleEl.textContent = t(lang, "🎁 送礼路标 · Gift Waymark", "🎁 Gift Waymark");
+  if (titleEl) titleEl.textContent = t(lang, "送礼路标 · Gift Waymark", "Gift Waymark");
   if (subEl) {
     subEl.textContent = t(
       lang,
-      "先看人，再挑礼物 · 通用好物 · 定制纪念 · 共同体验",
-      "Person-first gifting · Everyday goods, custom keepsakes & shared time",
+      "先看人划边界，再从 3×3 礼物宇宙挑出少而稳的方案",
+      "Set boundaries first, then pick a thoughtful fit from one calm 3×3 gift universe",
     );
   }
-  if (tipPill) {
-    tipPill.textContent = t(
-      lang,
-      "💡 先确认偏好再惊喜 · 不靠星座和性别猜礼物",
-      "💡 Confirm before guessing · Zero zodiac stereotypes or fake links",
-    );
+  if (shortlistBtn) {
+    shortlistBtn.textContent = t(lang, `对比台 · ${shortlistIds.length}`, `Shortlist · ${shortlistIds.length}`);
   }
-  if (appBtn) appBtn.textContent = t(lang, "🎨 外观", "🎨 Theme");
-  if (appPopTitle) appPopTitle.textContent = t(lang, "界面主题", "Visual Theme");
-  if (bannerLeft) {
-    bannerLeft.innerHTML =
+  if (appBtn) appBtn.textContent = t(lang, "纸张主题", "Theme");
+  if (appPopTitle) appPopTitle.textContent = t(lang, "视觉风格", "Paper Theme");
+
+  const activeScenario = getContextScenarioMeta(appState);
+  const displayName = getContextDisplayName(appState);
+  if (ctxRibbonLeft) {
+    ctxRibbonLeft.innerHTML =
       lang === "zh"
-        ? "<strong>把「不知道送什么」拆成四步：</strong> 逛 44 个灵感方向 → 30 秒按人匹配与话术 → 算清定制花费与工期 → 随手记下个人备忘"
-        : "<strong>Solve gifting in 4 steps:</strong> Browse 44 grounded ideas → Match in 30s with scripts → Check custom cost & lead time → Keep a personal memo";
+        ? `<strong>当前对象：</strong>${esc(displayName)} · <span>${esc(activeScenario.badge_zh)}</span> · <span>上限 ¥${context.budgetCapRmb}</span> · <span>剩 ${context.daysLeft} 天</span>`
+        : `<strong>Active Context:</strong> ${esc(displayName)} · <span>${esc(activeScenario.badge_en)}</span> · <span>Cap ¥${context.budgetCapRmb}</span> · <span>${context.daysLeft}d left</span>`;
   }
-  if (bannerRight) {
-    bannerRight.textContent = t(lang, "纯本地运行 · 不卖货不发广告", "100% Local · Zero Ads or Affiliate Links");
+  if (ctxRibbonEdit) {
+    ctxRibbonEdit.textContent = t(lang, "修改边界", "Edit Context");
+    ctxRibbonEdit.style.display = appState.activeTab === "context" ? "none" : "inline-flex";
   }
 
   const zhBtn = document.getElementById("langToggleZh");
@@ -143,10 +162,10 @@ function updateHeaderChrome(): void {
   }
 
   const tabLabels: Record<TabId, string> = {
-    catalog: t(lang, "🎁 1. 礼物灵感库", "🎁 1. Gift Idea Catalog"),
-    matcher: t(lang, "✨ 2. 30 秒挑合适方案", "✨ 2. Quick Gift Matcher"),
-    custom: t(lang, "🛠️ 3. 定制礼物成本与精力图鉴", "🛠️ 3. Custom Cost & Effort"),
-    memo: t(lang, "📒 4. 人名与送礼备忘本", "📒 4. People & Gift Memo"),
+    context: t(lang, "01 · 划边界", "01 · Set Context"),
+    universe: t(lang, "02 · 3×3 礼物宇宙", "02 · 3×3 Gift Universe"),
+    shortlist: t(lang, `03 · 对比排雷台 (${shortlistIds.length})`, `03 · Shortlist Desk (${shortlistIds.length})`),
+    archive: t(lang, "04 · 交付与档案", "04 · Delivery & Archive"),
   };
 
   document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
@@ -163,14 +182,14 @@ function renderApp(focusRestore?: { id: string; start: number | null; end: numbe
   const container = document.getElementById("tabContent");
   if (!container) return;
 
-  if (appState.activeTab === "catalog") {
-    container.innerHTML = renderCatalogTab(appState);
-  } else if (appState.activeTab === "matcher") {
-    container.innerHTML = renderMatcherTab(appState);
-  } else if (appState.activeTab === "custom") {
-    container.innerHTML = renderCustomTab(appState);
+  if (appState.activeTab === "context") {
+    container.innerHTML = renderContextTab(appState);
+  } else if (appState.activeTab === "universe") {
+    container.innerHTML = renderUniverseTab(appState);
+  } else if (appState.activeTab === "shortlist") {
+    container.innerHTML = renderShortlistTab(appState);
   } else {
-    container.innerHTML = renderMemoTab(appState);
+    container.innerHTML = renderArchiveTab(appState);
   }
 
   bindDynamicHandlers();
@@ -183,7 +202,7 @@ function renderApp(focusRestore?: { id: string; start: number | null; end: numbe
         try {
           el.setSelectionRange(focusRestore.start, focusRestore.end);
         } catch {
-          // ignore input types that don't support setSelectionRange
+          // ignore
         }
       }
     }
@@ -194,142 +213,297 @@ function toggleArrayItem(arr: string[], item: string): string[] {
   return arr.includes(item) ? arr.filter((x) => x !== item) : [...arr, item];
 }
 
-function bindDynamicHandlers(): void {
-  // --- Tab 1: Catalog ---
-  document.querySelectorAll<HTMLButtonElement>("[data-cat-who]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.catalogWho = btn.dataset.catWho as WorkbenchState["catalogWho"];
-      renderApp();
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-cat-budget]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.catalogBudget = btn.dataset.catBudget as WorkbenchState["catalogBudget"];
-      renderApp();
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-cat-type]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.catalogType = btn.dataset.catType as GiftTypeFilter;
-      renderApp();
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-cat-safety]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.catalogSafety = btn.dataset.catSafety as SafetyFilter;
-      renderApp();
-    });
-  });
-  const catSearch = document.getElementById("catalogSearchInput") as HTMLInputElement | null;
-  if (catSearch) {
-    catSearch.addEventListener("input", () => {
-      const start = catSearch.selectionStart;
-      const end = catSearch.selectionEnd;
-      appState.catalogSearch = catSearch.value;
-      renderApp({ id: "catalogSearchInput", start, end });
-    });
-  }
-  const catReset = document.getElementById("catalogResetBtn");
-  if (catReset) {
-    catReset.addEventListener("click", () => {
-      appState.catalogWho = "all";
-      appState.catalogBudget = "all";
-      appState.catalogType = "all";
-      appState.catalogSafety = "all";
-      appState.catalogSearch = "";
-      renderApp();
-    });
-  }
+function goToTab(tab: TabId): void {
+  appState.activeTab = tab;
+  syncUrlParams();
+  renderApp();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  // --- Tab 2: Quick Gift Matcher ---
-  const personSelect = document.getElementById("matcherPersonSelect") as HTMLSelectElement | null;
+function bindDynamicHandlers(): void {
+  // Generic tab jump buttons
+  document.querySelectorAll<HTMLElement>("[data-go-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      goToTab(btn.dataset.goTab as TabId);
+    });
+  });
+
+  // --- Step 1: Set Context ---
+  const personSelect = document.getElementById("ctxPersonSelect") as HTMLSelectElement | null;
   if (personSelect) {
     personSelect.addEventListener("change", () => {
       const val = personSelect.value;
       if (val === "custom") {
-        appState.matcher.personId = "custom";
+        appState.context.personId = "custom";
       } else {
         const found = appState.memoPeople.find((p) => p.id === val);
-        if (found) appState.matcher = syncMatcherFromPerson(found, appState.matcher);
+        if (found) {
+          appState.context = syncContextFromPerson(found, appState.context);
+          appState.selectedMemoId = found.id;
+        }
       }
+      appState.shortlistCustomized = false;
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   }
-  const customNameInput = document.getElementById("matcherCustomName") as HTMLInputElement | null;
+
+  const customNameInput = document.getElementById("ctxCustomName") as HTMLInputElement | null;
   if (customNameInput) {
     customNameInput.addEventListener("input", () => {
       const start = customNameInput.selectionStart;
       const end = customNameInput.selectionEnd;
-      appState.matcher.customName = customNameInput.value;
-      renderApp({ id: "matcherCustomName", start, end });
+      appState.context.customName = customNameInput.value;
+      renderApp({ id: "ctxCustomName", start, end });
     });
   }
-  document.querySelectorAll<HTMLButtonElement>("[data-match-rel]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-rel]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.relationship = btn.dataset.matchRel as RelationshipType;
+      appState.context.relationship = btn.dataset.ctxRel as RelationshipType;
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   });
-  const occInput = document.getElementById("matcherOccasionInput") as HTMLInputElement | null;
+
+  const occInput = document.getElementById("ctxOccasionInput") as HTMLInputElement | null;
   if (occInput) {
     occInput.addEventListener("input", () => {
       const start = occInput.selectionStart;
       const end = occInput.selectionEnd;
-      appState.matcher.occasion = occInput.value;
-      renderApp({ id: "matcherOccasionInput", start, end });
+      appState.context.occasion = occInput.value;
+      renderApp({ id: "ctxOccasionInput", start, end });
     });
   }
-  document.querySelectorAll<HTMLButtonElement>("[data-match-occ]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-occ]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.occasion = btn.dataset.matchOcc!;
+      appState.context.occasion = btn.dataset.ctxOcc!;
       renderApp();
     });
   });
-  document.querySelectorAll<HTMLButtonElement>("[data-match-budget]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-scenario]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.budgetTier = btn.dataset.matchBudget as BudgetTier;
+      const scId = btn.dataset.ctxScenario as ScenarioId;
+      appState.context.scenario = scId;
+      const scMeta = appState.scenarios.find((s) => s.id === scId);
+      if (scId === "48h_emergency") {
+        appState.context.daysLeft = 2;
+      } else if (scId === "early_ambiguous") {
+        appState.context.hasSharedMemory = false;
+        appState.context.daysLeft = Math.min(appState.context.daysLeft, 7);
+      } else if (scId === "partner_parents") {
+        appState.context.relationship = "parents";
+        if (scMeta) appState.context.daysLeft = Math.max(appState.context.daysLeft, scMeta.default_days);
+      } else if (scId === "workplace_milestone") {
+        if (!appState.context.hardLimits.includes("workplace_cap") && (appState.context.relationship === "mentor" || appState.context.relationship === "colleague")) {
+          appState.context.hardLimits = [...appState.context.hardLimits, "workplace_cap"];
+        }
+      }
+      appState.shortlistCustomized = false;
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   });
-  const daysInput = document.getElementById("matcherDaysInput") as HTMLInputElement | null;
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-budget]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tier = btn.dataset.ctxBudget as BudgetTier;
+      appState.context.budgetTier = tier;
+      appState.context.budgetCapRmb = BUDGET_LABELS[tier].capRmb;
+      syncShortlistDefaultsIfUnlocked();
+      renderApp();
+    });
+  });
+
+  const capInput = document.getElementById("ctxCapInput") as HTMLInputElement | null;
+  if (capInput) {
+    capInput.addEventListener("change", () => {
+      const val = Math.max(20, Math.min(20000, Number(capInput.value || 200)));
+      appState.context.budgetCapRmb = val;
+      appState.context.budgetTier = val <= 200 ? "under_200" : val <= 500 ? "200_500" : val <= 2000 ? "500_2000" : "2000_plus";
+      syncShortlistDefaultsIfUnlocked();
+      renderApp();
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-cap]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = Number(btn.dataset.ctxCap!);
+      appState.context.budgetCapRmb = val;
+      appState.context.budgetTier = val <= 200 ? "under_200" : val <= 500 ? "200_500" : val <= 2000 ? "500_2000" : "2000_plus";
+      syncShortlistDefaultsIfUnlocked();
+      renderApp();
+    });
+  });
+
+  const daysInput = document.getElementById("ctxDaysInput") as HTMLInputElement | null;
   if (daysInput) {
     daysInput.addEventListener("change", () => {
-      appState.matcher.daysLeft = Math.max(0, Math.min(90, Number(daysInput.value || 0)));
+      appState.context.daysLeft = Math.max(0, Math.min(90, Number(daysInput.value || 0)));
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   }
-  document.querySelectorAll<HTMLButtonElement>("[data-match-days]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-days]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.daysLeft = Number(btn.dataset.matchDays!);
+      appState.context.daysLeft = Number(btn.dataset.ctxDays!);
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   });
-  document.querySelectorAll<HTMLButtonElement>("[data-match-fit]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-metal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.fitNeed = btn.dataset.matchFit as FitNeed;
+      appState.context.metalPref = btn.dataset.ctxMetal as MetalPref;
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   });
-  const memChk = document.getElementById("matcherSharedMemCheck") as HTMLInputElement | null;
+
+  const memChk = document.getElementById("ctxSharedMemCheck") as HTMLInputElement | null;
   if (memChk) {
     memChk.addEventListener("change", () => {
-      appState.matcher.hasSharedMemory = memChk.checked;
+      appState.context.hasSharedMemory = memChk.checked;
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   }
-  document.querySelectorAll<HTMLButtonElement>("[data-match-pref]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-pref]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.preferences = toggleArrayItem(appState.matcher.preferences, btn.dataset.matchPref!);
+      appState.context.preferences = toggleArrayItem(appState.context.preferences, btn.dataset.ctxPref!);
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   });
-  document.querySelectorAll<HTMLButtonElement>("[data-match-limit]").forEach((btn) => {
+
+  document.querySelectorAll<HTMLButtonElement>("[data-ctx-limit]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.matcher.hardLimits = toggleArrayItem(appState.matcher.hardLimits, btn.dataset.matchLimit!);
+      appState.context.hardLimits = toggleArrayItem(appState.context.hardLimits, btn.dataset.ctxLimit!);
+      syncShortlistDefaultsIfUnlocked();
       renderApp();
     });
   });
-  document.querySelectorAll<HTMLButtonElement>(".copy-match-btn").forEach((btn) => {
+
+  // --- Step 2: 3x3 Gift Universe ---
+  document.querySelectorAll<HTMLButtonElement>("[data-uni-row]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const row = btn.dataset.uniRow as WorkbenchState["universeRow"];
+      appState.universeRow = row;
+      appState.universeCol = "all";
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-uni-col]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const colId = btn.dataset.uniCol as UniverseColId;
+      if (appState.universeCol === colId) {
+        appState.universeCol = "all";
+        appState.universeRow = "all";
+      } else {
+        const colMeta = appState.universeCols.find((c) => c.id === colId);
+        appState.universeCol = colId;
+        appState.universeRow = colMeta ? colMeta.row : "all";
+      }
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-uni-budget]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appState.universeBudget = btn.dataset.uniBudget as WorkbenchState["universeBudget"];
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-uni-risk]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appState.universeRisk = btn.dataset.uniRisk as WorkbenchState["universeRisk"];
+      renderApp();
+    });
+  });
+
+  const uniTimelineBtn = document.getElementById("uniTimelineToggle");
+  if (uniTimelineBtn) {
+    uniTimelineBtn.addEventListener("click", () => {
+      appState.universeTimelineOnly = !appState.universeTimelineOnly;
+      renderApp();
+    });
+  }
+
+  const uniScenarioBtn = document.getElementById("uniScenarioToggle");
+  if (uniScenarioBtn) {
+    uniScenarioBtn.addEventListener("click", () => {
+      appState.universeScenarioOnly = !appState.universeScenarioOnly;
+      renderApp();
+    });
+  }
+
+  const uniSearch = document.getElementById("universeSearchInput") as HTMLInputElement | null;
+  if (uniSearch) {
+    uniSearch.addEventListener("input", () => {
+      const start = uniSearch.selectionStart;
+      const end = uniSearch.selectionEnd;
+      appState.universeSearch = uniSearch.value;
+      renderApp({ id: "universeSearchInput", start, end });
+    });
+  }
+
+  const uniReset = document.getElementById("universeResetBtn");
+  if (uniReset) {
+    uniReset.addEventListener("click", () => {
+      appState.universeRow = "all";
+      appState.universeCol = "all";
+      appState.universeBudget = "all";
+      appState.universeTimelineOnly = false;
+      appState.universeScenarioOnly = false;
+      appState.universeRisk = "all";
+      appState.universeSearch = "";
+      renderApp();
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-toggle-shortlist]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.toggleShortlist!;
+      appState.shortlistIds = toggleArrayItem(appState.shortlistIds, id);
+      appState.shortlistCustomized = true;
+      renderApp();
+    });
+  });
+
+  // --- Step 3: Shortlist & De-Risk Desk ---
+  const defaultsBtn = document.getElementById("shortlistDefaultsBtn");
+  if (defaultsBtn) {
+    defaultsBtn.addEventListener("click", () => {
+      appState.shortlistCustomized = false;
+      appState.shortlistIds = computeDefaultShortlist(appState);
+      renderApp();
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-remove-shortlist]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.removeShortlist!;
+      appState.shortlistIds = appState.shortlistIds.filter((x) => x !== id);
+      appState.shortlistCustomized = true;
+      if (appState.selectedFinalId === id) appState.selectedFinalId = null;
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-select-final]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appState.selectedFinalId = btn.dataset.selectFinal!;
+      goToTab("archive");
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>(".copy-text-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.copyTarget ?? "");
       if (target && navigator.clipboard) {
@@ -343,40 +517,53 @@ function bindDynamicHandlers(): void {
     });
   });
 
-  // --- Tab 3: Custom Cost & Effort Matrix ---
-  const customDays = document.getElementById("customDaysInput") as HTMLInputElement | null;
-  if (customDays) {
-    customDays.addEventListener("change", () => {
-      appState.customDaysLeft = Math.max(0, Math.min(60, Number(customDays.value || 0)));
-      renderApp();
-    });
-  }
-  document.querySelectorAll<HTMLButtonElement>("[data-custom-days]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.customDaysLeft = Number(btn.dataset.customDays!);
-      renderApp();
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-custom-budget]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.customMaxBudgetRmb = Number(btn.dataset.customBudget!);
-      renderApp();
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-custom-effort]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.customEffort = btn.dataset.customEffort as EffortTier;
-      renderApp();
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>("[data-custom-material]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      appState.customMaterial = btn.dataset.customMaterial as WorkbenchState["customMaterial"];
+  // --- Step 4: Delivery Checklist & People Archive ---
+  document.querySelectorAll<HTMLInputElement>(".delivery-chk-input").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const id = chk.dataset.chkId!;
+      appState.checklistDone[id] = chk.checked;
+      saveChecklistDone(appState.checklistDone);
       renderApp();
     });
   });
 
-  // --- Tab 4: People & Gift Memo ---
+  const chkResetBtn = document.getElementById("checklistResetBtn");
+  if (chkResetBtn) {
+    chkResetBtn.addEventListener("click", () => {
+      appState.checklistDone = {};
+      saveChecklistDone(appState.checklistDone);
+      renderApp();
+    });
+  }
+
+  const logShortlistBtn = document.getElementById("logShortlistToArchiveBtn");
+  if (logShortlistBtn) {
+    logShortlistBtn.addEventListener("click", () => {
+      const ideaId = logShortlistBtn.dataset.logIdea!;
+      const idea = appState.giftCatalog.find((g) => g.id === ideaId);
+      const activePerson = appState.memoPeople.find((p) => p.id === appState.selectedMemoId);
+      if (idea && activePerson) {
+        activePerson.pastGifts.unshift({
+          id: `pg_${Date.now()}`,
+          date: "2026-12-16",
+          occasion: appState.context.occasion || activePerson.occasionTitle,
+          title: ideaTitle(appState.lang, idea),
+          category: idea.col,
+          costLabel: ideaBudget(appState.lang, idea),
+          outcome: "loved",
+          reaction: t(appState.lang, "已从对比台定稿记入人情档案", "Logged from Shortlist Desk"),
+        });
+        saveMemoPeople(appState.memoPeople);
+        appState.memoStatusMsg = t(
+          appState.lang,
+          `已将「${ideaTitle(appState.lang, idea)}」记入 ${activePerson.name} 的已送档案，明年会自动防重。`,
+          `Logged "${ideaTitle(appState.lang, idea)}" to ${activePerson.name}'s archive for repeat protection.`,
+        );
+        renderApp();
+      }
+    });
+  }
+
   document.querySelectorAll<HTMLButtonElement>("[data-memo-person]").forEach((btn) => {
     btn.addEventListener("click", () => {
       appState.selectedMemoId = btn.dataset.memoPerson!;
@@ -401,13 +588,16 @@ function bindDynamicHandlers(): void {
       const occEl = document.getElementById("newPersonOcc") as HTMLInputElement | null;
       const name = nameEl?.value.trim() ?? "";
       if (!name) return;
+      const rel = (relEl?.value ?? "friend") as RelationshipType;
       const newPerson: MemoPerson = {
         id: `mp_${Date.now()}`,
         name,
-        relationship: (relEl?.value ?? "friend") as RelationshipType,
+        relationship: rel,
         occasionTitle: occEl?.value.trim() || t(appState.lang, "生日", "Birthday"),
+        scenario: rel === "mentor" ? "thank_you" : rel === "colleague" ? "workplace_milestone" : rel === "parents" ? "partner_parents" : "birthday",
         daysLeft: 14,
         budgetTier: "200_500",
+        budgetCapRmb: 500,
         lacksNothing: false,
         metalPref: "unknown",
         shoeOrSizeNote: "",
@@ -421,21 +611,21 @@ function bindDynamicHandlers(): void {
       appState.memoPeople.push(newPerson);
       appState.selectedMemoId = newPerson.id;
       appState.memoShowAddPerson = false;
-      appState.memoStatusMsg = t(appState.lang, `已添加 ${name} 到本地备忘本。`, `Added ${name} to your local memo.`);
+      appState.memoStatusMsg = t(appState.lang, `已添加 ${name} 到本地人情档案。`, `Added ${name} to your local archive.`);
       saveMemoPeople(appState.memoPeople);
       renderApp();
     });
   }
 
-  const useInMatcherBtn = document.getElementById("memoUseInMatcherBtn");
-  if (useInMatcherBtn) {
-    useInMatcherBtn.addEventListener("click", () => {
+  const useInContextBtn = document.getElementById("memoUseInContextBtn");
+  if (useInContextBtn) {
+    useInContextBtn.addEventListener("click", () => {
       const person = appState.memoPeople.find((p) => p.id === appState.selectedMemoId);
       if (person) {
-        appState.matcher = syncMatcherFromPerson(person, appState.matcher);
-        appState.activeTab = "matcher";
-        syncUrlParams();
-        renderApp();
+        appState.context = syncContextFromPerson(person, appState.context);
+        appState.shortlistCustomized = false;
+        syncShortlistDefaultsIfUnlocked();
+        goToTab("context");
       }
     });
   }
@@ -447,12 +637,12 @@ function bindDynamicHandlers(): void {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "gift-waymark-memo.json";
+      a.download = "gift-waymark-archive.json";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      appState.memoStatusMsg = t(appState.lang, "已导出 gift-waymark-memo.json 备份文件。", "Exported gift-waymark-memo.json.");
+      appState.memoStatusMsg = t(appState.lang, "已导出 gift-waymark-archive.json 备份文件。", "Exported gift-waymark-archive.json.");
       renderApp();
     });
   }
@@ -467,7 +657,7 @@ function bindDynamicHandlers(): void {
       }
       appState.memoPeople = buildDefaultMemoPeople(appState.lang);
       appState.selectedMemoId = appState.memoPeople[0].id;
-      appState.memoStatusMsg = t(appState.lang, "已恢复 5 位示例亲友备忘。", "Restored the 5 demo people.");
+      appState.memoStatusMsg = t(appState.lang, "已恢复 5 位示例亲友档案。", "Restored the 5 demo profiles.");
       renderApp();
     });
   }
@@ -496,7 +686,7 @@ function bindDynamicHandlers(): void {
       if (!val) return;
       activePerson.sharedMemories.push(val);
       saveMemoPeople(appState.memoPeople);
-      appState.memoStatusMsg = t(appState.lang, "已记下这条共同经历，匹配定制礼物时会自动用上。", "Saved shared memory for custom gift ideas.");
+      appState.memoStatusMsg = t(appState.lang, "已记下这条共同经历，载入 Step 1 后即可解锁对应定制方案。", "Saved shared memory for custom keepsakes.");
       renderApp();
     });
   }
@@ -543,10 +733,10 @@ function bindDynamicHandlers(): void {
         category: appState.memoNoteCategory,
         text,
         exactConfirmed: appState.memoNoteExact,
-        date: "2026-12-14",
+        date: "2026-12-16",
       });
       appState.memoNoteText = "";
-      appState.memoStatusMsg = t(appState.lang, "已保存到本地备忘本。", "Saved to local memo.");
+      appState.memoStatusMsg = t(appState.lang, "已保存到本地人情档案。", "Saved to local archive.");
       saveMemoPeople(appState.memoPeople);
       renderApp();
     });
@@ -563,7 +753,7 @@ function bindDynamicHandlers(): void {
       if (!title) return;
       activePerson.pastGifts.unshift({
         id: `pg_${Date.now()}`,
-        date: "2026-12-14",
+        date: "2026-12-16",
         occasion: activePerson.occasionTitle,
         title,
         category: "other",
@@ -581,13 +771,13 @@ function bindDynamicHandlers(): void {
 function switchLanguage(nextLang: Lang): void {
   if (appState.lang === nextLang) return;
   appState.lang = nextLang;
-  // Refresh default demo people names if user hasn't customized memo storage yet
   try {
     if (!window.localStorage.getItem(MEMO_STORAGE_KEY)) {
       appState.memoPeople = buildDefaultMemoPeople(nextLang);
       const current = appState.memoPeople.find((p) => p.id === appState.selectedMemoId) ?? appState.memoPeople[0];
       appState.selectedMemoId = current.id;
-      appState.matcher = syncMatcherFromPerson(current, appState.matcher);
+      appState.context = syncContextFromPerson(current, appState.context);
+      syncShortlistDefaultsIfUnlocked();
     }
   } catch {
     // ignore
@@ -602,11 +792,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      appState.activeTab = btn.dataset.tab as TabId;
-      syncUrlParams();
-      renderApp();
+      goToTab(btn.dataset.tab as TabId);
     });
   });
+
+  const shortlistPill = document.getElementById("headerShortlistPill");
+  if (shortlistPill) {
+    shortlistPill.addEventListener("click", () => goToTab("shortlist"));
+  }
+  const ctxRibbonEdit = document.getElementById("contextRibbonEdit");
+  if (ctxRibbonEdit) {
+    ctxRibbonEdit.addEventListener("click", () => goToTab("context"));
+  }
 
   const zhBtn = document.getElementById("langToggleZh");
   const enBtn = document.getElementById("langToggleEn");

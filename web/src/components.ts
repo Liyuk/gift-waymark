@@ -14,15 +14,17 @@ function badge(
   return `<span class="badge ${tone}">${esc(text)}</span>`;
 }
 
-function typeBadge(lang: Lang, giftType: "everyday" | "custom" | "experience"): string {
-  const tone = giftType === "everyday" ? "blue" : giftType === "custom" ? "purple" : "green";
-  return badge(t(lang, TYPE_LABELS[giftType].zh, TYPE_LABELS[giftType].en), tone);
+function rowBadge(lang: Lang, row: UniverseRowId, colLabel?: string): string {
+  const tone = row === "everyday" ? "blue" : row === "custom" ? "purple" : "green";
+  const rLabel = t(lang, ROW_LABELS[row].zh, ROW_LABELS[row].en);
+  const text = colLabel ? `${rLabel} · ${colLabel}` : rLabel;
+  return badge(text, tone);
 }
 
-function safetyBadge(lang: Lang, safety: "safe_blind" | "confirm_first"): string {
-  return safety === "safe_blind"
-    ? badge(t(lang, "✅ 闭眼送也稳", "✅ Safe Without Asking"), "green")
-    : badge(t(lang, "💬 建议先确认偏好", "💬 Ask Preference First"), "amber");
+function riskBadge(lang: Lang, riskTier: RiskTier): string {
+  const meta = RISK_LABELS[riskTier];
+  const prefix = riskTier === "safe_blind" ? "✓ " : riskTier === "ask_first" ? "💬 " : "⛔ ";
+  return badge(`${prefix}${t(lang, meta.zh, meta.en)}`, meta.tone);
 }
 
 function ideaTitle(lang: Lang, idea: GiftIdea): string {
@@ -35,4 +37,17 @@ function ideaAdvice(lang: Lang, idea: GiftIdea): string {
 
 function ideaBudget(lang: Lang, idea: GiftIdea): string {
   return lang === "zh" ? idea.budget_rmb : idea.budget_usd;
+}
+
+function ideaLeadLabel(lang: Lang, idea: GiftIdea): string {
+  return lang === "zh" ? idea.lead_label_zh : idea.lead_label_en;
+}
+
+function ideaEffortLabel(lang: Lang, idea: GiftIdea): string {
+  return t(lang, EFFORT_LABELS[idea.effort_tier].zh, EFFORT_LABELS[idea.effort_tier].en);
+}
+
+function colLabelById(cols: UniverseColMeta[], colId: UniverseColId, lang: Lang): string {
+  const found = cols.find((c) => c.id === colId);
+  return found ? (lang === "zh" ? found.label_zh : found.label_en) : colId;
 }

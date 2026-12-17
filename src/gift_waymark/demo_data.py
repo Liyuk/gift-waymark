@@ -7,7 +7,13 @@ import random
 from pathlib import Path
 from typing import Any
 
-from .catalog import CUSTOM_FORMAT_MATRIX, GIFT_IDEA_CATALOG
+from .catalog import (
+    CUSTOM_FORMAT_MATRIX,
+    GIFT_IDEA_CATALOG,
+    SCENARIO_CATALOG,
+    UNIVERSE_COLS,
+    UNIVERSE_ROWS,
+)
 from .clues import EPISTEMIC_AUTHORITY, ClueNotebookStore
 from .models import (
     ClueEntry,
@@ -651,7 +657,7 @@ def build_demo_bundle(seed: int = DEMO_SEED) -> dict[str, Any]:
         return {
             "meta": {
                 "project": "gift-waymark",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "seed": seed,
                 "reference_date": REFERENCE_DATE,
                 "recipient_count": len(recipients),
@@ -667,6 +673,11 @@ def build_demo_bundle(seed: int = DEMO_SEED) -> dict[str, Any]:
             "epistemic_tiers": {
                 tier.value: meta for tier, meta in EPISTEMIC_AUTHORITY.items()
             },
+            "universe_taxonomy": {
+                "rows": list(UNIVERSE_ROWS),
+                "cols": list(UNIVERSE_COLS),
+            },
+            "scenarios": list(SCENARIO_CATALOG),
             "gift_catalog": [item.to_dict() for item in GIFT_IDEA_CATALOG],
             "custom_formats": [item.to_dict() for item in CUSTOM_FORMAT_MATRIX],
             "recipients": [r.to_dict() for r in recipients],

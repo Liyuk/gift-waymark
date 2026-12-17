@@ -177,9 +177,11 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("mcp", help="Run Read + Proposal-Only local MCP stdio JSON-RPC server")
 
-    p_cat = sub.add_parser("catalog", help="Browse the 44-item bilingual gift idea catalog")
+    p_cat = sub.add_parser("catalog", help="Browse the unified 3x3 MECE gift universe (59 items)")
     p_cat.add_argument("--who", default="all", help="Filter by recipient group (partner, friend, parents, mentor, colleague)")
-    p_cat.add_argument("--type", default="all", help="Filter by type (everyday, custom, experience)")
+    p_cat.add_argument("--type", default="all", help="Filter by row (everyday, custom, experience)")
+    p_cat.add_argument("--col", default="all", help="Filter by MECE column (e.g. consumables, handwritten, shows_museums)")
+    p_cat.add_argument("--scenario", default="all", help="Filter by scenario (e.g. 48h_emergency, early_ambiguous, partner_parents, workplace_milestone)")
     p_cat.add_argument("--json", action="store_true", help="Print JSON output")
 
     p_custom = sub.add_parser("custom-matrix", help="Filter the 17 custom gift formats by days left, budget, and effort")
@@ -188,8 +190,13 @@ def main(argv: list[str] | None = None) -> int:
     p_custom.add_argument("--effort", default="all", choices=["all", "low", "medium", "high"])
     p_custom.add_argument("--json", action="store_true", help="Print JSON output")
 
-    p_match = sub.add_parser("match", help="Run 30-second Quick Gift Matcher")
+    p_match = sub.add_parser("match", help="Run scenario-aware gift matcher")
     p_match.add_argument("--who", default="partner", choices=["partner", "friend", "parents", "mentor", "colleague"])
+    p_match.add_argument(
+        "--scenario",
+        default="birthday",
+        choices=["48h_emergency", "early_ambiguous", "partner_parents", "workplace_milestone", "birthday", "anniversary", "holiday", "thank_you"],
+    )
     p_match.add_argument("--budget", default="200_500", choices=["under_200", "200_500", "500_2000", "2000_plus"])
     p_match.add_argument("--days", type=int, default=10)
     p_match.add_argument("--fit", default="practical", choices=["practical", "keepsake", "experience"])
@@ -211,13 +218,18 @@ def main(argv: list[str] | None = None) -> int:
             for g in GIFT_IDEA_CATALOG
             if (args.who == "all" or args.who in g.who)
             and (args.type == "all" or g.gift_type == args.type)
+            and (args.col == "all" or g.col == args.col)
+            and (args.scenario == "all" or args.scenario in g.scenarios)
         ]
         if args.json:
             print(json.dumps(items, indent=2, ensure_ascii=False))
         else:
-            print(f"Gift Idea Catalog ({len(items)} / {len(GIFT_IDEA_CATALOG)}):")
+            print(f"Gift Universe ({len(items)} / {len(GIFT_IDEA_CATALOG)}):")
             for item in items:
-                print(f"- [{item['id']}] {item['title_zh']} / {item['title_en']} ({item['budget_rmb']} · {item['safety']})")
+                print(
+                    f"- [{item['id']}] [{item['gift_type']}/{item['col']}] {item['title_zh']} / {item['title_en']} "
+                    f"({item['budget_rmb']} · {item['lead_label_zh']} · {item['risk_tier']})"
+                )
         return 0
 
     if args.command == "custom-matrix":
@@ -235,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "match":
         res = match_quick_gifts(
             relationship=args.who,
+            scenario=args.scenario,
             budget_tier=args.budget,
             days_left=args.days,
             fit_need=args.fit,
@@ -245,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
             for rec in res["recommendations"]:
                 print(f"- {rec['track_label_zh']}: {rec['title_zh']} ({rec['budget_rmb']})")
                 print(f"  Script: {rec['ask_script_zh']}")
+                print(f"  Plan B: {rec['pivot_zh']}")
         return 0
 
     if args.command == "verify":

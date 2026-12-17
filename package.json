@@ -1,8 +1,8 @@
 {
   "name": "gift-waymark",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
-  "description": "Bilingual person-first gift idea catalog, 30-second gift matcher, custom gift cost & effort matrix, and local-first gifting memo",
+  "description": "Bilingual MECE 4-step gifting decision funnel, unified 3x3 gift universe, shortlist de-risk desk, and local-first people archive",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:web": "tsc",

@@ -1,0 +1,83 @@
+name: Gift Idea Submission (3×3 Universe)
+description: Propose a grounded, non-affiliate gift direction for one of the 9 MECE cells
+title: "[Idea]: "
+labels: ["catalog", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for adding to the **3×3 MECE Gift Universe**. Please note:
+        - **No affiliate URLs, SKUs, or merchant links.**
+        - **No gender, zodiac, or job-title stereotypes.**
+  - type: dropdown
+    id: mece_cell
+    attributes:
+      label: MECE 3×3 Cell
+      description: Pick the single best cell for this gift direction.
+      options:
+        - "Everyday · Consumables (物品类 · 消耗享乐)"
+        - "Everyday · Daily Utility (物品类 · 长期日用)"
+        - "Everyday · Hobby Gear (物品类 · 兴趣装备)"
+        - "Custom · Handwritten (定制类 · 手写文字)"
+        - "Custom · Photo & Place (定制类 · 影像地理)"
+        - "Custom · Co-Created (定制类 · 共创作品)"
+        - "Experience · Shows & Museums (体验类 · 观演看展)"
+        - "Experience · Wellness & Spa (体验类 · 放松疗愈)"
+        - "Experience · Dining & Trips (体验类 · 共同饭局与出行)"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Gift Title (ZH / EN)
+      placeholder: "e.g. 高山乌龙小罐茶 / High-Grade Loose-Leaf Oolong (Small Tin)"
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: Budget Range (RMB & USD)
+      placeholder: "e.g. ¥200–¥500 / $30–$80"
+    validations:
+      required: true
+  - type: dropdown
+    id: lead_time
+    attributes:
+      label: Latest Lead Time
+      options:
+        - "Same day (当天可成)"
+        - "2 days (提前 2 天)"
+        - "5 days (提前 5 天)"
+        - "2 weeks+ (提前 2 周+)"
+    validations:
+      required: true
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Personal Effort
+      options:
+        - "Low (低)"
+        - "Medium (中)"
+        - "High (高)"
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Blind-Buy Risk
+      options:
+        - "Safe Blind (闭眼买)"
+        - "Ask First (先确认)"
+        - "Never Guess (禁盲猜)"
+    validations:
+      required: true
+  - type: textarea
+    id: ask_and_pivot
+    attributes:
+      label: Natural 1-Line Confirmation Script & Plan B Pivot
+      description: How can the giver confirm gently without spoiling the surprise, and what should they switch to if owned or declined?
+      placeholder: |
+        Script: ...
+        Plan B: If they already own it or decline -> switch immediately to ...
+    validations:
+      required: true

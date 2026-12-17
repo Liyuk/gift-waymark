@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve docs/ locally, run Playwright v2.0.0 smoke checks across all 4 tabs, capture 1440x900 PNGs, and convert to WebP."""
+"""Serve docs/ locally, run Playwright v2.1.0 smoke checks across all 4 MECE funnel steps, capture 1440x900 PNGs, and convert to WebP."""
 
 from __future__ import annotations
 
@@ -24,7 +24,16 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def main() -> None:
     SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
-    for old_name in ("clue-ledger.png", "clue-ledger.webp", "risk-matrix.png", "risk-matrix.webp"):
+    for old_name in (
+        "clue-ledger.png",
+        "clue-ledger.webp",
+        "risk-matrix.png",
+        "risk-matrix.webp",
+        "quick-matcher.png",
+        "quick-matcher.webp",
+        "custom-cost-matrix.png",
+        "custom-cost-matrix.webp",
+    ):
         old_path = SCREENSHOTS_DIR / old_name
         if old_path.exists():
             old_path.unlink()
@@ -45,58 +54,60 @@ def main() -> None:
             page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
             page.on("console", lambda msg: errors.append(f"console.error: {msg.text}") if msg.type == "error" else None)
 
-            # 1. Hero EN (?tab=catalog&lang=en)
-            page.goto(f"{base_url}?tab=catalog&lang=en", wait_until="networkidle")
+            # 1. Hero EN (?tab=universe&lang=en)
+            page.goto(f"{base_url}?tab=universe&lang=en", wait_until="networkidle")
             page.wait_for_selector(".idea-card")
             card_count = page.locator(".idea-card").count()
-            assert card_count >= 42, f"Expected >= 42 catalog cards, got {card_count}"
+            assert card_count >= 50, f"Expected >= 50 universe cards, got {card_count}"
+            assert page.locator(".mece-cell").count() == 9, "Expected 9 MECE cells"
             page_text_en = page.inner_text("body")
-            assert "44 of 44 ideas" in page_text_en
-            for banned in ("ANTI-FABRICATION", "EPISTEMIC GATES", "UnverifiedGuess", "SharedMemoryAnchor"):
+            assert f"{card_count} of {card_count} ideas" in page_text_en
+            for banned in ("ANTI-FABRICATION", "EPISTEMIC GATES", "UnverifiedGuess", "SharedMemoryAnchor", "Seed = 20261214"):
                 assert banned not in page_text_en, f"Banned jargon appeared in EN UI: {banned}"
             page.screenshot(path=str(SCREENSHOTS_DIR / "hero.png"), full_page=False)
 
-            # Verify catalog filters work interactively
-            page.click('button[data-cat-type="experience"]')
+            # Verify 3x3 MECE cell click & 1-click Shortlist toggle work interactively
+            page.click('button[data-uni-col="handwritten"]')
             page.wait_for_timeout(80)
-            assert page.locator(".idea-card").count() < 15
-            page.click("#catalogResetBtn")
+            assert page.locator(".idea-card").count() == 5
+            first_toggle = page.locator("[data-toggle-shortlist]").first
+            first_toggle.click()
             page.wait_for_timeout(80)
-            assert page.locator(".idea-card").count() >= 42
+            assert "Shortlist · 4" in page.inner_text("#headerShortlistPill")
+            page.click("#universeResetBtn")
+            page.wait_for_timeout(80)
+            assert page.locator(".idea-card").count() >= 50
 
-            # 2. Hero ZH (?tab=catalog&lang=zh)
-            page.goto(f"{base_url}?tab=catalog&lang=zh", wait_until="networkidle")
+            # 2. Hero ZH (?tab=universe&lang=zh)
+            page.goto(f"{base_url}?tab=universe&lang=zh", wait_until="networkidle")
             page.wait_for_selector(".idea-card")
-            assert "显示 44 / 44 个" in page.inner_text("body")
+            zh_count = page.locator(".idea-card").count()
+            assert f"显示 {zh_count} / {zh_count}" in page.inner_text("body")
             page.screenshot(path=str(SCREENSHOTS_DIR / "hero-zh.png"), full_page=False)
 
-            # 3. Quick Gift Matcher ZH (?tab=matcher&lang=zh)
-            page.goto(f"{base_url}?tab=matcher&lang=zh", wait_until="networkidle")
-            page.wait_for_selector(".match-card")
-            assert page.locator(".match-card").count() == 3
-            assert "怎么自然开口确认而不破坏惊喜" in page.inner_text("body")
-            page.screenshot(path=str(SCREENSHOTS_DIR / "quick-matcher.png"), full_page=False)
-
-            # Test toggling a hard limit updates reminders cleanly
-            page.click('button[data-match-limit="no_clutter"]')
+            # 3. Step 1: Set Context ZH (?tab=context&lang=zh)
+            page.goto(f"{base_url}?tab=context&lang=zh", wait_until="networkidle")
+            page.wait_for_selector('button[data-ctx-scenario="48h_emergency"]')
+            page.click('button[data-ctx-scenario="48h_emergency"]')
             page.wait_for_timeout(80)
-            assert "反感占地方的小摆件" in page.inner_text(".matcher-results")
+            assert page.input_value("#ctxDaysInput") == "2"
 
-            # 4. Custom Gift Cost & Effort Matrix ZH (?tab=custom&lang=zh)
-            page.goto(f"{base_url}?tab=custom&lang=zh", wait_until="networkidle")
-            page.wait_for_selector(".custom-card")
-            custom_count = page.locator(".custom-card").count()
-            assert custom_count >= 16, f"Expected >= 16 custom cards, got {custom_count}"
-            page.screenshot(path=str(SCREENSHOTS_DIR / "custom-cost-matrix.png"), full_page=False)
+            # 4. Step 3: Shortlist & De-Risk Desk ZH (?tab=shortlist&lang=zh)
+            page.goto(f"{base_url}?tab=shortlist&lang=zh", wait_until="networkidle")
+            page.wait_for_selector(".shortlist-card")
+            assert page.locator(".shortlist-card").count() >= 2
+            shortlist_body = page.inner_text("body")
+            assert "Plan B 自动兜底" in shortlist_body
+            assert "一句话自然确认话术" in shortlist_body
+            page.screenshot(path=str(SCREENSHOTS_DIR / "shortlist-desk.png"), full_page=False)
 
-            # Test tight days filter flags long-lead custom formats
-            page.click('button[data-custom-days="1"]')
+            # 5. Step 4: Delivery & People Archive ZH (?tab=archive&lang=zh)
+            page.goto(f"{base_url}?tab=archive&lang=zh", wait_until="networkidle")
+            page.wait_for_selector(".delivery-chk-input")
+            page.locator(".delivery-chk-input").first.click()
             page.wait_for_timeout(80)
-            assert "时间不够" in page.inner_text(".custom-grid")
+            assert "交付核对 1 / 6" in page.inner_text("body")
 
-            # 5. People & Gift Memo tab interactive sanity check & local persistence
-            page.goto(f"{base_url}?tab=memo&lang=zh", wait_until="networkidle")
-            page.wait_for_selector("#memoNoteText")
             page.fill("#memoNoteText", "天蝎座女生送玫瑰护手霜")
             page.wait_for_timeout(100)
             memo_body = page.inner_text("#tabContent")
@@ -110,7 +121,7 @@ def main() -> None:
     if errors:
         raise RuntimeError(f"Browser console/page errors detected: {errors}")
 
-    for name in ["hero", "hero-zh", "quick-matcher", "custom-cost-matrix"]:
+    for name in ["hero", "hero-zh", "shortlist-desk"]:
         png = SCREENSHOTS_DIR / f"{name}.png"
         webp = SCREENSHOTS_DIR / f"{name}.webp"
         subprocess.run(["cwebp", "-q", "88", str(png), "-o", str(webp)], check=True)

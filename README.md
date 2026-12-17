@@ -5,46 +5,46 @@
 [![Python 3.12 Stdlib](https://img.shields.io/badge/Python-3.12%20Zero--Dep-3776ab.svg)](./pyproject.toml)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%20Zero--CDN-3178c6.svg)](./tsconfig.json)
 
-**A bilingual (`中文 / EN`), human-first gift guide & local-first memo workbench built to solve the three real pain points of thoughtful gifting:** not knowing *what* actually makes a good gift, not knowing *which* option fits *this* person right now, and not knowing *how much money, lead time, and personal effort* custom gifts really take.
+**A bilingual (`中文 / EN`), person-first 4-step gifting decision funnel & local-first people archive.** Built in a warm editorial stationery aesthetic with zero ads, zero affiliate links, and zero zodiac/gender guesswork.
 
-**[Live Interactive Workbench (GitHub Pages)](https://liyuk.github.io/gift-waymark/)** · **[中文主页 (`?lang=zh`)](https://liyuk.github.io/gift-waymark/?tab=catalog&lang=zh)** · **[中文文档](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Project Story](./docs/PROJECT_STORY.md)** · **[v2.0.0 Release](https://github.com/Liyuk/gift-waymark/releases/tag/v2.0.0)**
+**[Live Interactive Workbench (GitHub Pages)](https://liyuk.github.io/gift-waymark/)** · **[中文工作台 (`?lang=zh`)](https://liyuk.github.io/gift-waymark/?tab=universe&lang=zh)** · **[中文文档](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Project Story](./docs/PROJECT_STORY.md)** · **[v2.1.0 Release](https://github.com/Liyuk/gift-waymark/releases/tag/v2.1.0)**
 
 ---
 
-## What v2.0.0 Solves (4 Bilingual Tabs)
+## The MECE 4-Step Gifting Decision Funnel (`v2.1.0`)
 
-### 1. Gift Idea Catalog (`?tab=catalog&lang=en` / `?tab=catalog&lang=zh`)
-*Solves Pain #1: "I don't even know what kinds of things make good gifts."*  
-Browse **44 concrete, grounded gift directions** across **Everyday Goods** (bouquets, tea, single-origin coffee, snacks, massagers, gold/silver/pearls, Jellycat & museum merch, scarves, plus clear red flags against blind foundation, perfume, camera lenses, rings, and vitamins), **Custom Keepsakes**, and **Shared Experiences** — with instant filters for **Who × Budget × Type × Safety**.
+### Step 1 · Set Context (`?tab=context`)
+Pick a saved recipient from your local archive (or start a custom profile), choose from **8 real scenarios including 4 high-pain situations** — **48h Emergency**, **Early Stage / Ambiguous (No Overstepping)**, **Partner's Parents / Elders**, and **Workplace Farewell / Housewarming / Wedding / Newborn** — then lock in your **Budget Cap**, **Days Left** (hard deadline filter), metal preference, known tastes, and redlines.
 
-![Gift Waymark Gift Idea Catalog (EN)](docs/screenshots/hero.png)
+### Step 2 · Unified 3×3 Gift Universe (`?tab=universe`)
+One strictly **MECE 3×3 taxonomy** merging all everyday objects, custom keepsakes, and shared experiences (**59 deduplicated gift directions**) with zero split cost tables:
+- **Everyday Objects**: `Consumables` · `Daily Utility` · `Hobby Gear`
+- **Custom Keepsakes**: `Handwritten` · `Photo & Place` · `Co-Created Song/Web/Art`
+- **Shared Experiences**: `Shows & Museums` · `Wellness & Spa` · `Dining & Trips`
 
-![Gift Waymark 礼物灵感库 (中文)](docs/screenshots/hero-zh.png)
+Every single card uniformly displays **4 hard decision metrics** (**Budget Range** · **Latest Lead Time** · **Effort Level** · **Blind-Buy Risk**: `Safe Blind` / `Ask First` / `Never Guess`) plus a **1-click Add to Shortlist** toggle.
 
-### 2. 30-Second Quick Gift Matcher (`?tab=matcher&lang=zh`)
-*Solves Pain #2: "I don't know what fits this specific person best."*  
-Pick a saved person or custom relationship, set budget and days left, choose what fits right now (*Practical everyday* / *Meaningful keepsake* / *Lacks nothing — shared time*), and tap known preferences & hard limits. Instantly outputs **3 clear directions (Everyday / Custom / Experience)** with plain-language **why it fits**, **how to ask naturally without spoiling the surprise**, and a **short, non-cringey card note draft**.
+![Gift Waymark Unified 3×3 Gift Universe (EN)](docs/screenshots/hero.png)
 
-![Gift Waymark 30-Second Quick Gift Matcher](docs/screenshots/quick-matcher.png)
+![Gift Waymark 统一 3×3 礼物宇宙 (中文)](docs/screenshots/hero-zh.png)
 
-### 3. Custom Gift Cost & Effort Matrix (`?tab=custom&lang=zh`)
-*Solves Pain #3: "I want to make something personal, but don't know the options, cost, lead time, or effort."*  
-Filter **17 custom gift formats** — from same-day postcards, letters, ticket-stub pages, AI-melody + hand-written songs, and vibe-coded mini websites (`¥0–¥150` / `$0–$22`) to low-sugar birthday cakes, birth-date newspapers, curated short photo albums, shared-city puzzles, pet portraits, oil paintings, and custom-motif jewelry (`¥300–¥1,200` / `$45–$180`, `3+ weeks`) — with live **"Days Left × Budget × Effort × Materials"** filtering and honest pitfall warnings.
+### Step 3 · Shortlist & De-Risk Desk (`?tab=shortlist`)
+Pre-seeded with context-matched candidates (and updated live as you toggle items in Step 2). Compare candidates side by side across **Budget Fit**, **Deadline Feasibility**, **Personal Effort**, **Missing Info & Redlines**, a **Copyable 1-Line Natural Confirmation Script**, an **Automatic Plan B Pivot** (*"If they already own it or decline → switch immediately to..."*), and a **Short, Honest Card Note Draft**.
 
-![Gift Waymark Custom Gift Cost & Effort Matrix](docs/screenshots/custom-cost-matrix.png)
+![Gift Waymark Shortlist & De-Risk Desk](docs/screenshots/shortlist-desk.png)
 
-### 4. Local-First People & Gift Memo (`?tab=memo`)
-Save everyday clues (*gold vs. silver, shoe size, dislikes, allergies, what you gave last year and how they reacted*) right in `localStorage` with 1-click JSON backup export, seeded with 5 realistic demo people. Quiet background checks warn gently against repeat misses and zodiac/gender/job-title guesswork.
+### Step 4 · Delivery Checklist & People Archive (`?tab=archive`)
+Complete a 6-item pre-gifting delivery checklist (remove price tags, keep exchange receipt, leave reschedule/opt-out room, check transit weight & weather), **1-click log your chosen gift into your local People Archive** (`localStorage` + JSON export), and prevent next-year repeats with quiet background anti-stereotype & past-miss reminders.
 
 ---
 
 ## Why This Exists
 
-Grounded in Liyuk's essay [`gifting-question-framework`](https://liyuk.com/writing/2025/02/gifting-question-framework/) (*"送礼不是选商品：一套理解关系的提问框架"*), `gift-waymark` keeps three practical human rules front and center without any robotic jargon or affiliate shopping links:
+Grounded in Liyuk's essay [`gifting-question-framework`](https://liyuk.com/writing/2025/02/gifting-question-framework/) (*"送礼不是选商品：一套理解关系的提问框架"*), `gift-waymark` keeps three practical human rules front and center:
 
 1. **Person first, category second**: Look at what they actually wear, drink, enjoy, or avoid — never guess from horoscopes, gender buckets, job titles, or price tags.
 2. **Confirm before you gamble**: For high-miss categories (foundation shade, perfume, rings, camera lenses, vitamins, non-refundable tickets), use a casual question instead of turning a wrong guess into a rapport test.
-3. **Three distinct tracks**: **Everyday** solves daily utility without bloated gift baskets; **Custom** carries real two-person context (or stays an honest handwritten card when none exists); **Experience** shares unhurried time when they lack nothing, always leaving room to reschedule or say "no."
+3. **Always carry a Plan B**: Every recommendation pairs a natural check script with an immediate fallback if they already own it, decline, or the deadline tightens.
 
 ---
 
@@ -56,19 +56,22 @@ Zero Python `pip` dependencies (Python `>=3.12` stdlib only); Node `24` + single
 git clone https://github.com/Liyuk/gift-waymark.git
 cd gift-waymark
 
-# 1. Run Python unit & integration tests (19 tests)
+# 1. Run Python unit & integration tests
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 
-# 2. Browse catalog, custom cost matrix, quick matcher, and invariant checks via CLI
-PYTHONPATH=src python3 -m gift_waymark catalog --who partner
-PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
-PYTHONPATH=src python3 -m gift_waymark match --who friend --fit experience
-PYTHONPATH=src python3 -m gift_waymark verify
+# 2. Optional: install editable `waymark` CLI
+pip install -e . --no-build-isolation --no-deps
+waymark --help
+waymark verify
 
-# 3. Run local Read + Proposal-Only MCP stdio server
+# 3. Explore the 3x3 universe & scenario matcher via CLI
+PYTHONPATH=src python3 -m gift_waymark catalog --col consumables --scenario 48h_emergency
+PYTHONPATH=src python3 -m gift_waymark match --who friend --scenario early_ambiguous
+
+# 4. Run local Read + Proposal-Only MCP stdio server
 PYTHONPATH=src python3 -m gift_waymark mcp
 
-# 4. Typecheck strict TypeScript & rebuild standalone zero-CDN docs/index.html
+# 5. Typecheck strict TypeScript & rebuild standalone zero-CDN docs/index.html
 npm ci
 npm run typecheck
 npm run build:demo
@@ -86,6 +89,11 @@ Full verified comparison matrix lives in [`docs/COMPETITIVE_LANDSCAPE.md`](./doc
 - **Professionals needing automated LinkedIn/Gmail/WhatsApp contact sync across thousands of contacts**: Use **Dex**, **Mesh**, or **Monica**.
 
 ---
+
+## Contributing & Security
+
+- Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before submitting PRs or new gift directions to the 3×3 MECE universe.
+- See [`SECURITY.md`](./SECURITY.md) for local-first privacy boundaries and vulnerability reporting.
 
 ## License
 
