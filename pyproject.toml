@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gift-waymark"
-version = "2.1.0"
-description = "Bilingual MECE 4-step gifting decision workbench, unified 3x3 gift universe, shortlist de-risk desk, and local-first people archive."
+version = "2.2.0"
+description = "Bilingual MECE 4-step gifting decision workbench, unified 4x3 (12-cell) gift universe, shortlist de-risk desk, and local-first people archive."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

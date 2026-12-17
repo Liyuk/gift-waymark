@@ -657,7 +657,7 @@ def build_demo_bundle(seed: int = DEMO_SEED) -> dict[str, Any]:
         return {
             "meta": {
                 "project": "gift-waymark",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "seed": seed,
                 "reference_date": REFERENCE_DATE,
                 "recipient_count": len(recipients),

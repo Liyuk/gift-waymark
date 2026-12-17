@@ -2,6 +2,20 @@
 
 All notable changes to `gift-waymark` will be documented in this file.
 
+## [2.2.0] - 2026-12-17
+
+### Changed — Complete 4×3 (12-Cell) MECE Gift Universe (`114` Deduplicated Ideas) & Recipient-Group Filters
+- **Refactored 3×3 (`59` items) into a Complete 4×3 (`12`-cell, `114`-item) MECE Gift Taxonomy (`src/gift_waymark/catalog.py`)**:
+  - **Row 1 · `consumables_care` (`32` items)**: `food_tea_drink` (食品茶酒 · 12), `flowers_scent` (鲜花绿植与香氛 · 8), `beauty_wellness` (美妆个护与健康仪器 · 12).
+  - **Row 2 · `durable_gear` (`33` items)**: `home_kitchen` (家居软装与厨房小家电 · 9), `wear_jewelry` (服饰鞋包与珠宝配饰 · 10), `tech_hobby_special` (数码办公、兴趣文创与专项人群 · 14, including pets, kids' enrichment & new-parent relief).
+  - **Row 3 · `custom_keepsake` (`25` items)**: `handwritten_dates` (手写纸品与时间锚点 · 8), `photo_place_object` (影像地理与专属器物 · 10), `cocreate_ritual` (共创作品与仪式定制 · 7).
+  - **Row 4 · `experience_voucher` (`24` items)**: `shows_culture` (观演看展与艺文活动 · 7), `wellness_workshops` (疗愈放松、运动与手作课 · 7), `dining_service_cards` (饭局出行、生活代劳与自由权益 · 10, including home deep-cleaning, meal relief, annual checkups/detailing, memberships, gift cards & charity sponsorships).
+- **Web UI & Filtering Upgrade (`web/src/`)**:
+  - Updated Tab 2 (`?tab=universe`) to render the interactive **4×3 (12-cell) MECE Gift Matrix** with live row totals and cell counts summing strictly to `114`.
+  - Added **Recipient-Group filter pills** (`全部对象 / 伴侣 / 朋友 / 父母长辈 / 职场同事 / 新手爸妈与宠物主`) alongside Budget, Risk, Deadline (`Fits Xd`), Scenario, and Search.
+  - Updated tag-driven redline conflict detection (`engine.ts`) and CLI `catalog --who special` support (`cli.py`).
+- **Tests & Verification**: Added strict MECE integrity tests in `tests/test_gift_waymark.py` enforcing zero duplicate IDs, zero duplicate ZH/EN titles, exact 4×3 row/column mapping, `>= 6` items in every cell, and `>= 110` total items.
+
 ## [2.1.0] - 2026-12-17
 
 ### Changed — MECE 4-Step Gifting Decision Funnel & Warm Editorial Stationery Redesign

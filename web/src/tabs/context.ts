@@ -32,7 +32,7 @@ function renderContextTab(state: WorkbenchState): string {
       <div class="card-header" style="margin-bottom:4px;">
         <div>
           <h2 class="card-title">${t(lang, "Step 1 · 先划清边界，再看具体礼物", "Step 1 · Set Context & Boundaries First")}</h2>
-          <p class="card-subtitle">${t(lang, "把时间底线、预算上限、已知偏好和不能踩的雷一次定好，后面的 3×3 礼物宇宙与对比排雷台会实时同步", "Lock in deadline, budget cap, preferences, and redlines here — Step 2 & Step 3 adapt automatically")}</p>
+          <p class="card-subtitle">${t(lang, "把时间底线、预算上限、已知偏好和不能踩的雷一次定好，后面的 4×3 礼物宇宙与对比排雷台会实时同步", "Lock in deadline, budget cap, preferences, and redlines here — Step 2 & Step 3 adapt automatically")}</p>
         </div>
         ${badge(t(lang, `当前有 ${feasibleCount} 个方向完全契合`, `${feasibleCount} ideas fit cleanly right now`), "green")}
       </div>
@@ -160,7 +160,7 @@ function renderContextTab(state: WorkbenchState): string {
         </div>
 
         <div class="step-block">
-          <div class="step-title"><span class="step-num">6</span> ${t(lang, "红线与避坑项（自动在 3×3 宇宙与排雷台标红）", "Hard Redlines (Flagged automatically in Step 2 & 3)")}</div>
+          <div class="step-title"><span class="step-num">6</span> ${t(lang, "红线与避坑项（自动在 4×3 宇宙与排雷台标红）", "Hard Redlines (Flagged automatically in Step 2 & 3)")}</div>
           <div class="pill-bar">
             ${HARD_LIMIT_OPTIONS.map((l) => {
               const on = context.hardLimits.includes(l.id);
@@ -179,7 +179,7 @@ function renderContextTab(state: WorkbenchState): string {
             )}
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="action-btn" data-go-tab="universe">${t(lang, `进入 Step 2 · 3×3 礼物宇宙 (${feasibleCount} 个契合) →`, `Step 2 · Browse 3×3 Universe (${feasibleCount} fit) →`)}</button>
+            <button type="button" class="action-btn" data-go-tab="universe">${t(lang, `进入 Step 2 · 4×3 礼物宇宙 (${feasibleCount} 个契合) →`, `Step 2 · Browse 4×3 Universe (${feasibleCount} fit) →`)}</button>
             <button type="button" class="action-btn secondary" data-go-tab="shortlist">${t(lang, `直接看 Step 3 · 对比排雷台 (${state.shortlistIds.length}) →`, `Step 3 · Shortlist Desk (${state.shortlistIds.length}) →`)}</button>
           </div>
         </div>

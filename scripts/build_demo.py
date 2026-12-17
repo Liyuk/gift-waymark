@@ -75,16 +75,17 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
     themes_css = (WEB_DIR / "themes.css").read_text(encoding="utf-8")
     js_bundle = "\n\n".join((COMPILED_DIR / rel).read_text(encoding="utf-8") for rel in JS_ORDER)
 
+    catalog_count = bundle["meta"]["catalog_count"]
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Gift Waymark · 4-Step Gifting Funnel &amp; 3×3 Gift Universe</title>
+<title>Gift Waymark · 4-Step Gifting Funnel &amp; 4×3 Gift Universe</title>
 <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}" />
-<meta name="description" content="Bilingual person-first 4-step gifting decision funnel: Set Context, Unified 3x3 Gift Universe (59 ideas), Shortlist &amp; De-Risk Desk with Plan B pivots, and Delivery &amp; People Archive." />
+<meta name="description" content="Bilingual person-first 4-step gifting decision funnel: Set Context, Unified 4x3 Gift Universe ({catalog_count} ideas), Shortlist &amp; De-Risk Desk with Plan B pivots, and Delivery &amp; People Archive." />
 <meta property="og:title" content="Gift Waymark · 4-Step Gifting Decision Funnel" />
-<meta property="og:description" content="Set boundaries first, explore one calm 3x3 gift universe, compare candidates with natural scripts &amp; Plan B pivots, and keep a local people archive." />
+<meta property="og:description" content="Set boundaries first, explore one calm 4x3 (12-cell) gift universe, compare candidates with natural scripts &amp; Plan B pivots, and keep a local people archive." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://liyuk.github.io/gift-waymark/" />
 <style>
@@ -97,7 +98,7 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
   <div class="header-top">
     <div class="header-title">
       <h1 id="headerTitleText">Gift Waymark</h1>
-      <p id="headerSubtitleText">Set boundaries first, then pick a thoughtful fit from one calm 3×3 gift universe</p>
+      <p id="headerSubtitleText">Set boundaries first, then pick a thoughtful fit from one calm 4×3 gift universe</p>
     </div>
     <div class="header-controls">
       <button type="button" id="headerShortlistPill" class="shortlist-pill-btn">Shortlist · 3</button>
@@ -121,7 +122,7 @@ def build_demo(seed: int = DEMO_SEED) -> tuple[Path, Path]:
   </div>
   <nav class="tabs" role="tablist" aria-label="Gift Waymark Steps">
     <button type="button" class="tab-btn" role="tab" data-tab="context" aria-selected="false">01 · Set Context</button>
-    <button type="button" class="tab-btn active" role="tab" data-tab="universe" aria-selected="true">02 · 3×3 Gift Universe</button>
+    <button type="button" class="tab-btn active" role="tab" data-tab="universe" aria-selected="true">02 · 4×3 Gift Universe</button>
     <button type="button" class="tab-btn" role="tab" data-tab="shortlist" aria-selected="false">03 · Shortlist Desk</button>
     <button type="button" class="tab-btn" role="tab" data-tab="archive" aria-selected="false">04 · Delivery &amp; Archive</button>
   </nav>

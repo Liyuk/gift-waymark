@@ -18,13 +18,13 @@ function renderShortlistTab(state: WorkbenchState): string {
         </div>
         <div class="pill-bar">
           <button type="button" id="shortlistDefaultsBtn" class="action-btn secondary">${t(lang, "恢复当前情境默认推荐", "Reset to Context Defaults")}</button>
-          <button type="button" class="action-btn" data-go-tab="universe">${t(lang, "＋ 去 3×3 宇宙挑更多", "+ Pick More in Universe")}</button>
+          <button type="button" class="action-btn" data-go-tab="universe">${t(lang, "＋ 去 4×3 宇宙挑更多", "+ Pick More in Universe")}</button>
         </div>
       </div>
 
       ${
         evals.length === 0
-          ? `<div class="callout warn">${t(lang, "对比台暂时是空的：点击上方「恢复当前情境默认推荐」或去 3×3 礼物宇宙点选候选礼物。", "Your shortlist is empty — click Reset to Context Defaults or add candidates from Step 2.")}</div>`
+          ? `<div class="callout warn">${t(lang, "对比台暂时是空的：点击上方「恢复当前情境默认推荐」或去 4×3 礼物宇宙点选候选礼物。", "Your shortlist is empty — click Reset to Context Defaults or add candidates from Step 2.")}</div>`
           : `<div class="compare-table-wrap">
               <table class="compare-table">
                 <thead>

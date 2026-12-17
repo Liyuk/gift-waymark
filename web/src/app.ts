@@ -72,6 +72,7 @@ function createInitialState(bundle: DemoBundle): WorkbenchState {
     context: baseCtx,
     universeRow: "all",
     universeCol: "all",
+    universeWho: "all",
     universeBudget: "all",
     universeTimelineOnly: false,
     universeScenarioOnly: false,
@@ -131,8 +132,8 @@ function updateHeaderChrome(): void {
   if (subEl) {
     subEl.textContent = t(
       lang,
-      "先看人划边界，再从 3×3 礼物宇宙挑出少而稳的方案",
-      "Set boundaries first, then pick a thoughtful fit from one calm 3×3 gift universe",
+      "先看人划边界，再从 4×3 礼物宇宙挑出少而稳的方案",
+      "Set boundaries first, then pick a thoughtful fit from one calm 4×3 gift universe",
     );
   }
   if (shortlistBtn) {
@@ -163,7 +164,7 @@ function updateHeaderChrome(): void {
 
   const tabLabels: Record<TabId, string> = {
     context: t(lang, "01 · 划边界", "01 · Set Context"),
-    universe: t(lang, "02 · 3×3 礼物宇宙", "02 · 3×3 Gift Universe"),
+    universe: t(lang, "02 · 4×3 礼物宇宙", "02 · 4×3 Gift Universe"),
     shortlist: t(lang, `03 · 对比排雷台 (${shortlistIds.length})`, `03 · Shortlist Desk (${shortlistIds.length})`),
     archive: t(lang, "04 · 交付与档案", "04 · Delivery & Archive"),
   };
@@ -388,7 +389,7 @@ function bindDynamicHandlers(): void {
     });
   });
 
-  // --- Step 2: 3x3 Gift Universe ---
+  // --- Step 2: 4x3 Gift Universe ---
   document.querySelectorAll<HTMLButtonElement>("[data-uni-row]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const row = btn.dataset.uniRow as WorkbenchState["universeRow"];
@@ -409,6 +410,13 @@ function bindDynamicHandlers(): void {
         appState.universeCol = colId;
         appState.universeRow = colMeta ? colMeta.row : "all";
       }
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-uni-who]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appState.universeWho = btn.dataset.uniWho as UniverseWhoFilter;
       renderApp();
     });
   });
@@ -458,6 +466,7 @@ function bindDynamicHandlers(): void {
     uniReset.addEventListener("click", () => {
       appState.universeRow = "all";
       appState.universeCol = "all";
+      appState.universeWho = "all";
       appState.universeBudget = "all";
       appState.universeTimelineOnly = false;
       appState.universeScenarioOnly = false;

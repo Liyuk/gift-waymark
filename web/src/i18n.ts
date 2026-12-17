@@ -18,9 +18,10 @@ const BUDGET_LABELS: Record<BudgetTier, { zh: string; en: string; capRmb: number
 };
 
 const ROW_LABELS: Record<UniverseRowId, { zh: string; en: string }> = {
-  everyday: { zh: "物品类", en: "Everyday Objects" },
-  custom: { zh: "定制纪念类", en: "Custom Keepsakes" },
-  experience: { zh: "体验时间类", en: "Shared Experiences" },
+  consumables_care: { zh: "消耗享乐与个护", en: "Consumables & Care" },
+  durable_gear: { zh: "长期器物与装备", en: "Durable & Gear" },
+  custom_keepsake: { zh: "专属定制与共创", en: "Custom & Co-Create" },
+  experience_voucher: { zh: "体验与生活服务", en: "Experiences & Cards" },
 };
 
 const RISK_LABELS: Record<RiskTier, { zh: string; en: string; tone: "green" | "amber" | "red" }> = {

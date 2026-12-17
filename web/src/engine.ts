@@ -383,7 +383,7 @@ function ideaConflictsWithContext(lang: Lang, idea: GiftIdea, ctx: ContextState)
   if (limitSet.has("fragrance_sensitive") && (idea.tags.includes("fragrance_sensitive") || idea.id === "GI-01")) {
     conflicts.push(t(lang, "对方怕香精或花粉敏感，买前需避开浓香或改送无香款。", "Fragrance/pollen sensitivity set — skip scents or lilies."));
   }
-  if (limitSet.has("no_clutter") && (idea.id === "GI-18" || idea.id === "GI-51" || idea.id === "GI-52" || idea.id === "GI-56")) {
+  if (limitSet.has("no_clutter") && idea.tags.includes("clutter_risk")) {
     conflicts.push(t(lang, "对方反感占桌面或墙面的摆件，优先考虑消耗品或薄页/体验。", "Minimalist redline: avoid shelf figurines or wall frames."));
   }
   if (limitSet.has("low_sugar") && (idea.tags.includes("sugar_check") || idea.id === "GI-14")) {
@@ -395,15 +395,13 @@ function ideaConflictsWithContext(lang: Lang, idea: GiftIdea, ctx: ContextState)
   if ((limitSet.has("workplace_cap") || ctx.relationship === "mentor" || ctx.relationship === "colleague") && idea.min_rmb > 350) {
     conflicts.push(t(lang, "可能超出职场礼仪限额（约 ¥350 / $50），建议控制在轻巧消耗品。", "May exceed workplace gift cap (~$50 / ¥350)."));
   }
-  if (ctx.scenario === "early_ambiguous" && (idea.id === "GI-17" || idea.id === "GI-03" || idea.min_rmb >= 600)) {
+  if (ctx.scenario === "early_ambiguous" && (idea.tags.includes("high_commitment") || idea.id === "GI-17" || idea.id === "GI-03" || idea.min_rmb >= 600)) {
     conflicts.push(t(lang, "刚认识 / 暧昧期送高承诺或高价礼物容易造成压力，建议降级为轻巧方案。", "High-commitment or high-price gift risks overstepping in early stages."));
   }
-  if (idea.gift_type === "custom" && !ctx.hasSharedMemory && ["GI-29", "GI-32", "GI-33", "GI-35", "GI-36", "GI-51", "GI-52", "GI-53", "GI-54", "GI-55", "GI-56"].includes(idea.id)) {
+  if (idea.gift_type === "custom_keepsake" && !ctx.hasSharedMemory && idea.tags.includes("needs_shared_memory")) {
     conflicts.push(t(lang, "暂无共同私密回忆素材，建议先选「认真手写信/明信片」避免硬凹煽情。", "No shared memories marked yet — use a sincere letter or postcard instead."));
   }
-  if (ctx.metalPref === "gold" && idea.id === "GI-15") {
-    // gentle confirmation only, not conflict
-  } else if (ctx.metalPref === "none" && (idea.id === "GI-15" || idea.id === "GI-16" || idea.id === "GI-17" || idea.id === "GI-34")) {
+  if (ctx.metalPref === "none" && idea.tags.includes("jewelry")) {
     conflicts.push(t(lang, "对方平时不戴首饰，建议换成日用好物或体验。", "Marked as rarely wearing jewelry — consider daily utility or experiences."));
   }
   return conflicts;
@@ -419,6 +417,16 @@ function filterUniverseIdeas(state: WorkbenchState): GiftIdea[] {
     if (state.universeRisk !== "all" && item.risk_tier !== state.universeRisk) return false;
     if (state.universeTimelineOnly && item.lead_days > context.daysLeft) return false;
     if (state.universeScenarioOnly && !item.scenarios.includes(context.scenario)) return false;
+
+    if (state.universeWho !== "all") {
+      if (state.universeWho === "colleague") {
+        if (!item.who.includes("colleague") && !item.who.includes("mentor")) return false;
+      } else if (state.universeWho === "special") {
+        if (!item.tags.some((tag) => tag === "pets" || tag === "kids" || tag === "new_parents")) return false;
+      } else if (!item.who.includes(state.universeWho)) {
+        return false;
+      }
+    }
 
     if (state.universeBudget === "within_context") {
       if (item.min_rmb > context.budgetCapRmb) return false;
@@ -455,9 +463,8 @@ function computeDefaultShortlist(state: WorkbenchState): string[] {
 
   // High-pain scenario defaults first
   if (context.scenario === "48h_emergency") {
-    everydayId = isWorkplace || context.budgetCapRmb <= 200 ? "GI-44" : "GI-46";
-    if (isLowSugar) everydayId = "GI-10";
-    customId = context.hasSharedMemory && !isWorkplace ? "GI-29" : "GI-28";
+    everydayId = isWorkplace || isLowSugar ? "GI-10" : context.budgetCapRmb <= 200 ? "GI-07" : "GI-46";
+    customId = context.hasSharedMemory && !isWorkplace ? "GI-29" : "GI-44";
     expId = isWorkplace ? "GI-43" : "GI-38";
   } else if (context.scenario === "early_ambiguous") {
     everydayId = prefSet.has("tea_coffee") ? "GI-10" : "GI-48";
@@ -468,14 +475,14 @@ function computeDefaultShortlist(state: WorkbenchState): string[] {
     customId = "GI-28";
     expId = "GI-41";
   } else if (context.scenario === "workplace_milestone") {
-    everydayId = context.relationship in { mentor: 1, colleague: 1 } ? "GI-10" : "GI-46";
-    if (isMinimalist) everydayId = "GI-44";
+    everydayId = context.relationship === "mentor" || context.relationship === "colleague" ? "GI-10" : "GI-46";
+    if (isMinimalist) everydayId = "GI-10";
     customId = "GI-28";
     expId = context.relationship === "mentor" || context.relationship === "colleague" ? "GI-43" : "GI-59";
   } else {
     // Classic Birthday / Anniversary / Holiday / Thank-You
     if (isWorkplace) {
-      everydayId = prefSet.has("tea_coffee") ? (context.relationship === "mentor" ? "GI-09" : "GI-10") : "GI-44";
+      everydayId = prefSet.has("tea_coffee") ? (context.relationship === "mentor" ? "GI-09" : "GI-10") : "GI-64";
     } else if (context.relationship === "parents") {
       everydayId = prefSet.has("tea_coffee") && isMinimalist ? "GI-09" : !isMinimalist ? "GI-12" : "GI-45";
     } else if ((prefSet.has("wears_gold") || prefSet.has("wears_silver") || context.metalPref === "gold" || context.metalPref === "silver") && context.metalPref !== "none") {
@@ -483,7 +490,7 @@ function computeDefaultShortlist(state: WorkbenchState): string[] {
     } else if (prefSet.has("tea_coffee")) {
       everydayId = context.budgetCapRmb <= 200 ? "GI-21" : "GI-09";
     } else if (prefSet.has("likes_makeup") && context.relationship === "partner" && !isFragranceSensitive) {
-      everydayId = "GI-06";
+      everydayId = "GI-04";
     } else if (prefSet.has("likes_plush_cute") && !isMinimalist) {
       everydayId = "GI-18";
     } else if (isMinimalist) {

@@ -378,28 +378,60 @@ class MCPAndCLITests(unittest.TestCase):
 
 
 class CatalogMatcherAndDeAITests(unittest.TestCase):
-    def test_catalog_has_50_plus_mece_3x3_items_and_zero_fake_urls(self) -> None:
+    def test_catalog_has_110_plus_mece_4x3_items_and_zero_fake_urls(self) -> None:
+        from collections import Counter
         from gift_waymark.catalog import SCENARIO_CATALOG, UNIVERSE_COLS, UNIVERSE_ROWS
 
-        self.assertGreaterEqual(len(GIFT_IDEA_CATALOG), 50)
-        self.assertEqual(len(UNIVERSE_ROWS), 3)
-        self.assertEqual(len(UNIVERSE_COLS), 9)
+        self.assertGreaterEqual(len(GIFT_IDEA_CATALOG), 110)
+        self.assertLessEqual(len(GIFT_IDEA_CATALOG), 118)
+        self.assertEqual(len(UNIVERSE_ROWS), 4)
+        self.assertEqual(len(UNIVERSE_COLS), 12)
         self.assertEqual(len(SCENARIO_CATALOG), 8)
 
+        expected_rows = {
+            "consumables_care",
+            "durable_gear",
+            "custom_keepsake",
+            "experience_voucher",
+        }
         gift_types = {item.gift_type for item in GIFT_IDEA_CATALOG}
-        self.assertEqual(gift_types, {"everyday", "custom", "experience"})
+        self.assertEqual(gift_types, expected_rows)
+        self.assertEqual({r["id"] for r in UNIVERSE_ROWS}, expected_rows)
+
+        col_to_row = {c["id"]: c["row"] for c in UNIVERSE_COLS}
         cols = {item.col for item in GIFT_IDEA_CATALOG}
-        self.assertEqual(cols, {c["id"] for c in UNIVERSE_COLS})
+        self.assertEqual(cols, set(col_to_row.keys()))
+
         whos = {w for item in GIFT_IDEA_CATALOG for w in item.who}
         self.assertEqual(whos, {"partner", "friend", "parents", "mentor", "colleague"})
 
         seen_ids: set[str] = set()
+        seen_titles_zh: set[str] = set()
+        seen_titles_en: set[str] = set()
+        cell_counts: Counter[str] = Counter()
+
         for item in GIFT_IDEA_CATALOG:
             self.assertNotIn(item.id, seen_ids, f"Duplicate ID: {item.id}")
             seen_ids.add(item.id)
+
+            self.assertNotIn(item.title_zh, seen_titles_zh, f"Duplicate Chinese title: {item.title_zh}")
+            seen_titles_zh.add(item.title_zh)
+
+            self.assertNotIn(item.title_en, seen_titles_en, f"Duplicate English title: {item.title_en}")
+            seen_titles_en.add(item.title_en)
+
+            self.assertIn(item.col, col_to_row, f"Unknown column {item.col} on {item.id}")
+            self.assertEqual(
+                col_to_row[item.col],
+                item.gift_type,
+                f"MECE row/col mismatch on {item.id}: {item.col} belongs to {col_to_row[item.col]}, got {item.gift_type}",
+            )
+            cell_counts[item.col] += 1
+
             self.assertTrue(item.title_zh and item.title_en)
             self.assertTrue(item.advice_zh and item.advice_en)
             self.assertTrue(item.ask_script_zh and item.ask_script_en)
+            self.assertTrue(item.card_snippet_zh and item.card_snippet_en)
             self.assertTrue(item.pivot_zh and item.pivot_en)
             self.assertTrue(item.missing_info_zh and item.missing_info_en)
             self.assertIn(item.risk_tier, {"safe_blind", "ask_first", "never_guess"})
@@ -408,6 +440,15 @@ class CatalogMatcherAndDeAITests(unittest.TestCase):
             assert_no_fabricated_commerce(
                 f"{item.title_en} {item.advice_en} {item.ask_script_en} {item.card_snippet_en} {item.pivot_en}"
             )
+
+        for col_meta in UNIVERSE_COLS:
+            cid = col_meta["id"]
+            self.assertGreaterEqual(
+                cell_counts[cid],
+                6,
+                f"MECE cell {cid} has fewer than 6 items ({cell_counts[cid]})",
+            )
+        self.assertEqual(sum(cell_counts.values()), len(GIFT_IDEA_CATALOG))
 
     def test_custom_cost_effort_matrix_has_16_plus_formats_and_deadline_filter(self) -> None:
         self.assertGreaterEqual(len(CUSTOM_FORMAT_MATRIX), 16)
@@ -455,8 +496,9 @@ class CatalogMatcherAndDeAITests(unittest.TestCase):
         custom_card = [c for c in mentor_res["recommendations"] if c["track"] == "custom"][0]
         self.assertEqual(custom_card["idea_id"], "GI-28")
 
-    def test_cli_v21_subcommands_and_de_ai_html_contract(self) -> None:
-        self.assertEqual(cli_main(["catalog", "--who", "partner", "--col", "consumables"]), 0)
+    def test_cli_v22_subcommands_and_de_ai_html_contract(self) -> None:
+        self.assertEqual(cli_main(["catalog", "--who", "partner", "--col", "food_tea_drink"]), 0)
+        self.assertEqual(cli_main(["catalog", "--who", "special"]), 0)
         self.assertEqual(cli_main(["catalog", "--scenario", "48h_emergency"]), 0)
         self.assertEqual(cli_main(["custom-matrix", "--days", "5", "--max-rmb", "300"]), 0)
         self.assertEqual(cli_main(["match", "--who", "friend", "--scenario", "early_ambiguous"]), 0)

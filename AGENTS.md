@@ -37,8 +37,9 @@ PYTHONPATH=src python3 -m gift_waymark lint "Scorpio female"
 npm run typecheck
 npm run build:demo
 
-# 5. Browse v2.1.0 3x3 universe, custom cost matrix & scenario matcher
-PYTHONPATH=src python3 -m gift_waymark catalog --who partner --col consumables
+# 5. Browse v2.2.0 4x3 universe, custom cost matrix & scenario matcher
+PYTHONPATH=src python3 -m gift_waymark catalog --who partner --col food_tea_drink
+PYTHONPATH=src python3 -m gift_waymark catalog --who special
 PYTHONPATH=src python3 -m gift_waymark catalog --scenario 48h_emergency
 PYTHONPATH=src python3 -m gift_waymark custom-matrix --days 5 --max-rmb 300
 PYTHONPATH=src python3 -m gift_waymark match --who friend --scenario early_ambiguous

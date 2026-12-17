@@ -1,8 +1,8 @@
 {
   "name": "gift-waymark",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
-  "description": "Bilingual MECE 4-step gifting decision funnel, unified 3x3 gift universe, shortlist de-risk desk, and local-first people archive",
+  "description": "Bilingual MECE 4-step gifting decision funnel, unified 4x3 (12-cell) gift universe, shortlist de-risk desk, and local-first people archive",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:web": "tsc",

@@ -9,13 +9,14 @@ Thank you for helping make `gift-waymark` a calmer, sharper, person-first giftin
 3. **Zero Python runtime dependencies & zero CDN**: `src/gift_waymark/` must stay 100% Python `>=3.12` stdlib (`dependencies = []` in `pyproject.toml`), and `docs/index.html` must remain completely self-contained with zero external `<script>` or `<link>` URLs.
 4. **Keep Python & TypeScript aligned**: When adding or editing items in `src/gift_waymark/catalog.py`, rebuild `docs/demo_bundle.json` and `docs/index.html` with `npm run build:demo`.
 
-## Adding a Gift Idea to the 3×3 MECE Universe
+## Adding a Gift Idea to the 4×3 (12-Cell) MECE Universe
 
 Every entry in `GIFT_IDEA_CATALOG` belongs to **one** row and **one** MECE column:
 
-- **Everyday Objects (`everyday`)**: `consumables` · `daily_utility` · `hobby_gear`
-- **Custom Keepsakes (`custom`)**: `handwritten` · `photo_place` · `co_created`
-- **Shared Experiences (`experience`)**: `shows_museums` · `wellness_spa` · `dining_trips`
+- **Consumables, Scent & Personal Care (`consumables_care`)**: `food_tea_drink` · `flowers_scent` · `beauty_wellness`
+- **Durable Objects, Wear & Gear (`durable_gear`)**: `home_kitchen` · `wear_jewelry` · `tech_hobby_special`
+- **Custom Keepsakes & Co-Creation (`custom_keepsake`)**: `handwritten_dates` · `photo_place_object` · `cocreate_ritual`
+- **Experiences, Services & Vouchers (`experience_voucher`)**: `shows_culture` · `wellness_workshops` · `dining_service_cards`
 
 And must define all 4 hard decision metrics + practical scripts in both Chinese and English:
 - Budget range (`budget_rmb`, `budget_usd`, `min_rmb`, `max_rmb`, `budget_tier`)

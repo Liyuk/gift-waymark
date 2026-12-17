@@ -177,10 +177,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("mcp", help="Run Read + Proposal-Only local MCP stdio JSON-RPC server")
 
-    p_cat = sub.add_parser("catalog", help="Browse the unified 3x3 MECE gift universe (59 items)")
-    p_cat.add_argument("--who", default="all", help="Filter by recipient group (partner, friend, parents, mentor, colleague)")
-    p_cat.add_argument("--type", default="all", help="Filter by row (everyday, custom, experience)")
-    p_cat.add_argument("--col", default="all", help="Filter by MECE column (e.g. consumables, handwritten, shows_museums)")
+    p_cat = sub.add_parser("catalog", help="Browse the unified 4x3 MECE gift universe (114 items)")
+    p_cat.add_argument("--who", default="all", help="Filter by recipient group (partner, friend, parents, mentor, colleague, special)")
+    p_cat.add_argument("--type", default="all", help="Filter by row (consumables_care, durable_gear, custom_keepsake, experience_voucher)")
+    p_cat.add_argument("--col", default="all", help="Filter by MECE column (e.g. food_tea_drink, home_kitchen, handwritten_dates, shows_culture)")
     p_cat.add_argument("--scenario", default="all", help="Filter by scenario (e.g. 48h_emergency, early_ambiguous, partner_parents, workplace_milestone)")
     p_cat.add_argument("--json", action="store_true", help="Print JSON output")
 
@@ -216,7 +216,11 @@ def main(argv: list[str] | None = None) -> int:
         items = [
             g.to_dict()
             for g in GIFT_IDEA_CATALOG
-            if (args.who == "all" or args.who in g.who)
+            if (
+                args.who == "all"
+                or (args.who == "special" and any(tag in g.tags for tag in ("pets", "kids", "new_parents")))
+                or args.who in g.who
+            )
             and (args.type == "all" or g.gift_type == args.type)
             and (args.col == "all" or g.col == args.col)
             and (args.scenario == "all" or args.scenario in g.scenarios)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve docs/ locally, run Playwright v2.1.0 smoke checks across all 4 MECE funnel steps, capture 1440x900 PNGs, and convert to WebP."""
+"""Serve docs/ locally, run Playwright v2.2.0 smoke checks across all 4 MECE funnel steps, capture 1440x900 PNGs, and convert to WebP."""
 
 from __future__ import annotations
 
@@ -58,25 +58,33 @@ def main() -> None:
             page.goto(f"{base_url}?tab=universe&lang=en", wait_until="networkidle")
             page.wait_for_selector(".idea-card")
             card_count = page.locator(".idea-card").count()
-            assert card_count >= 50, f"Expected >= 50 universe cards, got {card_count}"
-            assert page.locator(".mece-cell").count() == 9, "Expected 9 MECE cells"
+            assert 110 <= card_count <= 118, f"Expected 110-118 universe cards, got {card_count}"
+            assert page.locator(".mece-row").count() == 4, "Expected 4 MECE rows"
+            assert page.locator(".mece-cell").count() == 12, "Expected 12 MECE cells"
             page_text_en = page.inner_text("body")
             assert f"{card_count} of {card_count} ideas" in page_text_en
             for banned in ("ANTI-FABRICATION", "EPISTEMIC GATES", "UnverifiedGuess", "SharedMemoryAnchor", "Seed = 20261214"):
                 assert banned not in page_text_en, f"Banned jargon appeared in EN UI: {banned}"
             page.screenshot(path=str(SCREENSHOTS_DIR / "hero.png"), full_page=False)
 
-            # Verify 3x3 MECE cell click & 1-click Shortlist toggle work interactively
-            page.click('button[data-uni-col="handwritten"]')
+            # Verify 4x3 MECE cell click, recipient-group pill & 1-click Shortlist toggle work interactively
+            page.click('button[data-uni-col="handwritten_dates"]')
             page.wait_for_timeout(80)
-            assert page.locator(".idea-card").count() == 5
+            assert page.locator(".idea-card").count() == 8
             first_toggle = page.locator("[data-toggle-shortlist]").first
             first_toggle.click()
             page.wait_for_timeout(80)
             assert "Shortlist · 4" in page.inner_text("#headerShortlistPill")
             page.click("#universeResetBtn")
             page.wait_for_timeout(80)
-            assert page.locator(".idea-card").count() >= 50
+            assert page.locator(".idea-card").count() == card_count
+
+            page.click('button[data-uni-who="special"]')
+            page.wait_for_timeout(80)
+            special_count = page.locator(".idea-card").count()
+            assert 5 <= special_count <= 20, f"Unexpected special recipient-group count: {special_count}"
+            page.click("#universeResetBtn")
+            page.wait_for_timeout(80)
 
             # 2. Hero ZH (?tab=universe&lang=zh)
             page.goto(f"{base_url}?tab=universe&lang=zh", wait_until="networkidle")
@@ -124,9 +132,10 @@ def main() -> None:
     for name in ["hero", "hero-zh", "shortlist-desk"]:
         png = SCREENSHOTS_DIR / f"{name}.png"
         webp = SCREENSHOTS_DIR / f"{name}.webp"
-        subprocess.run(["cwebp", "-q", "88", str(png), "-o", str(webp)], check=True)
+        subprocess.run(["cwebp", "-q", "85", str(png), "-o", str(webp)], check=True)
         print(f"Captured {png.name} ({png.stat().st_size:,} B) -> {webp.name} ({webp.stat().st_size:,} B)")
 
 
 if __name__ == "__main__":
     main()
+

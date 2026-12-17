@@ -4,6 +4,15 @@ function renderUniverseTab(state: WorkbenchState): string {
   const activeScenario = getContextScenarioMeta(state);
   const shortlistSet = new Set(state.shortlistIds);
 
+  const whoPills: Array<{ id: UniverseWhoFilter; zh: string; en: string }> = [
+    { id: "all", zh: "全部对象", en: "All" },
+    { id: "partner", zh: "伴侣", en: "Partner" },
+    { id: "friend", zh: "朋友", en: "Friend" },
+    { id: "parents", zh: "父母长辈", en: "Parents & Elders" },
+    { id: "colleague", zh: "职场同事", en: "Colleagues & Mentors" },
+    { id: "special", zh: "新手爸妈与宠物主", en: "Parents, Kids & Pets" },
+  ];
+
   const budgetPills: Array<{ id: WorkbenchState["universeBudget"]; zh: string; en: string }> = [
     { id: "all", zh: "全部预算", en: "All Budgets" },
     { id: "within_context", zh: `符合当前上限 (≤¥${context.budgetCapRmb})`, en: `Within Cap (≤¥${context.budgetCapRmb})` },
@@ -22,21 +31,21 @@ function renderUniverseTab(state: WorkbenchState): string {
 
   return `
     <section class="card compact-card">
-      <div class="card-header" style="margin-bottom:10px;">
+      <div class="card-header" style="margin-bottom:8px;">
         <div>
-          <h2 class="card-title">${t(lang, `统一 3×3 礼物宇宙（${giftCatalog.length} 个去重实操方向）`, `Unified 3×3 Gift Universe (${giftCatalog.length} Deduplicated Ideas)`)}</h2>
-          <p class="card-subtitle">${t(lang, "物品、定制、体验九宫格互斥穷尽——每张卡统一标明「预算 · 最晚提前 · 耗费精力 · 盲买风险」，点一下加入对比台", "MECE 3×3 taxonomy merging objects, custom keepsakes, and experiences — uniform 4-metric cards with 1-click Shortlist toggle")}</p>
+          <h2 class="card-title">${t(lang, `统一 4×3 礼物宇宙（${giftCatalog.length} 个去重实操方向）`, `Unified 4×3 Gift Universe (${giftCatalog.length} Deduplicated Ideas)`)}</h2>
+          <p class="card-subtitle">${t(lang, "消耗享乐、长期器物、专属定制、体验服务 4×3 十二宫格互斥穷尽——统一标明「预算 · 最晚提前 · 耗费精力 · 盲买风险」，点一下加入对比台", "MECE 4×3 (12-cell) taxonomy across consumables, durable gear, custom keepsakes, and experiences — uniform 4-metric cards")}</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <input id="universeSearchInput" class="search-input" type="search" value="${esc(state.universeSearch)}" placeholder="${t(lang, "搜索礼物或场景（如：茶、蛋糕）", "Search ideas (tea, 48h, cake…)")}" />
+          <input id="universeSearchInput" class="search-input" type="search" value="${esc(state.universeSearch)}" placeholder="${t(lang, "搜索礼物或场景（如：茶、家政）", "Search ideas (tea, 48h, pets…)")}" />
           ${badge(t(lang, `显示 ${filtered.length} / ${giftCatalog.length}`, `${filtered.length} of ${giftCatalog.length} ideas`), "blue")}
-          <button type="button" id="universeResetBtn" class="action-btn secondary">${t(lang, "重置九宫格", "Reset Grid")}</button>
+          <button type="button" id="universeResetBtn" class="action-btn secondary">${t(lang, "重置十二宫格", "Reset Grid")}</button>
           <button type="button" class="action-btn" data-go-tab="shortlist">${t(lang, `前往对比台 (${state.shortlistIds.length}) →`, `Open Shortlist (${state.shortlistIds.length}) →`)}</button>
         </div>
       </div>
 
-      <!-- Interactive 3x3 MECE Matrix Navigator -->
-      <div class="mece-matrix" role="region" aria-label="${t(lang, "3×3 礼物分类九宫格", "3x3 MECE Gift Taxonomy")}">
+      <!-- Interactive 4x3 (12-Cell) MECE Matrix Navigator -->
+      <div class="mece-matrix" role="region" aria-label="${t(lang, "4×3 礼物分类十二宫格", "4x3 MECE Gift Taxonomy")}">
         ${universeRows
           .map((row) => {
             const colsForRow = universeCols.filter((c) => c.row === row.id);
@@ -69,7 +78,18 @@ function renderUniverseTab(state: WorkbenchState): string {
           .join("")}
       </div>
 
-      <div class="filter-rows" style="margin-top:10px;">
+      <div class="filter-rows" style="margin-top:9px;">
+        <div class="filter-row">
+          <span class="filter-label">${t(lang, "对象", "For")}</span>
+          <div class="pill-bar">
+            ${whoPills
+              .map(
+                (wp) =>
+                  `<button type="button" class="pill-btn xs ${state.universeWho === wp.id ? "active" : ""}" data-uni-who="${wp.id}">${esc(t(lang, wp.zh, wp.en))}</button>`,
+              )
+              .join("")}
+          </div>
+        </div>
         <div class="filter-row">
           <span class="filter-label">${t(lang, "预算", "Budget")}</span>
           <div class="pill-bar">
@@ -92,7 +112,7 @@ function renderUniverseTab(state: WorkbenchState): string {
               .join("")}
           </div>
         </div>
-        <div class="filter-row" style="grid-column:1 / -1;">
+        <div class="filter-row">
           <span class="filter-label">${t(lang, "边界", "Scope")}</span>
           <div class="pill-bar">
             <button type="button" id="uniTimelineToggle" class="pill-btn xs ${state.universeTimelineOnly ? "active" : ""}">
@@ -102,7 +122,7 @@ function renderUniverseTab(state: WorkbenchState): string {
               ${t(lang, `🎯 仅看「${activeScenario.badge_zh}」推荐`, `🎯 Fits "${activeScenario.badge_en}"`)}
             </button>
             <button type="button" class="pill-btn xs ${state.universeRow === "all" && state.universeCol === "all" ? "active" : ""}" data-uni-row="all">
-              ${t(lang, "全部 9 格", "All 9 Cells")}
+              ${t(lang, "全部 12 格", "All 12 Cells")}
             </button>
           </div>
         </div>
@@ -111,7 +131,7 @@ function renderUniverseTab(state: WorkbenchState): string {
 
     ${
       filtered.length === 0
-        ? `<section class="card"><div class="callout warn">${t(lang, "当前筛选条件下没有匹配方向，点右上角「重置九宫格」或放宽天数/预算试试。", "No ideas match that exact filter combination — click Reset Grid or loosen filters.")}</div></section>`
+        ? `<section class="card"><div class="callout warn">${t(lang, "当前筛选条件下没有匹配方向，点右上角「重置十二宫格」或放宽天数/预算试试。", "No ideas match that exact filter combination — click Reset Grid or loosen filters.")}</div></section>`
         : `<section class="grid-3 universe-grid">
             ${filtered
               .map((item) => {
@@ -172,6 +192,9 @@ function renderUniverseTab(state: WorkbenchState): string {
                   <div class="idea-foot">
                     <div class="pill-bar">
                       ${item.who.slice(0, 3).map((w) => badge(t(lang, WHO_LABELS[w].zh, WHO_LABELS[w].en), "slate")).join("")}
+                      ${item.tags.includes("pets") ? badge(t(lang, "宠物主", "Pets"), "slate") : ""}
+                      ${item.tags.includes("kids") ? badge(t(lang, "儿童", "Kids"), "slate") : ""}
+                      ${item.tags.includes("new_parents") ? badge(t(lang, "新手爸妈", "New Parents"), "slate") : ""}
                     </div>
                     <button type="button" class="shortlist-toggle-btn ${inShortlist ? "active" : ""}" data-toggle-shortlist="${esc(item.id)}">
                       ${inShortlist ? t(lang, "✓ 已在对比台", "✓ In Shortlist") : t(lang, "＋ 加入对比台", "+ Add to Shortlist")}

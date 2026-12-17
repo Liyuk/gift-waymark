@@ -12,17 +12,25 @@ type ScenarioId =
   | "holiday"
   | "thank_you";
 
-type UniverseRowId = "everyday" | "custom" | "experience";
+type UniverseRowId =
+  | "consumables_care"
+  | "durable_gear"
+  | "custom_keepsake"
+  | "experience_voucher";
 type UniverseColId =
-  | "consumables"
-  | "daily_utility"
-  | "hobby_gear"
-  | "handwritten"
-  | "photo_place"
-  | "co_created"
-  | "shows_museums"
-  | "wellness_spa"
-  | "dining_trips";
+  | "food_tea_drink"
+  | "flowers_scent"
+  | "beauty_wellness"
+  | "home_kitchen"
+  | "wear_jewelry"
+  | "tech_hobby_special"
+  | "handwritten_dates"
+  | "photo_place_object"
+  | "cocreate_ritual"
+  | "shows_culture"
+  | "wellness_workshops"
+  | "dining_service_cards";
+type UniverseWhoFilter = "all" | RelationshipType | "special";
 
 type BudgetTier = "under_200" | "200_500" | "500_2000" | "2000_plus";
 type RiskTier = "safe_blind" | "ask_first" | "never_guess";
@@ -184,9 +192,10 @@ interface WorkbenchState {
   giftCatalog: GiftIdea[];
   // Step 1: Set Context
   context: ContextState;
-  // Step 2: Unified 3x3 Gift Universe filters
+  // Step 2: Unified 4x3 Gift Universe filters
   universeRow: "all" | UniverseRowId;
   universeCol: "all" | UniverseColId;
+  universeWho: UniverseWhoFilter;
   universeBudget: "all" | "within_context" | BudgetTier;
   universeTimelineOnly: boolean;
   universeScenarioOnly: boolean;

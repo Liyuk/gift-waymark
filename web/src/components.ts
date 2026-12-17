@@ -15,7 +15,14 @@ function badge(
 }
 
 function rowBadge(lang: Lang, row: UniverseRowId, colLabel?: string): string {
-  const tone = row === "everyday" ? "blue" : row === "custom" ? "purple" : "green";
+  const tone =
+    row === "consumables_care"
+      ? "amber"
+      : row === "durable_gear"
+        ? "blue"
+        : row === "custom_keepsake"
+          ? "purple"
+          : "green";
   const rLabel = t(lang, ROW_LABELS[row].zh, ROW_LABELS[row].en);
   const text = colLabel ? `${rLabel} · ${colLabel}` : rLabel;
   return badge(text, tone);

@@ -7,26 +7,27 @@
 
 **A bilingual (`中文 / EN`), person-first 4-step gifting decision funnel & local-first people archive.** Built in a warm editorial stationery aesthetic with zero ads, zero affiliate links, and zero zodiac/gender guesswork.
 
-**[Live Interactive Workbench (GitHub Pages)](https://liyuk.github.io/gift-waymark/)** · **[中文工作台 (`?lang=zh`)](https://liyuk.github.io/gift-waymark/?tab=universe&lang=zh)** · **[中文文档](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Project Story](./docs/PROJECT_STORY.md)** · **[v2.1.0 Release](https://github.com/Liyuk/gift-waymark/releases/tag/v2.1.0)**
+**[Live Interactive Workbench (GitHub Pages)](https://liyuk.github.io/gift-waymark/)** · **[中文工作台 (`?lang=zh`)](https://liyuk.github.io/gift-waymark/?tab=universe&lang=zh)** · **[中文文档](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Project Story](./docs/PROJECT_STORY.md)** · **[v2.2.0 Release](https://github.com/Liyuk/gift-waymark/releases/tag/v2.2.0)**
 
 ---
 
-## The MECE 4-Step Gifting Decision Funnel (`v2.1.0`)
+## The MECE 4-Step Gifting Decision Funnel (`v2.2.0`)
 
 ### Step 1 · Set Context (`?tab=context`)
 Pick a saved recipient from your local archive (or start a custom profile), choose from **8 real scenarios including 4 high-pain situations** — **48h Emergency**, **Early Stage / Ambiguous (No Overstepping)**, **Partner's Parents / Elders**, and **Workplace Farewell / Housewarming / Wedding / Newborn** — then lock in your **Budget Cap**, **Days Left** (hard deadline filter), metal preference, known tastes, and redlines.
 
-### Step 2 · Unified 3×3 Gift Universe (`?tab=universe`)
-One strictly **MECE 3×3 taxonomy** merging all everyday objects, custom keepsakes, and shared experiences (**59 deduplicated gift directions**) with zero split cost tables:
-- **Everyday Objects**: `Consumables` · `Daily Utility` · `Hobby Gear`
-- **Custom Keepsakes**: `Handwritten` · `Photo & Place` · `Co-Created Song/Web/Art`
-- **Shared Experiences**: `Shows & Museums` · `Wellness & Spa` · `Dining & Trips`
+### Step 2 · Unified 4×3 (12-Cell) Gift Universe (`?tab=universe`)
+One strictly **MECE 4×3 taxonomy** (**114 deduplicated real-world gift directions**, 7–14 per cell) merging consumables, durable gear, custom keepsakes, and experiences/services with zero split cost tables:
+- **Consumables, Scent & Personal Care (`32`)**: `Food, Tea & Drinks (12)` · `Blooms, Plants & Scent (8)` · `Beauty & Wellness (12)`
+- **Durable Objects, Wear & Gear (`33`)**: `Home & Kitchen (9)` · `Apparel, Bags & Jewelry (10)` · `Tech, Hobbies, Pets & Kids (14)`
+- **Custom Keepsakes & Co-Creation (`25`)**: `Handwritten & Date Anchors (8)` · `Photo, Place & Engraved Objects (10)` · `Co-Created Works & Rituals (7)`
+- **Experiences, Services & Vouchers (`24`)**: `Shows & Culture (7)` · `Spa, Sports & Workshops (7)` · `Dining, Chore-Relief & Gift Cards (10)`
 
-Every single card uniformly displays **4 hard decision metrics** (**Budget Range** · **Latest Lead Time** · **Effort Level** · **Blind-Buy Risk**: `Safe Blind` / `Ask First` / `Never Guess`) plus a **1-click Add to Shortlist** toggle.
+Filter by **Recipient Group** (*All / Partner / Friend / Parents & Elders / Colleagues & Mentors / New Parents, Kids & Pets*), **Budget**, **Blind-Buy Risk**, **Deadline (`Fits Xd`)**, **Scenario**, or **Search**. Every single card uniformly displays **4 hard decision metrics** (**Budget Range** · **Latest Lead Time** · **Effort Level** · **Blind-Buy Risk**: `Safe Blind` / `Ask First` / `Never Guess`) plus a **1-click Add to Shortlist** toggle.
 
-![Gift Waymark Unified 3×3 Gift Universe (EN)](docs/screenshots/hero.png)
+![Gift Waymark Unified 4×3 Gift Universe (EN)](docs/screenshots/hero.png)
 
-![Gift Waymark 统一 3×3 礼物宇宙 (中文)](docs/screenshots/hero-zh.png)
+![Gift Waymark 统一 4×3 礼物宇宙 (中文)](docs/screenshots/hero-zh.png)
 
 ### Step 3 · Shortlist & De-Risk Desk (`?tab=shortlist`)
 Pre-seeded with context-matched candidates (and updated live as you toggle items in Step 2). Compare candidates side by side across **Budget Fit**, **Deadline Feasibility**, **Personal Effort**, **Missing Info & Redlines**, a **Copyable 1-Line Natural Confirmation Script**, an **Automatic Plan B Pivot** (*"If they already own it or decline → switch immediately to..."*), and a **Short, Honest Card Note Draft**.
@@ -64,8 +65,9 @@ pip install -e . --no-build-isolation --no-deps
 waymark --help
 waymark verify
 
-# 3. Explore the 3x3 universe & scenario matcher via CLI
-PYTHONPATH=src python3 -m gift_waymark catalog --col consumables --scenario 48h_emergency
+# 3. Explore the 4x3 universe & scenario matcher via CLI
+PYTHONPATH=src python3 -m gift_waymark catalog --col food_tea_drink --scenario 48h_emergency
+PYTHONPATH=src python3 -m gift_waymark catalog --who special
 PYTHONPATH=src python3 -m gift_waymark match --who friend --scenario early_ambiguous
 
 # 4. Run local Read + Proposal-Only MCP stdio server
@@ -92,7 +94,7 @@ Full verified comparison matrix lives in [`docs/COMPETITIVE_LANDSCAPE.md`](./doc
 
 ## Contributing & Security
 
-- Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before submitting PRs or new gift directions to the 3×3 MECE universe.
+- Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before submitting PRs or new gift directions to the 4×3 MECE universe.
 - See [`SECURITY.md`](./SECURITY.md) for local-first privacy boundaries and vulnerability reporting.
 
 ## License
